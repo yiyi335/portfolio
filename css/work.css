@@ -138,6 +138,7 @@
   line-height: 1.1;
   letter-spacing: -0.04em;
   font-weight: 700;
+  white-space: nowrap;
 }
 .work-stat b small { font-size: 0.55em; font-weight: 600; margin-left: 2px; letter-spacing: 0; }
 .work-stat span { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
@@ -1070,6 +1071,7 @@
 @media (max-width: 700px) {
   .doc-grid { grid-template-columns: 1fr; }
 }
+.doc-grid.is-single { grid-template-columns: 1fr; }
 .doc-link {
   display: flex;
   flex-direction: column;

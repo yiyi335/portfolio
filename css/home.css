@@ -1170,6 +1170,103 @@
   text-align: center;
 }
 
+/* 作品 09：库迪 × 瑞幸平价咖啡调研 */
+.viz-cf {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.94), transparent 44%),
+    linear-gradient(160deg, #edf3fb 0%, #f7ede7 100%);
+}
+.viz-cf .cf-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  flex: 1;
+}
+.viz-cf .cf-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 9px 10px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(21, 23, 28, 0.08);
+}
+.viz-cf .cf-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.viz-cf .cf-name b {
+  font-size: 13px;
+  line-height: 1.2;
+  color: #15171c;
+  white-space: nowrap;
+}
+.viz-cf .cf-name span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: rgba(21, 23, 28, 0.5);
+  white-space: nowrap;
+}
+.viz-cf .cf-num {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #15171c;
+}
+.viz-cf .cf-num small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(21, 23, 28, 0.42);
+}
+.viz-cf .cf-label {
+  margin-top: 3px;
+  font-size: 9px;
+  color: rgba(21, 23, 28, 0.6);
+  white-space: nowrap;
+}
+.viz-cf .cf-bar {
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: rgba(21, 23, 28, 0.08);
+  overflow: hidden;
+}
+.viz-cf .cf-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #5b74d6;
+}
+.viz-cf .cf-col:nth-child(2) .cf-bar i { background: #c2703d; }
+.viz-cf .cf-issue {
+  margin-top: 7px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #15171c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viz-cf .cf-foot {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: rgba(21, 23, 28, 0.42);
+  text-align: center;
+}
+
 /* 票据 / 库存两张并排卡：中窄屏下加密排版、略增视觉块高度，避免内容被裁切 */
 
 @media (min-width: 901px) and (max-width: 1140px) {
@@ -1214,6 +1311,16 @@
   .work-viz.viz-ticket,
   .work-viz.viz-hotel { aspect-ratio: 4 / 4.3; }
   .work-viz.viz-mk { aspect-ratio: 4 / 3.9; }
+  .viz-cf .cf-pair { gap: 5px; margin-top: 8px; }
+  .viz-cf .cf-col { padding: 6px 7px 5px; }
+  .viz-cf .cf-name b { font-size: 11px; }
+  .viz-cf .cf-name span { font-size: 8px; }
+  .viz-cf .cf-num { font-size: 19px; margin-top: 4px; }
+  .viz-cf .cf-num small { font-size: 9px; }
+  .viz-cf .cf-label { font-size: 8px; }
+  .viz-cf .cf-bar { height: 4px; margin-top: 4px; }
+  .viz-cf .cf-issue { margin-top: 5px; font-size: 8.5px; }
+  .viz-cf .cf-foot { margin-top: 6px; font-size: 8px; }
 }
 
 @media (max-width: 330px) {
@@ -1303,4 +1410,15 @@
   .viz-mk .mk-row { padding: 5px 0; font-size: 9.5px; gap: 6px; }
   .viz-mk .mk-row em { font-size: 9px; }
   .viz-mk .mk-foot { font-size: 8.5px; }
+
+  /* 09 咖啡对比 */
+  .viz-cf .cf-pair { gap: 6px; margin-top: 10px; }
+  .viz-cf .cf-col { padding: 7px 8px 6px; }
+  .viz-cf .cf-name b { font-size: 11.5px; }
+  .viz-cf .cf-name span { font-size: 8px; }
+  .viz-cf .cf-num { font-size: 20px; margin-top: 5px; }
+  .viz-cf .cf-label { font-size: 8.5px; }
+  .viz-cf .cf-bar { height: 5px; margin-top: 5px; }
+  .viz-cf .cf-issue { margin-top: 6px; font-size: 9px; }
+  .viz-cf .cf-foot { font-size: 8.5px; }
 }
