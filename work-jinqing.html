@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金鲸托管提效：晚辅 + 背单词两个小程序 · 杨可洢作品集</title>
+  <meta name="description" content="为上海一家晚托机构独立开发两个微信小程序：晚辅（老师端 + 家长端）把老师拍照发群改成「拍照识别手抄作业 → 程序初批客观题 → 老师核对补改 → 程序起草学情与小结 → 老师确认发送」，家长端同步看到作业、反馈、积分；周末背单词跟学校教材重导 18 册词库，支持老师领读、AI 报听写与拍照批改。两个小程序可打通：晚辅导出的未巩固词直接导入背单词。汇总组内疑问并对案主做了两次访谈，改掉四处「我原以为」。按「依据 → 作品 → 证据 → 复盘」整理。">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ky-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="杨可洢 · 作品集 首页">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        <span class="brand-text">
+          <b>杨可洢</b>
+          <span>Portfolio · 2026</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#method">整理方法</a>
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于我</a>
+        </nav>
+        <a class="nav-mobile" href="index.html#works">作品</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= 作品头部 ======================= -->
+    <section class="work-hero">
+      <div class="wrap">
+        <div class="work-top">
+          <a class="back-list" href="index.html#works">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回作品列表
+          </a>
+          <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a><span>/</span><a href="index.html#works">作品</a><span>/</span><span>11 金鲸晚辅 + 背单词</span>
+          </nav>
+        </div>
+        <div class="work-hero-grid">
+          <div>
+            <p class="work-kicker">11 · 产品开发 · 真实案主</p>
+            <h1>金鲸托管提效<br>晚辅 + 背单词</h1>
+            <p class="work-lead">一家有 <b>75 名学生、9 位老师</b>的晚托机构，最想改三件事：老师效率不高、家长看不清、周末班招不起来。我独立开发了两个微信小程序回应它们：<b>晚辅</b>把「老师拍照发群、家长翻照片」改成「拍照识别手抄作业 → 程序初批客观题 → 老师核对补改 → 程序起草小结 → 老师确认发送」，家长端能看到作业、反馈和积分；<b>背单词</b>接住周末班，词库跟着学校教材走，支持老师领读、AI 报听写与拍照批改。两个小程序还能打通：晚辅里导出的未巩固词，可以直接导入背单词做针对性练习。</p>
+          </div>
+          <dl class="work-meta-grid">
+            <div><dt>时间</dt><dd>2026.12</dd></div>
+            <div><dt>类型</dt><dd>业务赛道 · 真实案主需求（结业答辩作品）</dd></div>
+            <div><dt>我的角色</dt><dd>独立开发两个小程序 / 汇总组内疑问并对案主做 2 次访谈</dd></div>
+            <div><dt>交付物</dt><dd>2 个微信小程序（晚辅老师端 + 家长端、背单词）+ 2 段演示录屏</dd></div>
+          </dl>
+        </div>
+        <div class="work-stats">
+          <div class="work-stat"><b>2<small> 个</small></b><span>微信小程序：晚辅（老师端 + 家长端）与周末背单词</span></div>
+          <div class="work-stat"><b>75<small> 名</small></b><span>晚托学生、9 位老师；一位老师同时看 8–12 个孩子</span></div>
+          <div class="work-stat"><b>2<small> 次</small></b><span>访谈案主：汇总组内疑问后对接，改掉 4 处「我原以为」</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 四段式导航 ======================= -->
+    <nav class="subnav" aria-label="案例结构" data-subnav>
+      <div class="wrap subnav-inner">
+        <a href="#basis"><span class="n">01</span>依据</a>
+        <a href="#work"><span class="n">02</span>作品</a>
+        <a href="#evidence"><span class="n">03</span>证据</a>
+        <a href="#review"><span class="n">04</span>复盘</a>
+        <a class="subnav-back" href="index.html#works" title="返回作品列表" aria-label="返回作品列表"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>作品列表</a>
+      </div>
+    </nav>
+
+    <!-- ======================= 01 依据 ======================= -->
+    <section class="part wrap" id="basis" data-part>
+      <div class="part-head">
+        <span class="part-num">01 / BASIS</span>
+        <h2>依据</h2>
+        <span class="en">Why this topic</span>
+        <p>课题背景、选题与问题来源。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">「老师的卡点可能就是效率不高……家长也挺忙的，有的家长根本就不看。」</p>
+
+        <h3>课题背景：一家 75 个孩子的晚托机构</h3>
+        <p>这是浙邮 AI 真题实战班「业务赛道」的结业作品。案主是上海一家晚托机构的创办人金老师（课堂上统一称「某晚托机构」），她每天都在一线。机构以小学晚托为主：放学接送、晚饭、作业辅导和日常照看；约 <b>75 名学生、9 位老师</b>（包括创办人），一位老师同时看 <b>8–12 个孩子</b>；按年级分班，同一个年级里还混着来自三所不同学校的孩子——作业不一样、进度不一样，连每周哪天没有书面作业都不一样。</p>
+        <p>托管之外，机构还想把周末班做起来：拼音引流班 398 元 16 节，只招到 3 个班，几乎不赚钱，转报其他课程的比例约 5%；周边有两三家做英语的机构，英语一直没开。案主说：「托管很耗人，利润却很低……我想把托管作为保底，周末再多挣一点。」</p>
+
+        <h3>案主最想改的三件事</h3>
+        <div class="grid-3">
+          <div class="finding">
+            <span class="k">01 / 老师的效率</span>
+            <h4>两三个调皮孩子就能拖住老师</h4>
+            <p>现状：一位老师看 8–12 个孩子，辅导慢下来，甚至会漏掉作业。她要的结果：<b>提高老师的工作效率</b>，别再全凭人工。</p>
+          </div>
+          <div class="finding">
+            <span class="k">02 / 家长看不清</span>
+            <h4>照片发了一堆，家长不细看</h4>
+            <p>现状：作业照片每天发家长群，群里消息多、家长忙，很多人根本不细看。她要的结果：<b>家长一两分钟看懂孩子当天</b>。</p>
+          </div>
+          <div class="finding">
+            <span class="k">03 / 周末班招不起来</span>
+            <h4>引流班几乎不赚钱，转化约 5%</h4>
+            <p>现状：拼音班 3 个班、398 元 16 节；周边做英语的机构有两三家。她要的结果：<b>在现有成本上把周末课做起来</b>。</p>
+          </div>
+        </div>
+
+        <h3>原来的一天，全靠人工</h3>
+        <p>原流程只有一进一出：老师检查完今天的作业 → <b>拍照发到家长群</b> → 家长自己在群里翻照片。起点是「老师检查完作业」，终点是「家长看到今天的反馈」，中间没有一处替老师分担：批改、汇总、写消息全要她做完。</p>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="n">01</span>
+            <h4>拍照上传</h4>
+            <p>老师拍作业本，同一科可以拍多份</p>
+            <span class="owner">老师</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">02</span>
+            <h4>程序初批</h4>
+            <p>识别手写答案，客观题判对错</p>
+            <span class="owner">AI · 程序</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">03</span>
+            <h4>核对补改</h4>
+            <p>核对、改判，给主观题 0–10 打分</p>
+            <span class="owner">老师</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">04</span>
+            <h4>生成小结</h4>
+            <p>学情、举一反三、给家长的小结由程序起草</p>
+            <span class="owner">AI · 程序</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">05</span>
+            <h4>确认发送</h4>
+            <p>发送按钮必须老师自己点</p>
+            <span class="owner">老师</span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">要回答的问题</span>
+          <p>怎样把「老师拍照发群、家长翻照片」换成一条<b>程序起稿、老师确认</b>的流程，让老师少干活、家长一两分钟看懂？周末的背单词又怎样和晚托连起来？</p>
+        </div>
+
+        <h3>范围：做什么，不做什么</h3>
+        <div class="two-col">
+          <div class="card">
+            <span class="card-label">做</span>
+            <h4>两个微信小程序，打通一条链路</h4>
+            <p><b>晚辅</b>：老师端 + 家长端，覆盖上传、批改、学情、反馈、积分与记录日常情况；<b>周末背单词</b>：选 / 导入词库、老师领读、AI 报听写、拍照批改。两个小程序可以打通：晚辅里没巩固的词导入背单词，背单词也能自带词库。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">不做 · 边界</span>
+            <h4>不接家长群、不直接给家长发消息</h4>
+            <p>不接入家长微信群，试用阶段不直接给家长发消息；接送、点名、现场讲题、接娃时当面沟通都不做；接送和照看孩子不能交给 AI。涉及未成年人：不出现真实姓名、照片和就读学校，演示只用匿名或仿真样本。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 02 作品 ======================= -->
+    <section class="part wrap" id="work" data-part>
+      <div class="part-head">
+        <span class="part-num">02 / WORK</span>
+        <h2>作品</h2>
+        <span class="en">What I made</span>
+        <p>课题原作，以及我在项目里的个人贡献。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">拍照上传 → 程序初批 → 老师核对补改 → 程序起草小结 → 老师确认发送；晚辅导出的未巩固词，导入背单词接着练。</p>
+
+        <h3>晚辅：从拍照上传到家长端（01–07）</h3>
+        <div class="step-list">
+          <div class="step">
+            <span class="n">01</span>
+            <div>
+              <h4>身份分流：老师端 / 家长端两个入口</h4>
+              <p>首次进入先选身份（我是老师 / 我是家长），之后可在「我的」里切换。老师端做识别、勾完成、批改、发反馈、记积分；家长端输入孩子姓名，看今天的一切。两端共用同一份记录，多位老师各自记录，家长看到的始终是同一份完整记录。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <div>
+              <h4>作业：拍照识别孩子手抄的作业，勾一个同步一个</h4>
+              <p>老师拍孩子手抄的作业本，程序识别成语文 / 数学 / 英语的分项清单；孩子完成一项，老师勾一项，<b>勾选结果实时同步到家长端</b>。可以补拍、长按作业项改科目；没完成的项留在清单里，第二天接着跟进。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <div>
+              <h4>批改：客观题程序判，主观题老师判</h4>
+              <p>拍照上传作业本，程序逐题识别：<b>客观题</b>直接给对错，图上勾叉可以点着改判；<b>主观题</b>不判对错，只列出题目，由老师按完成情况 <b>0–10 打分</b>并选表现标签（审题不清 / 要点不全 / 理解到位 / 表达流畅 / 逻辑薄弱 / 基础错误较多）。<b>8 分及以上算对，低于 8 分收进错题本</b>。老师点「确认这份批改结果」才算数；同一科可以拍多份，批改记录只留当天、次日自动清除。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">04</span>
+            <div>
+              <h4>学情：批改结果变成能用的学情</h4>
+              <p><b>英语学情报告</b>用自然语言写清薄弱点（AI 生成，可再生成）；<b>薄弱知识点</b>逐条给出表现、原因与跟进；<b>逐题诊断</b>列出每题得分、错因与参考要点；<b>举一反三</b>给同类题；<b>错题本</b>收低于 8 分的题；英语没巩固的单词单收进「本周错词本」，可导出图片、导出 Word、复制文本。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">05</span>
+            <div>
+              <h4>反馈：每天一条，按日期留存</h4>
+              <p>先勾晚餐情况（可点「全吃完了」「剩了一点」「基本没吃」等快捷标签），再勾在校表现（学习状态 / 生活纪律 / 行为品德 / 其他），学习情况由作业与批改结果汇总。程序起草<b>「一科一段」小结</b>：先晚餐、再分科作业、合计、在校表现，每科完成、批改、错因与跟进一次讲完。老师可「按作业与批改结果重新生成」或直接改；<b>「发送给家长」必须老师自己点</b>。往期反馈按日期保存，第二天不清零，点日期可展开回看。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">06</span>
+            <div>
+              <h4>积分：把线下贴纸搬到线上，家长同步可见</h4>
+              <p>快捷加减分：学习 +5 作业全部完成 / +3 按时完成 / +3 错题全部订正；生活 +3 晚餐光盘 / +2 主动整理书包；行为 +2 主动帮助同学 / +2 上课专注 / −2 课堂纪律 / −3 作业未完成；也能自定义积分项。积分可以兑换：文具小套装 20 分、绘本一本 30 分、益智玩具 50 分（够分即可换，不够会显示还差多少）。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">07</span>
+            <div>
+              <h4>家长端：一两分钟看懂孩子今天</h4>
+              <p>「孩子的今天」一屏显示：作业完成 3/9、晚餐已记录、今日积分、老师反馈已发送；往下是<b>今日学情小结、往期小结（按日期展开）、学情报告、今天的带班老师</b>。底部五个页签：今日 / 作业 / 学情 / 积分 / 相册。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>周末背单词：接住第三件事（08–12）</h3>
+        <div class="step-list">
+          <div class="step">
+            <span class="n">08</span>
+            <div>
+              <h4>今日：每天 10 个词，先领读再背</h4>
+              <p>今日任务写清待完成、新词、复习；每日新词可调（− / +），改完立刻按新数量重算。两个入口：「开始背词」和「<b>老师领读</b>」——领读进入就自动放音，每个词念两遍（第二遍更慢），可切慢速、听写模式，投屏或举着念都行。底部是本周打卡。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">09</span>
+            <div>
+              <h4>词库：词条跟着学校教材走</h4>
+              <p>教材词库分小学 1A–5B、初中 6A–9B、中考加练；词条取自教材配套词汇表（1A–4B 沪教版五四制新教材、5A–5B 牛津上海版、6A 沪教版五四制 2026 秋、6B–7B 沪教版五四制、8A–9B 沪教牛津版，另附上海中考考纲词汇 1722 词）。另有「孩子词库」：<b>老师导入的不熟词库</b>（截图里 17 词）和<b>默写自动收进来的错题词库</b>（13 词）。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">10</span>
+            <div>
+              <h4>老师看板：一眼看到今天该练哪组</h4>
+              <p>「孩子学习看板」列出不熟词库、错题词库和待巩固错词清单；老师可以粘贴词表「导入不熟词」、把当前错词收进不熟、拍照批改默写、带读、复制学习报告。每个词记录默错次数，练过的词下一次先出现。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">11</span>
+            <div>
+              <h4>AI 报听写：程序念，孩子写，拍照批改</h4>
+              <p>选要报的词（孩子的字库 / 错题词库 / 自己粘贴词表）与单元；选念什么（中文释义 / 英文单词 / 中英都念）、每个词读几遍、两个词之间间隔（5 / 8 / 10 / 15 秒），读完自动留书写时间。报完直接在本页<b>拍照批改</b>，默错的词自动收进错题词库；也能复制听写单做纸质默写。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">12</span>
+            <div>
+              <h4>批改结果：每个词错在哪都说清</h4>
+              <p>给出正确率、全对 / 半对 / 未全对 / 总词数；逐词标出「中文没写 / 单词没写 / 单词错」并给正确答案；之前错过的词这次默对了也会单独点出来，错词累加默错次数。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>两个小程序怎么连起来</h3>
+        <div class="two-col">
+          <div class="card">
+            <span class="card-label">晚辅 → 背单词</span>
+            <h4>晚辅里没巩固的词，直接进背单词接着练</h4>
+            <p>晚辅的学情里会单独收出英语「本周错词本」，老师把一周内还没巩固的词导出，粘贴进背单词的「不熟词库」，孩子周末只练没掌握的，更有针对性。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">我的初想 · 还待验证</span>
+            <h4>背单词也可能反过来给晚辅引流</h4>
+            <p>没报晚辅的孩子也能自己导入词库、用这套系统学；如果家长觉得自己建词库太麻烦，可能会反过来考虑报晚辅。这套功能对家长有没有吸引力、转化会不会发生，目前只是初想，还待验证。</p>
+          </div>
+        </div>
+
+        <h3>两段演示录屏</h3>
+        <p>两段竖屏录屏分别走完两个小程序的主要流程：<b>晚辅</b>从拍照识别作业、勾完成、批改、学情、小结到发送给家长（1 分 14 秒）；<b>背单词</b>从词库、领读、AI 报听写到批改结果（45 秒）。视频已压缩到 540 宽，点击播放。视频和截图中的学生、老师姓名均为仿真数据，作业照片已打码。</p>
+        <div class="video-grid">
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline poster="assets/img/jq-poster-afterclass.jpg">
+              <source src="assets/products/jinqing-afterclass.mp4" type="video/mp4">
+              你的浏览器不支持播放 MP4 视频，可以直接下载：<a href="assets/products/jinqing-afterclass.mp4">jinqing-afterclass.mp4</a>。
+            </video>
+            <figcaption>
+              <span class="dur">VIDEO 01 · 01:14</span>
+              <b>晚辅：一条作业从老师端到家长端</b>
+              拍照识别孩子手抄的作业 → 勾完成 → 拍照批改（客观题程序判，主观题 0–10 打分）→ 生成学情与小结 → 老师确认发送；家长端看到同一份记录。
+            </figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline poster="assets/img/jq-poster-word.jpg">
+              <source src="assets/products/jinqing-word.mp4" type="video/mp4">
+              你的浏览器不支持播放 MP4 视频，可以直接下载：<a href="assets/products/jinqing-word.mp4">jinqing-word.mp4</a>。
+            </video>
+            <figcaption>
+              <span class="dur">VIDEO 02 · 00:45</span>
+              <b>背单词：词库、领读、AI 报听写与批改</b>
+              演示账号「我的孩子」：教材词库与孩子词库、老师领读、AI 报听写、拍照批改与错题回收。
+            </figcaption>
+          </figure>
+        </div>
+        <p class="doc-note">视频文件较大，若网络慢可先缓冲；也可以在本页末尾的「交付物」里直接下载 MP4。</p>
+
+        <h3>手机截图</h3>
+        <p>下面 20 张截图按三组排：晚辅 · 老师端、晚辅 · 家长端、周末背单词。长截图只截了要看的那一段，完整长图没有搬进页面。</p>
+
+        <div class="shot-group">
+          <h4>晚辅 · 老师端（登录、作业、批改、学情、反馈、积分）</h4>
+          <div class="shot-gallery">
+            <figure class="shot">
+              <img src="assets/img/jq-login.jpg" width="660" height="1420" loading="lazy" alt="金鲸教育·晚辅登录页：选择我是老师或我是家长">
+              <figcaption><b>登录：选身份</b>老师端做识别、勾完成、批改、发反馈；家长端输入孩子姓名，看今天的一切。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-hw.jpg" width="660" height="1420" loading="lazy" alt="老师端今日作业页：语文、数学、英语分项清单，已完成 3/9，底部有拍照识别孩子手抄作业按钮">
+              <figcaption><b>作业：勾一个同步一个</b>拍照识别手抄作业；老师勾完成项实时同步家长端，长按可改科目。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-mark-1.jpg" width="600" height="1322" loading="lazy" alt="老师端批改页：识别作业本、逐题批改，客观题可直接点着改判，主观题提示打分">
+              <figcaption><b>批改：客观题点着改判</b>已批改 1 份，仅当天有效、次日自动清除；同科可拍多份。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-mark-2.jpg" width="600" height="1274" loading="lazy" alt="老师端批改页下半部分：主观题 0–10 打分、表现标签、确认这份批改结果与主观题提醒">
+              <figcaption><b>主观题：0–10 打分 + 选标签</b>8 分及以上算对、低于 8 分进错题本；老师点确认才算数。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-learn-1.jpg" width="264" height="660" loading="lazy" alt="老师端学情页：英语学情报告与薄弱知识点">
+              <figcaption><b>学情：英语学情报告 + 薄弱知识点</b>AI 生成，可再生成；下方还有逐题诊断、举一反三、错题本。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-learn-2.jpg" width="264" height="700" loading="lazy" alt="老师端学情页：逐题诊断列出每题得分、错因与参考要点">
+              <figcaption><b>逐题诊断：每题得分、错因、参考要点</b>主观题按 5/10 等分数记录，客观题点着改判。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-learn-3.jpg" width="264" height="740" loading="lazy" alt="老师端学情页：本周错题本，可导出图片、导出 Word、复制文本，本周英语单词标不熟">
+              <figcaption><b>本周错题本：可导出、可复制</b>导出图片 / Word / 复制文本；英语没巩固的词标成「不熟」，供背单词导入。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-fb-1.jpg" width="620" height="1332" loading="lazy" alt="老师端反馈页：填写写今天的反馈，晚餐情况快捷标签，在校表现学习状态、生活纪律、行为品德标签">
+              <figcaption><b>反馈：先勾晚餐和在校表现</b>晚餐可点快捷标签，在校表现分学习状态 / 生活纪律 / 行为品德 / 其他。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-fb-2.jpg" width="620" height="1165" loading="lazy" alt="老师端反馈页：学习情况，依据作业完成与批改，可点按钮按作业与批改结果重新生成">
+              <figcaption><b>学习情况：从作业和批改汇总</b>可点「按作业与批改结果重新生成」，再生成今日小结。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-fb-3.jpg" width="620" height="1037" loading="lazy" alt="老师端反馈页：小结预览，一键复制小结、发送给家长按钮，以及按日期保存的往期反馈">
+              <figcaption><b>小结预览 → 发送给家长 → 往期反馈</b>一科一段；发送按钮必须老师点；往期按日期保存，第二天不清零。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-pts.jpg" width="660" height="1420" loading="lazy" alt="老师端积分页：36 分，快捷加减分分学习、生活、行为，下方积分兑换文具、绘本、益智玩具">
+              <figcaption><b>积分：加减分与兑换</b>快捷项分学习 / 生活 / 行为，也能自定义；30 分以上可兑换文具、绘本、益智玩具。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="shot-group">
+          <h4>晚辅 · 家长端（孩子的今天）</h4>
+          <div class="shot-gallery shot-gallery-2">
+            <figure class="shot">
+              <img src="assets/img/jq-p-1.jpg" width="660" height="1502" loading="lazy" alt="家长端孩子的今天页：作业完成 3/9、晚餐已记录、今日积分、老师反馈已发送，下方是今日学情小结">
+              <figcaption><b>孩子的今天：一屏看懂</b>作业 3/9、晚餐已记录、今日积分、老师反馈已发送；下方是今日学情小结。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-p-2.jpg" width="660" height="1064" loading="lazy" alt="家长端孩子的今天页下半部分：往期小结按日期保存、学情报告 2 份共 9 道错题、今天的带班老师">
+              <figcaption><b>往期小结、学情报告、今天的老师</b>往期按日期展开；学情报告 2 份、共 9 道错题；多位老师共同记录，家长看到同一份完整记录。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="shot-group">
+          <h4>周末背单词（今日、词库、看板、AI 报听写、批改结果、家长端）</h4>
+          <div class="shot-gallery">
+            <figure class="shot">
+              <img src="assets/img/jq-w-today.jpg" width="660" height="1420" loading="lazy" alt="背单词今日页：今日任务 10 词待完成，每日新词可加减，开始背词，老师领读，本周打卡">
+              <figcaption><b>今日：10 个词待完成</b>每日新词可调；「开始背词」与「老师领读」两个入口，底部是本周打卡。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-w-lib.jpg" width="660" height="1420" loading="lazy" alt="背单词词库页：教材词库分小学、初中、中考加练、孩子词库，列出不熟词库 17 词与错题词库 13 词">
+              <figcaption><b>词库：教材词库 + 孩子词库</b>小学 1A–5B、初中 6A–9B、中考加练；孩子的词库分不熟词库（老师导入）和错题词库（默写错词）。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-w-board.jpg" width="660" height="1420" loading="lazy" alt="孩子的学习看板：不熟词库 17 个词、错题词库 13 个词、错词清单 0 个待巩固，可导入不熟词、拍照批改、领读、复制学习报告">
+              <figcaption><b>学习看板：老师要练哪组一目了然</b>可粘贴词表导入不熟词、把当前错词收进不熟、拍照批改、带读、复制学习报告。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-w-dict-1.jpg" width="660" height="826" loading="lazy" alt="AI 报听写选词页：选孩子的字库、错题词库或自己导入词表，选词书和单元">
+              <figcaption><b>AI 报听写：先选词</b>孩子的字库 / 错题词库 / 自己粘贴词表；再选词书与单元。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-w-dict-2.jpg" width="660" height="1035" loading="lazy" alt="AI 报听写设置：念中文释义、英文单词或中英都念，每个词读几遍，两词间隔 5 到 15 秒">
+              <figcaption><b>怎么报：念法、遍数、间隔</b>中文释义 / 英文单词 / 中英都念；每个词读 2 遍、间隔 8 秒，读完自动留书写时间。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-w-res.jpg" width="660" height="1420" loading="lazy" alt="AI 报听写批改结果：正确率 24%，全对 4、半对 3、未全对 13、总词数 17，逐词标出中文没写、单词没写或单词错">
+              <figcaption><b>批改结果：正确率 24%</b>全对 4 / 半对 3 / 未全对 13 / 总词数 17；逐词标「中文没写 / 单词没写 / 单词错」并给正确答案。</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/jq-w-parent.jpg" width="660" height="1420" loading="lazy" alt="背单词家长端孩子学习情况：今日学习 0%，10 词待完成，学习积累、最近 7 天打卡">
+              <figcaption><b>家长端：孩子学习情况</b>今日学习进度、学过 / 较熟 / 需巩固、最近 7 天打卡与连续天数。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3>两次访谈，改掉了四处「我原以为」</h3>
+        <p>访谈 1 改晚辅，访谈 2 改背单词；每次都是先把组内成员的疑问汇总成问题，再对案主访谈。</p>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>我原以为</th><th>访谈后改成</th><th>为什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>晚辅 · 批改完直接发家长</td><td>老师确认才发给家长</td><td>AI 生成内容存在偏差；前两次可错，第三次不行。发送按钮必须留在老师手里。</td></tr>
+              <tr><td>晚辅 · 小结把每点都讲清</td><td>一科一段，只写家长关心的</td><td>改前六七百字、手机翻两屏，逐题题号、术语式薄弱点、作业全名全塞进来；改后先晚餐、再分科作业、合计、在校表现，每科完成、批改、错因与跟进一次讲完，照老师口吻，不写术语、不重复。</td></tr>
+              <tr><td>背单词 · 词库按牛津导</td><td>按学校教材重导，重导 18 册</td><td>一至四年级沪教版、五年级牛津；机构里孩子来自不同学校，按学校教材才对得上。</td></tr>
+              <tr><td>背单词 · 照市面背单词做</td><td>加「导入词库」，结合晚托</td><td>晚托没巩固的词进周末课；没上晚托也能自带词库。回应的是「周末班招不起来」。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="doc-note">「改后」的小结格式来自组内几版候选：组内几个人各写一版，一起发给案主，她选中了「一科一段」这一版，最终成为程序里的固定格式。</p>
+
+        <h3>我定的四条规则</h3>
+        <div class="reflect-grid">
+          <div class="reflect">
+            <span class="no">01 / 把关</span>
+            <h4>小结不能自动给家长，必须老师确认</h4>
+            <p>程序只负责起稿；发送按钮必须老师点。AI 有偏差，前两次可以错，第三次不行。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">02 / 主观题</span>
+            <h4>不让 AI 判对错，只列出，老师打分</h4>
+            <p>老师按孩子实际完成情况 0–10 打分 + 选表现标签；8 分及以上算对、低于 8 分进错题本，学情再按分数和标签生成。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">03 / 词库</span>
+            <h4>词库按学校教材对应重导</h4>
+            <p>不是按某一家出版社一把梭；一至四年级沪教版、五年级牛津，重导 18 册。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">04 / 小结</span>
+            <h4>小结一科一段，简单明了</h4>
+            <p>先晚餐、再分科作业、合计、在校表现；每科完成、批改、错因与跟进一次说清，照老师口吻。</p>
+          </div>
+        </div>
+
+        <h3>我的贡献</h3>
+        <div class="contrib">
+          <span class="role">我的角色 · 独立开发两个小程序 / 汇总组内疑问并对案主访谈 2 次</span>
+          <h3>从需求文档到能投屏演示，两个小程序由我独立开发；访谈由我汇总组内疑问后对接案主。</h3>
+          <p>这是业务赛道的真实案主项目（上海一家晚托机构，案主金老师），组内每个人最后都要交一份自己的作品。除了开发，我还负责把组员的问题汇总起来，对案主做了两次访谈，再把访谈得到的修改落进程序。</p>
+          <ul class="check-list">
+            <li><b>拆需求：</b>读案主需求文档，把「老师效率 / 家长看不清 / 周末班」拆成两个小程序的边界，写清做什么、不做什么（不接家长群、不直接发消息、不接送、不点名）；</li>
+            <li><b>独立开发晚辅：</b>老师端六个页签（作业、批改、学情、反馈、积分、照片）与家长端五个页签（今日、作业、学情、积分、相册）；拍照识别作业、客观题改判、主观题 0–10 打分、学情报告、小结、积分与兑换；</li>
+            <li><b>独立开发背单词：</b>教材词库与孩子词库、今日任务、老师领读、学习看板、AI 报听写、拍照批改与错题回收；</li>
+            <li><b>汇总与访谈：</b>汇总组内疑问，对案主做了两次访谈；访谈 1 改晚辅 2 处，访谈 2 改背单词 2 处，并把「老师确认才发」「主观题人工打分」「一科一段」落成程序规则；</li>
+            <li><b>修正与边界：</b>处理异常样例，改出「反馈按日留存」「逐题诊断次日清」「主观题 0–10 打分 + 标签」；把准确率、并发、数据本地存写进「还不能说」，给出先试一周 → 补测试 → 再对家长开放的下一步。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 证据 ======================= -->
+    <section class="part wrap" id="evidence" data-part>
+      <div class="part-head">
+        <span class="part-num">03 / EVIDENCE</span>
+        <h2>证据</h2>
+        <span class="en">How I know</span>
+        <p>过程记录、产出物等佐证材料。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">两端都能跑，流程也投屏给案主看过；但准不准、卡不卡、丢不丢数据，还不能说。</p>
+
+        <h3>关键数字</h3>
+        <div class="evidence-stats">
+          <div class="evidence-stat"><b>2<small> 个</small></b><span>微信小程序：晚辅（老师端 + 家长端）与周末背单词</span></div>
+          <div class="evidence-stat"><b>75<small> 名</small></b><span>晚托学生、9 位老师；一位老师同时看 8–12 个孩子</span></div>
+          <div class="evidence-stat"><b>2<small> 次</small></b><span>访谈案主：先汇总组内成员的疑问，再对案主访谈</span></div>
+          <div class="evidence-stat"><b>4<small> 处</small></b><span>访谈后改掉的「我原以为」：晚辅 2 处、背单词 2 处</span></div>
+          <div class="evidence-stat"><b>18<small> 册</small></b><span>按学校教材重导的单词词库：一至四年级沪教版、五年级牛津</span></div>
+          <div class="evidence-stat"><b>0–10<small> 分</small></b><span>主观题由老师打分 + 选标签；≥8 分算对，&lt;8 分进错题本</span></div>
+        </div>
+
+        <h3>谁来做哪一段：AI、程序规则、老师</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>角色</th><th>做什么</th><th>具体边界</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AI 大模型</td><td>识别、批改、起稿</td><td>识别作业照片和手写答案；客观题批改、判对错；写学情报告、小结、举一反三同类题</td></tr>
+              <tr><td>程序规则</td><td>算数、存储、把关</td><td>算正确率、汇总数据；按日期保存、往期可翻；发送按钮必须老师点；主观题低于 8 分自动进错题本</td></tr>
+              <tr><td>老师</td><td>判断、担责</td><td>判主观题、定对错；核对补改小结；0–10 打分 + 选标签；勾晚餐、写表现、点确认</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>这三条边界是我定的，不是 AI 定的：哪些交给程序、哪些必须人点头，写进了流程里。</p>
+
+        <h3>三处异常样例，改成了什么</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>异常样例</th><th>改前</th><th>改后</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>反馈每天归零</td><td>第二天打开，昨天全没了</td><td>反馈留存：按日期保存，一天一条；顶部「12月17日 · 昨天的反馈」，往期可展开</td></tr>
+              <tr><td>逐题诊断会过期</td><td>第二天还是昨天的明细</td><td>只留当天，第二天自动清掉；总结、薄弱点、错题本、举一反三保留</td></tr>
+              <tr><td>主观题给不了学情</td><td>客观题能算分，主观题只列出、没学情</td><td>老师 0–10 打分 + 选标签，按孩子完成情况生成学情；8 分及以上算对，低于 8 分进错题本</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tally">
+          <span>改后自测通过 <b>4 项</b>：错题导出 Word · 逐题诊断 · 按日保存 · 小结格式</span>
+          <span>批改只留 <b>当天</b>，总结与错题长期保留</span>
+        </div>
+
+        <h3>研究过程：每一步留下了什么</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>阶段</th><th>做了什么</th><th>记录在哪</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>需求与选题</td><td>读案主需求文档：75 名学生、9 位老师、1:8–1:12；三件想改的事；不接家长群、不直接发消息、不接送、不点名</td><td>案主需求文档；答辩「需求」「范围」</td></tr>
+              <tr><td>访谈 1</td><td>汇总组内疑问，对案主访谈；晚辅改 2 处：老师确认才发、小结一科一段</td><td>答辩「修正」</td></tr>
+              <tr><td>开发 · 晚辅</td><td>老师端 6 个页签 + 家长端 5 个页签；拍照识别作业、批改确认、学情、反馈、积分</td><td>本页 11 张老师端截图 + 2 张家长端截图；录屏 1</td></tr>
+              <tr><td>异常修正</td><td>三次改动：反馈留存、逐题诊断次日清、主观题 0–10 打分 + 标签</td><td>答辩「改动」；本页「三处异常样例」表</td></tr>
+              <tr><td>访谈 2</td><td>背单词改 2 处：词库按学校教材重导 18 册；加「导入词库」结合晚托</td><td>答辩「周末业务」</td></tr>
+              <tr><td>开发 · 背单词</td><td>教材词库与孩子词库、今日任务、老师领读、学习看板、AI 报听写、批改结果</td><td>本页 7 张截图；录屏 2</td></tr>
+              <tr><td>边界与下一步</td><td>流程投屏给案主看过；列出还不能说与「先试一周 → 补测试 → 再对家长开放」</td><td>答辩「边界」「判断与下一步」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>还不能说的事</h3>
+        <div class="next-card">
+          <h4>五条限制与下一步</h4>
+          <ul class="plain-list">
+            <li><b>还没给真实孩子用过：</b>流程投屏给案主看过，两端都能跑，但只用匿名或仿真样本，没在真实班级里跑过 → 先找低、高年级各 1 位老师试一周，记用时、记错几次；</li>
+            <li><b>批改准确率没底：</b>测试样本过少，还不能完全保证，尤其主观题参考要点会不会跑偏 → 用更多样本补测试，把客观题和主观题分开看；</li>
+            <li><b>高峰并发没测：</b>75 个孩子同时用会不会卡，不知道 → 试用时压测，记录响应时间；</li>
+            <li><b>数据存本地：</b>换设备会丢失 → 改存云端或加导出 / 备份，先把错题本和反馈记录保住；</li>
+            <li><b>成本和商业闭环没算过账：</b>大模型按量计费，费用以案主实际使用为准；背单词反哺晚辅只是初想 → 试一周后按实际调用量估月成本，并记录家长使用情况，看转化是不是真的发生；</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">下一步</span>
+          <p><b>先试一周</b>（低、高年级各 1 位老师，记用时、错几次）→ <b>补测试</b>（批改准确率、高峰并发）→ 内部试完、达标后，<b>再对家长开放</b>。没验证的，我不下结论。</p>
+        </div>
+
+        <h3>交付物与原始材料</h3>
+        <div class="file-list">
+          <a class="file" href="assets/products/jinqing-afterclass.mp4" download>
+            <span class="ico">MP4</span>
+            <span class="meta"><b>jinqing-afterclass.mp4</b><span>晚辅演示录屏 · 1 分 14 秒 · 540×1160（原片 1080×2320，已压缩）· 字幕 / 旁白保留</span></span>
+            <span class="go">下载
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            </span>
+          </a>
+          <a class="file" href="assets/products/jinqing-word.mp4" download>
+            <span class="ico">MP4</span>
+            <span class="meta"><b>jinqing-word.mp4</b><span>背单词演示录屏 · 45 秒 · 540×1160 · 演示账号「我的孩子」，无真实姓名</span></span>
+            <span class="go">下载
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            </span>
+          </a>
+        </div>
+        <p class="doc-note">答辩 PPT 没有上传到网站，里面用到的信息已整理进本页；小程序还在内部试用阶段，没有公开链接。截图与视频中的学生、老师姓名均为仿真数据，作业照片已打码。</p>
+
+        <div class="callout">
+          <span class="callout-label">证据链</span>
+          <p>案主需求（75 名学生 / 9 位老师 / 三件想改的事）→ 汇总组内疑问、访谈 1（晚辅改 2 处）→ 独立开发晚辅老师端 6 页签 + 家长端 5 页签 → 3 处异常样例修正 + 自测 → 访谈 2（背单词改 2 处、重导 18 册）→ 独立开发背单词 → 2 段录屏 + 20 张截图 → 流程投屏给案主看过 → 还不能说（准确率、并发、数据本地存、成本）→ 先试一周 → 补测试 → 再对家长开放。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 04 复盘 ======================= -->
+    <section class="part wrap" id="review" data-part>
+      <div class="part-head">
+        <span class="part-num">04 / REVIEW</span>
+        <h2>复盘</h2>
+        <span class="en">What I learned</span>
+        <p>对作品的总结与反思。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">「一个好的产品并不在于它有多少花哨的功能，关键在于这些功能是否满足了客户的需要，能否解决客户的痛点。」</p>
+
+        <h3>做这两个小程序教会我的四件事</h3>
+        <div class="reflect-grid">
+          <div class="reflect">
+            <span class="no">01 / 客户视角</span>
+            <h4>站在客户的角度发现问题，再改掉</h4>
+            <p>我原以为批改完就该直接发家长，访谈后才知道：AI 生成的内容有偏差，前两次可以错，第三次不行；发送按钮必须留在老师手里。站在客户的角度想，老师要的不是「全自动」，是「不漏作业、少打一段字，但最后这一下由我确认」。开发过程中要一直站在客户角度，发现问题，然后改正。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">02 / 迭代</span>
+            <h4>好产品不是一下子开发出来的</h4>
+            <p>两次访谈改了 4 处，三次异常样例又改了 3 处；从「六七百字、翻两屏」改到「一科一段」，从「反馈每天归零」改到「按日期保存」。要经过很多轮测试、迭代，还有对客户需求的访谈和挖掘，功能才落在真正的需求上。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">03 / 痛点</span>
+            <h4>功能不在多，在有没有解决痛点</h4>
+            <p>不接家长群、不直接发消息、不接送、不点名、不现场讲题——不是不会做，是不在这一次的范围里。晚辅解决「老师被拖住、家长看不清」，背单词回应「周末班招不起来」；要不要加一个功能，我先问它替谁省了哪一步。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">04 / 沟通协作</span>
+            <h4>把老师的话，问成程序里的规则</h4>
+            <p>除了开发，我还负责汇总组内成员的疑问，对案主做了两次访谈。把「老师效率不高」「家长根本不看」「周末班招不起来」这些感受，追问成可以写进程序的具体规则；组内几个人各写一版小结发给案主，她选中「一科一段」这一版。我的沟通表达能力和团队协作能力都得到了提升。</p>
+          </div>
+        </div>
+
+        <h3>做得不够好的地方</h3>
+        <div class="next-card">
+          <h4>五个不足与下一步</h4>
+          <ul class="plain-list">
+            <li><b>还没给真实孩子用过：</b>只跑过匿名或仿真样本 → 先找低、高年级各 1 位老师试一周，记用时、记错几次；</li>
+            <li><b>批改准确率没底：</b>测试样本过少，不能完全保证 → 用更多样本补测试，把客观题和主观题分开看；</li>
+            <li><b>高峰并发没测：</b>75 个孩子同时用会不会卡不知道 → 试用时压测并记录响应时间；</li>
+            <li><b>数据存在本地：</b>换设备会丢 → 改存云端或加导出 / 备份；</li>
+            <li><b>成本和商业闭环只是初想：</b>大模型按量计费、晚辅与背单词互相引流都还没有数据 → 试一周后按实际用量估月成本，并记录家长使用情况。</li>
+          </ul>
+        </div>
+
+        <div class="quote-end">
+          <span>没验证的，我不下结论。</span>
+          <small>— 这次答辩最想说的一句</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 上下篇 ======================= -->
+    <div class="wrap">
+      <nav class="work-nav" aria-label="作品导航">
+        <a class="prev" href="work-questionnaire.html">
+          <span class="dir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            上一篇
+          </span>
+          <b>顾客之声 VOC 问卷工具</b>
+          <span class="sub">四轮 + 人工审核：把 124 条评论变成一张带分支的问卷</span>
+        </a>
+        <a class="next" href="index.html#works">
+          <span class="dir">全部作品
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <b>回到作品列表</b>
+          <span class="sub">十一个作品，按同一结构整理</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        © <span data-year>2026</span> 杨可洢 · 个人作品集
+      </span>
+      <span class="footer-links">
+        <a href="index.html#method">整理方法</a>
+        <a href="index.html#works">作品</a>
+        <a href="work-agent.html">办公智能体选型</a>
+        <a href="work-quadrant.html">四象限 Skill</a>
+        <a href="work-salary.html">薪酬并轨</a>
+        <a href="work-xianghe.html">销售助手</a>
+        <a href="work-ticket.html">票据核验</a>
+        <a href="work-hotel.html">酒店用品工具</a>
+        <a href="work-qingrong.html">顾客声音分析</a>
+        <a href="work-maoking.html">猫王音响调研</a>
+        <a href="work-coffee.html">库迪瑞幸调研</a>
+        <a href="work-questionnaire.html">VOC 问卷工具</a>
+        <a href="work-jinqing.html">晚辅小程序</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
