@@ -923,7 +923,7 @@
 }
 
 @media (max-width: 760px) {
-  .two-col, .finding-grid, .conclusion-grid, .reflect-grid, .quad-map { grid-template-columns: 1fr; }
+  .two-col, .finding-grid, .conclusion-grid, .reflect-grid, .quad-map, .doc-grid { grid-template-columns: 1fr; }
   .two-col.wide-left { grid-template-columns: 1fr; }
   .evidence-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-stats { grid-template-columns: 1fr; }
@@ -1059,6 +1059,46 @@
   line-height: 1.85;
   text-wrap: pretty;
 }
+
+/* 文档链接卡（第 08 个作品：不放原文图片，直接给飞书文档入口） */
+.doc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+@media (max-width: 700px) {
+  .doc-grid { grid-template-columns: 1fr; }
+}
+.doc-link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.doc-link .launch-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 22px;
+}
+.doc-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.doc-go svg { width: 13px; height: 13px; flex: none; transition: transform 0.22s ease; }
+.doc-link:hover .doc-go svg { transform: translate(2px, -2px); }
+.part-body p.doc-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
 .launch-actions {
   display: flex;
   align-items: center;
@@ -1164,6 +1204,8 @@
 }
 .data-table td.bad { color: #b45309; font-weight: 600; white-space: nowrap; }
 [data-theme="dark"] .data-table td.bad { color: #f0bd85; }
+.data-table td.good { color: #2f6b4f; font-weight: 600; white-space: nowrap; }
+[data-theme="dark"] .data-table td.good { color: #8fd4ac; }
 .data-table tr.is-warn td { background: rgba(232, 164, 92, 0.07); }
 .data-table.rules { min-width: 660px; }
 .data-table.result { min-width: 800px; }
