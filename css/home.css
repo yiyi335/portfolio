@@ -1267,6 +1267,110 @@
   text-align: center;
 }
 
+/* 作品 10：顾客之声 VOC 问卷工具 */
+.viz-vq {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 86% 10%, rgba(255, 255, 255, 0.95), transparent 46%),
+    linear-gradient(160deg, #edf5ef 0%, #f7f1e5 100%);
+}
+.viz-vq .vq-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  flex: 1;
+}
+.viz-vq .vq-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 7px 4px 6px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(21, 23, 28, 0.08);
+  text-align: center;
+}
+.viz-vq .vq-step i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: #2f7a55;
+}
+.viz-vq .vq-step b {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #15171c;
+  white-space: nowrap;
+}
+.viz-vq .vq-step span {
+  margin-top: 1px;
+  font-size: 8.5px;
+  color: rgba(21, 23, 28, 0.55);
+  white-space: nowrap;
+}
+.viz-vq .vq-sheet {
+  margin-top: 7px;
+  padding: 1px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(21, 23, 28, 0.09);
+  box-shadow: 0 14px 30px -22px rgba(31, 80, 55, 0.45);
+}
+.viz-vq .vq-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(21, 23, 28, 0.1);
+  font-size: 9px;
+}
+.viz-vq .vq-row:last-child { border-bottom: 0; }
+.viz-vq .vq-row span {
+  flex: none;
+  width: 19px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: #2f7a55;
+}
+.viz-vq .vq-row em {
+  flex: 1;
+  min-width: 0;
+  font-style: normal;
+  color: rgba(21, 23, 28, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viz-vq .vq-row b {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 23, 28, 0.12);
+  font-size: 7.5px;
+  font-weight: 600;
+  color: rgba(21, 23, 28, 0.5);
+  white-space: nowrap;
+}
+.viz-vq .vq-row.hot b {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.35);
+  background: rgba(180, 83, 9, 0.06);
+}
+.viz-vq .vq-foot {
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  color: rgba(21, 23, 28, 0.42);
+  text-align: center;
+}
+
 /* 票据 / 库存两张并排卡：中窄屏下加密排版、略增视觉块高度，避免内容被裁切 */
 
 @media (min-width: 901px) and (max-width: 1140px) {
@@ -1282,6 +1386,13 @@
   .viz-hotel .hrow { padding: 6px 0; gap: 8px; font-size: 10.5px; }
   .viz-hotel .hrow span:nth-child(2) { font-size: 11px; }
   .viz-hotel .h-foot { font-size: 9px; }
+  .viz-vq .vq-flow { gap: 5px; margin-top: 8px; }
+  .viz-vq .vq-step { padding: 6px 4px 5px; }
+  .viz-vq .vq-step b { font-size: 10px; }
+  .viz-vq .vq-step span { font-size: 8px; }
+  .viz-vq .vq-sheet { margin-top: 6px; padding: 1px 9px; }
+  .viz-vq .vq-row { padding: 4px 0; font-size: 8.5px; }
+  .viz-vq .vq-foot { margin-top: 5px; font-size: 8px; }
 }
 
 @media (min-width: 641px) and (max-width: 900px) {
@@ -1307,7 +1418,13 @@
   .viz-hotel .h-foot { margin-top: 7px; font-size: 9px; }
 }
 
+@media (max-width: 640px) {
+  .work-viz.viz-vq { aspect-ratio: 4 / 3.45; }
+}
+
 @media (max-width: 380px) {
+  .work-viz.viz-ticket,
+  .work-viz.viz-vq { aspect-ratio: 4 / 3.6; }
   .work-viz.viz-ticket,
   .work-viz.viz-hotel { aspect-ratio: 4 / 4.3; }
   .work-viz.viz-mk { aspect-ratio: 4 / 3.9; }
@@ -1321,11 +1438,20 @@
   .viz-cf .cf-bar { height: 4px; margin-top: 4px; }
   .viz-cf .cf-issue { margin-top: 5px; font-size: 8.5px; }
   .viz-cf .cf-foot { margin-top: 6px; font-size: 8px; }
+  .viz-vq .vq-flow { gap: 4px; margin-top: 8px; }
+  .viz-vq .vq-step { padding: 6px 3px 5px; }
+  .viz-vq .vq-step b { font-size: 10px; }
+  .viz-vq .vq-step span { font-size: 8px; }
+  .viz-vq .vq-sheet { margin-top: 6px; padding: 1px 8px; }
+  .viz-vq .vq-row { padding: 4px 0; gap: 5px; }
+  .viz-vq .vq-row em { font-size: 8px; }
+  .viz-vq .vq-foot { margin-top: 6px; font-size: 8px; }
 }
 
 @media (max-width: 330px) {
   .work-viz.viz-ticket,
   .work-viz.viz-hotel { aspect-ratio: 4 / 4.7; }
+  .work-viz.viz-vq { aspect-ratio: 4 / 4; }
 }
 
 /* ---------- 宽屏：作品三列一行 ---------- */
@@ -1421,4 +1547,15 @@
   .viz-cf .cf-bar { height: 5px; margin-top: 5px; }
   .viz-cf .cf-issue { margin-top: 6px; font-size: 9px; }
   .viz-cf .cf-foot { font-size: 8.5px; }
+
+  /* 10 VOC 问卷工具 */
+  .viz-vq .vq-flow { gap: 5px; margin-top: 9px; }
+  .viz-vq .vq-step { padding: 7px 4px 6px; }
+  .viz-vq .vq-step b { font-size: 10.5px; }
+  .viz-vq .vq-step span { font-size: 8px; }
+  .viz-vq .vq-sheet { margin-top: 7px; padding: 1px 9px; }
+  .viz-vq .vq-row { padding: 4px 0; font-size: 8.5px; gap: 5px; }
+  .viz-vq .vq-row span { font-size: 7.5px; width: 18px; }
+  .viz-vq .vq-row b { font-size: 7px; padding: 1px 5px; }
+  .viz-vq .vq-foot { font-size: 8px; }
 }

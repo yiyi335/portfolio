@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOC 问卷工具 · 杨可洢作品集</title>
+  <meta name="description" content="把顾客 VOC 做成问卷调研工具：先给顾客原话逐条打标签（来源、态度、主题与原词），再按四轮走——第一轮给候选维度由人选，第二轮把维度写成中性的试访问题，第三轮接住原话里的一个词追问，第四轮生成 5 列、两条路径、带记录字段的问卷，最后人工审核一遍。以课堂模拟的绿瓶水 124 条 VOC 为例子走完全程。按「依据 → 作品 → 证据 → 复盘」整理。">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ky-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="杨可洢 · 作品集 首页">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        <span class="brand-text">
+          <b>杨可洢</b>
+          <span>Portfolio · 2026</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#method">整理方法</a>
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于我</a>
+        </nav>
+        <a class="nav-mobile" href="index.html#works">作品</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= 作品头部 ======================= -->
+    <section class="work-hero">
+      <div class="wrap">
+        <div class="work-top">
+          <a class="back-list" href="index.html#works">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回作品列表
+          </a>
+          <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a><span>/</span><a href="index.html#works">作品</a><span>/</span><span>10 VOC 问卷工具</span>
+          </nav>
+        </div>
+        <div class="work-hero-grid">
+          <div>
+            <p class="work-kicker">10 · 效率工具 · 顾客之声</p>
+            <h1>顾客之声 VOC<br>问卷工具</h1>
+            <p class="work-lead">顾客评论读完了，下一步要问顾客什么？我把这套做法做成了一个可复用的 Skill：先给顾客原话逐条打标签，再按四轮走——<b>给候选维度由人来选 → 把维度写成中性的试访问题 → 接着顾客原话里的一个词追问 → 生成带分支和记录字段的问卷</b>；生成完还不算，还要<b>人工审核一遍</b>。以课堂模拟的绿瓶水 124 条 VOC 为例子，完整走了一遍，最后删掉 1 题、改写 1 题。</p>
+          </div>
+          <dl class="work-meta-grid">
+            <div><dt>时间</dt><dd>2026.12</dd></div>
+            <div><dt>类型</dt><dd>个人作业 · 自研 Skill（课堂模拟，非品牌委托）</dd></div>
+            <div><dt>我的角色</dt><dd>规则梳理 / Skill 封装与校验 / 绿瓶水示例运行 / 人工审核</dd></div>
+            <div><dt>交付物</dt><dd>1 个 Skill 包（ZIP · 20 个文件）+ 1 份飞书使用记录</dd></div>
+          </dl>
+        </div>
+        <div class="work-stats">
+          <div class="work-stat"><b>4<small> 轮</small></b><span>选维度 → 中性题 → 追原话 → 生成问卷，不可跳</span></div>
+          <div class="work-stat"><b>124<small> 条</small></b><span>绿瓶水模拟 VOC，编号 W-SIM-001–124（教学虚构）</span></div>
+          <div class="work-stat"><b>9<small> 条</small></b><span>硬门禁 G1–G9，用脚本做机械校验</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 四段式导航 ======================= -->
+    <nav class="subnav" aria-label="案例结构" data-subnav>
+      <div class="wrap subnav-inner">
+        <a href="#basis"><span class="n">01</span>依据</a>
+        <a href="#work"><span class="n">02</span>作品</a>
+        <a href="#evidence"><span class="n">03</span>证据</a>
+        <a href="#review"><span class="n">04</span>复盘</a>
+        <a class="subnav-back" href="index.html#works" title="返回作品列表" aria-label="返回作品列表"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>作品列表</a>
+      </div>
+    </nav>
+
+    <!-- ======================= 01 依据 ======================= -->
+    <section class="part wrap" id="basis" data-part>
+      <div class="part-head">
+        <span class="part-num">01 / BASIS</span>
+        <h2>依据</h2>
+        <span class="en">Why this topic</span>
+        <p>课题背景、选题与问题来源。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">「顾客的评论看完了，接下来要问顾客什么？」</p>
+
+        <h3>课题背景</h3>
+        <p>前面几个作品（青榕 3,647 条、库迪 × 瑞幸 42 条、猫王 30 条）做的都是「听顾客已经说了什么」。但评论大多是<b>事后重构</b>——能用来出题，不能直接当动作证据。要知道顾客站在货架前那一次到底怎么挑、犹豫了什么，得有一份问得出口、答案落得到记录字段的问卷。</p>
+        <p>这是<b>课堂模拟作业</b>：资料是 124 条绿瓶水模拟评价（W-SIM-001–124，全库标注「教学虚构」），业务决定是——面向这款产品的客户设计问卷，调研<b>购买动因与顾虑</b>，挖掘顾客购买或不购买的原因。我把课堂上用的四轮做法，连同前置的评论筛选打标签，一起做成了一个能重复用的 Skill。</p>
+
+        <h3>工具是什么、不做什么</h3>
+        <div class="two-col">
+          <div class="card">
+            <span class="card-label">工具形态 · 用户级 Skill</span>
+            <h4>规则 + 脚本 + 模板 + VOC 缓存</h4>
+            <p>一个文件夹、20 个文件：<b>SKILL.md</b> 总纲、9 份规则说明、5 个校验与生成脚本、5 个资产（VOC 库镜像与离线缓存、规格模板、四轮空表、问卷骨架）。放到本机技能目录，下次做问卷时按触发词自动启用。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">适用边界</span>
+            <h4>只做「单次真实经历的回忆式访谈」</h4>
+            <p>不做大样本量表、满意度打分、NPS——那些回答的是「一群人平均打几分」；这个工具回答的是「那一次具体动作是什么」。判断一句话：答案要落到某一次具体动作就走它，要落到一群人平均打几分就不走。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">要回答的问题</span>
+          <p>怎样让「顾客评论」变成一份<b>顾客答得上、答案落得到记录字段</b>的问卷？工具生成之后，<b>哪里必须留给人来审</b>？</p>
+        </div>
+
+        <h3>边界：这次不做什么</h3>
+        <p><b>全库教学虚构</b>：124 条评价不能拿来算比例、当真实市场数据；这是个人作业，不是品牌委托；工具交付的是<b>问卷和记录字段</b>，不是调研发现；它也不替代人——维度选哪些、题目能不能交，由人拍板。</p>
+      </div>
+    </section>
+
+    <!-- ======================= 02 作品 ======================= -->
+    <section class="part wrap" id="work" data-part>
+      <div class="part-head">
+        <span class="part-num">02 / WORK</span>
+        <h2>作品</h2>
+        <span class="en">What I made</span>
+        <p>课题原作，以及我在项目里的个人贡献。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">124 条 VOC → 逐条打标签 → 四轮 → 14 行带分支的问卷 → 人工删 1 题、改 1 题。</p>
+
+        <h3>我怎么做：从顾客评论到问卷的七步</h3>
+        <div class="step-list">
+          <div class="step">
+            <span class="n">01</span>
+            <div>
+              <h4>先用标签把评论变成线索（前置 A）</h4>
+              <p>把已有的顾客原话逐条标成 <b>编号，来源类型，态度（主题：原词）</b>：来源分电商评价、社交平台评论、线下拦访、问卷开放题；态度只用正向、负向、混合、中性、无法判断五种；混合不拆两行、不只留一面；原话没提的主题不写进括号。先取原话再标，不凭编号段猜。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <div>
+              <h4>进问卷前先甄别、先贴标签（第零步）</h4>
+              <p>3–5 道甄别题只问事实——经历窗、是不是本人决策、排除项、渠道；开口前按封闭词表打 <code>tag_pre</code>；不通过就终止，但必须记下终止原因，用来算拦截率；输出后停下等确认，确认之前不写任何题。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <div>
+              <h4>第一轮：给出候选维度，停下等人选</h4>
+              <p>据业务决定列 5–8 个候选维度，每一行写清「要回答的问题｜需要的证据｜答案用在哪里」，第三列必须落到能执行的动作。示例这次提出 8 个候选：场景、规格先后、候选集、决定依据、价格、犹豫点、替代方案、惯性；最后由我圈定 3 个——<b>场景、候选集、决定依据</b>。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">04</span>
+            <div>
+              <h4>第二轮：把选中的维度写成中性试访题</h4>
+              <p>一题只问一件事，每题写清想取得的证据；用「拿」不用「买」，没买的人也能答；顺序固定——先问哪家店，再让对方自由回忆看到过什么，最后才问有没有比较，价格放最后。这次写了 <b>11 句</b>能直接问出口的问句。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">05</span>
+            <div>
+              <h4>第三轮：接住原话里的一个词追问</h4>
+              <p>挑虚词不挑名词。示例里抓住「<b>顺手</b>」，发现「伸手之前有没有找这一步」还没说清，只给下一句：「你是先看见它才伸手，还是手伸出去才看见的？」动作链闭合、再问只能得到形容词、对方开始重复上一句，满足任一就收住。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">06</span>
+            <div>
+              <h4>第四轮：生成带分支、带记录字段的问卷</h4>
+              <p>五列：题干｜题型｜选项或开放输入｜出现条件｜记录字段。<b>比较过和没比较分成两条路径</b>，各自写清跳过哪几题、在问价格之前汇合；实际拿了什么与假设缺货会换什么分开记；记不清的人直接跳到问平时习惯那题；价格按未提、提示后、实付<b>三处分记、不合并</b>。最后用脚本过一遍九条门禁。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">07</span>
+            <div>
+              <h4>生成之后，人工再审核一遍</h4>
+              <p>工具出的是合规稿，能不能交由人定。我删掉了与调研主题无关的 Q3（货架怎么摆能吸引注意）；把 Q7 从「那一排上有没有你看到、但没打算拿的」改成「<b>你在决定拿这款水之前，有没有什么犹豫、担心的地方？</b>」——原题容易得到「没有」这类无效回答，还可能聊到别的品牌；改后真人试填，对方答「会担心口感会不会偏怪，还有价格会不会比别的水贵一点」。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>工具本体：一个 Skill 压缩包 + 一份使用记录</h3>
+        <p>技能包可以直接下载（ZIP，解压后是一整个 Skill 文件夹）；完整的使用记录——筛选与逐条标注、四轮运行、最终问卷表、人工把关——放在飞书文档里。点下面的卡片直接下载或打开。</p>
+        <div class="doc-grid">
+          <a class="launch doc-link" href="assets/products/purchase-recall-questionnaire.zip" download>
+            <div class="launch-body">
+              <span class="launch-kicker">SKILL 01 · 工具本体</span>
+              <h4>买水问卷四轮工具（purchase-recall-questionnaire）</h4>
+              <p>总纲 + 9 份规则说明 + 5 个校验与生成脚本 + VOC 库镜像与缓存；解压后放到本机技能目录即可重复使用。</p>
+              <span class="doc-go">下载 ZIP 技能包
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+              </span>
+            </div>
+          </a>
+          <a class="launch doc-link" href="https://fcnuyt8f2mwz.feishu.cn/docx/LANFdEu7YoAEBgxBlB3cU66knpf?from=from_copylink" target="_blank" rel="noopener">
+            <div class="launch-body">
+              <span class="launch-kicker">DOC 02 · 使用记录</span>
+              <h4>杨可洢 · VOC 问卷工具（绿瓶水示例）</h4>
+              <p>工具形态与申报层级、筛选与逐条标注、四轮运行记录、最终问卷表、人工把关与局限。</p>
+              <span class="doc-go">打开飞书文档
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+        <p class="doc-note">飞书文档 · 若打不开，请先把文档分享权限设为「获得链接的人可阅读」；技能包为 ZIP 压缩包，浏览器可能直接下载。</p>
+
+        <h3>生成稿节选：5 列、两条路径的问卷</h3>
+        <p>下面是问卷表里比较有代表性的 8 行（全表共 10 个题号、14 行——Q3、Q6、Q7、Q9 因两条路径各出现两次）。<b>「出现条件」这一列写的就是跳题与汇合</b>，不是给人看的备注。</p>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>题号</th><th>题干</th><th>题型</th><th>选项或开放输入</th><th>出现条件</th><th>记录字段</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Q1</td><td>最近一次你站在卖瓶装水的那一排前面，是哪一家店？</td><td>开放+店型单选</td><td>店名开放填；店型：便利店、超市、小卖部、加油站、其他</td><td>全员 · 第一题</td><td>store_name、store_type</td></tr>
+              <tr><td>Q3</td><td>你走到那排前面的时候，记得看到过哪些水？</td><td>开放 · 自由回忆</td><td>受访者自述，主访只记不引；允许「记不清」</td><td>全员</td><td>recall_free[]、recall_n</td></tr>
+              <tr><td>Q4</td><td>最后你手上拿的是哪一个？</td><td>开放+实拍</td><td>品牌、规格、容量；空手记未购买</td><td>全员</td><td>choice_actual、purchased</td></tr>
+              <tr><td>Q5</td><td>拿之前，你有没有把两瓶以上放在一起看过？</td><td>单选</td><td>有 / 没有 / 记不清</td><td>全员</td><td>compare（1 / 0 / NA）</td></tr>
+              <tr><td>Q6</td><td>你当时比的是哪一点？</td><td>开放+多选</td><td>价格、容量、品牌、水源、口味、包装、日期</td><td>compare = 1</td><td>criteria_used[]</td></tr>
+              <tr><td>Q7</td><td>那一排上有没有你看到、但没打算拿的？</td><td>开放</td><td>自由列举，允许「没有」</td><td>compare = 0 且不是「说不上来」</td><td>excluded_raw[]</td></tr>
+              <tr><td>Q8</td><td>如果那天你常拿的那款卖完了，你会怎么办？</td><td>开放 · 假设</td><td>自由叙述</td><td>compare = 0</td><td>choice_if_oos（hypothetical = 1）</td></tr>
+              <tr><td>Q9</td><td>那天你有没有留意到价格？</td><td>单选+开放</td><td>留意了（填金额）/ 没留意 / 记不清</td><td>全员 · 汇合点</td><td>price_mentioned、price_after_prompt</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>两条路径怎么走：</b>比较过的走 Q6「你当时比的是哪一点？」→ Q7「比的时候有没有哪一点让你停了一下？」；没比较的走 Q6「常拿的正好在，还是扫了一眼才拿的？」→ Q7「有没有看到但没打算拿的？」→ Q8「如果常拿的那款卖完了，会怎么办？」。两条路在 <b>Q9「那天有没有留意到价格？」之前汇合</b>，之后一起问 Q10「这一款你平时也常拿吗？」；记不清的人直接跳到 Q10。</p>
+
+        <h3>四轮里，我真正做的判断</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>轮次</th><th>工具给了什么</th><th>我做了什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>第一轮 · 选维度</td><td>提出 8 个候选维度</td><td>圈定 3 个：场景、候选集、决定依据；不选维度就不往下写题</td></tr>
+              <tr><td>第二轮 · 中性题</td><td>11 句能直接问出口的中性问句</td><td>定下每题想取得的证据：场景与需求来历、自己说出的候选集、实际拿走的那瓶、有没有比较、明确依据、隐性顾虑、排除项、缺货反事实、价格是否进入判断、平时习惯</td></tr>
+              <tr><td>第三轮 · 追原话</td><td>四格记录：引用原词、刚知道的事、仍缺的证据、下一句怎么问</td><td>抓住原词「顺手」，追一句「先看见它才伸手，还是手伸出去才看见」</td></tr>
+              <tr><td>第四轮 · 生成问卷</td><td>5 列 14 行、两条路径、九条门禁校验</td><td>人工审核：删 Q3、改 Q7、真人试填；并写明「收住追问」目前没有客观标准</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>我的贡献</h3>
+        <div class="contrib">
+          <span class="role">我的角色 · 规则梳理 / Skill 封装与校验 / 绿瓶水示例运行 / 人工审核</span>
+          <h3>把课堂上的四轮提示词，做成一个下次还能用的工具。</h3>
+          <p>这是个人作业，资料是课堂模拟的 124 条教学虚构评价，不是品牌委托。工具里的规则、脚本、模板，绿瓶水这一遍从打标签到出问卷的运行，以及最后一轮人工删改，都由我完成。</p>
+          <ul class="check-list">
+            <li><b>先把做法说清楚：</b>四轮各在哪停、产出长什么样、什么算做完——停收判据、三条追问收住判据、九条门禁逐条写进规则；</li>
+            <li><b>做成能执行的检查：</b>check_round.py 查前置与四轮格式、check_questionnaire.py 查九条门禁、build_questionnaire.py 生成 md / xlsx / csv、voc.py 按编号取原话、review_labels.py 校验标签行式与原词回搜；</li>
+            <li><b>接上 VOC 库：</b>124 条镜像 xlsx + 离线缓存，取原话一律走工具、不手抄，引用不存在的编号直接 FAIL；</li>
+            <li><b>用绿瓶水走完一遍：</b>先筛掉 13 条（空泛 7、特殊场景 2、物流 4），标注 14 条来源与态度，再走完四轮出一张 14 行问卷；</li>
+            <li><b>人工把关并写清边界：</b>删 Q3、改 Q7、真人试填；把「教学虚构不外推」「追问收住没有硬判据」写进局限。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 证据 ======================= -->
+    <section class="part wrap" id="evidence" data-part>
+      <div class="part-head">
+        <span class="part-num">03 / EVIDENCE</span>
+        <h2>证据</h2>
+        <span class="en">How I know</span>
+        <p>过程记录、产出物等佐证材料。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">124 条原话能回查，四轮记录在册，问卷里每道题都有记录字段。</p>
+
+        <h3>关键数字</h3>
+        <div class="evidence-stats">
+          <div class="evidence-stat"><b>4<small> 轮</small></b><span>选维度 → 中性题 → 追原话 → 生成问卷，不可跳</span></div>
+          <div class="evidence-stat"><b>124<small> 条</small></b><span>绿瓶水模拟 VOC（W-SIM-001–124），全部标注「教学虚构」</span></div>
+          <div class="evidence-stat"><b>13<small> 条</small></b><span>先筛掉的样本：空泛 7 · 特殊场景 2 · 物流 4</span></div>
+          <div class="evidence-stat"><b>8 → 3<small> 个</small></b><span>候选维度 → 我圈定的 3 个：场景、候选集、决定依据</span></div>
+          <div class="evidence-stat"><b>20<small> 个</small></b><span>工具包文件：1 总纲 + 9 规则 + 5 脚本 + 5 资产</span></div>
+          <div class="evidence-stat"><b>9<small> 条</small></b><span>硬门禁 G1–G9；工具自测通过 20 项、警告 0、未过 0</span></div>
+        </div>
+
+        <h3>工具包里有什么</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>层</th><th>文件</th><th>作用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>总纲</td><td>SKILL.md</td><td>何时启用、核心立场、前置 A 打标签、第零步甄别、四轮主线、硬门禁、红线、文件地图</td></tr>
+              <tr><td>规则 · references（9 份）</td><td>review-labeling / screening / four-rounds / question-rules / dimension-library / branch-design / record-schema / voc-library / acceptance-criteria</td><td>评价打标签口径与主题词表、前置甄别与标签词表、四轮逐字模板与停收判据、九条门禁判据与反例、候选维度库、追问与分支设计、字段命名与价格三记、VOC 库用法、交付前自检</td></tr>
+              <tr><td>脚本 · scripts（5 个）</td><td>check_round.py / check_questionnaire.py / build_questionnaire.py / voc.py / review_labels.py</td><td>四轮格式校验、九条门禁校验、生成 md / xlsx / csv 并自动附引用原话、按编号取原话（import-cache / sync / get / list / stat / check）、标签行式与原词回搜校验并导出明细表</td></tr>
+              <tr><td>资产 · assets（5 个）</td><td>voc_source.xlsx / voc_cache.json / spec_template.json / round_templates.md / table_template.md</td><td>VOC 库镜像（124 条）与离线缓存、规格模板、四轮空表、换品类的问卷骨架</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>绿瓶水这次：筛选与逐条标注</h3>
+        <p>124 条里先筛掉 <b>13 条</b>并写明理由：空泛评价、没有实质价值的 7 条（W-SIM-005、017、018、057、099、100、111），属于特殊使用场景的 2 条（065、067），讲物流、与本次调研目的无关的 4 条（007、015、021、035）。下表是保留下来的标注样例（摘自使用记录「二、业务决定与原话样本」）。</p>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>编号</th><th>来源类型</th><th>态度（主题：原词）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>W-SIM-008</td><td>电商评价</td><td>正向（外观）</td></tr>
+              <tr><td>W-SIM-020</td><td>电商评价</td><td>正向（便携）</td></tr>
+              <tr><td>W-SIM-023</td><td>电商评价</td><td>混合（价格实惠，瓶盖割手）</td></tr>
+              <tr><td>W-SIM-037</td><td>电商评价</td><td>正向（口感口味：柔和不涩）</td></tr>
+              <tr><td>W-SIM-061</td><td>社交平台评论</td><td>负向（使用场景：开车不方便单手拧，便利性）</td></tr>
+              <tr><td>W-SIM-075</td><td>线下拦访</td><td>中性（价格）</td></tr>
+              <tr><td>W-SIM-087</td><td>线下拦访</td><td>负向（温度偏好，健康顾虑）</td></tr>
+              <tr><td>W-SIM-106</td><td>问卷开放题</td><td>正向（使用场景：运动，瓶口设计：合适）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tally">
+          <span>被标注样例 <b>14 条</b></span>
+          <span>来源 <b>4 类</b>：电商评价 · 社交平台 · 线下拦访 · 问卷开放题</span>
+          <span>态度只用 <b>5 种</b>：正向 / 负向 / 混合 / 中性 / 无法判断</span>
+        </div>
+
+        <h3>研究过程：每一步留下了什么记录</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>阶段</th><th>做了什么</th><th>记录在哪</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>工具封装</td><td>从课堂四轮提示词出发，加前置评论筛选打标签、加脚本校验，整理成 Skill（v1.0 → v2.0 → v2.1 → v2.2，12-04、12-05），后续补上评价标签与前置甄别</td><td>技能包 SKILL.md、references、scripts；说明文档「版本记录」</td></tr>
+              <tr><td>筛选与标注</td><td>124 条中筛掉 13 条并写明理由；标注 14 条来源类型与态度（主题：原词）</td><td>使用记录「二、业务决定与原话样本」</td></tr>
+              <tr><td>第一轮 · 选维度</td><td>提出 8 个候选维度，停下等人选；最终选定 场景、候选集、决定依据</td><td>使用记录「三、四轮运行记录」</td></tr>
+              <tr><td>第二轮 · 中性题</td><td>写 11 句中性试访题，每题附想取得的证据；顺序：哪家店 → 自由回忆 → 有没有比较</td><td>同上</td></tr>
+              <tr><td>第三轮 · 追原话</td><td>引原词「顺手」；下一句：「你是先看见它才伸手，还是手伸出去才看见的？」</td><td>同上</td></tr>
+              <tr><td>第四轮 · 生成问卷</td><td>5 列 14 行；比较 / 没比较两条路径在 Q9 前汇合；价格三记不合并；实际与假设分开记</td><td>使用记录「四、最终问卷」表格</td></tr>
+              <tr><td>人工把关</td><td>删 Q3、改 Q7、真人试填；写明卡点与未提维度</td><td>使用记录「五、人工把关」「七、局限与待补证」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>人工把关：改了哪里、为什么</h3>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>位置</th><th>生成稿</th><th>人工改动</th><th>理由与结果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Q3</td><td>货架怎么摆能吸引顾客注意</td><td>删掉</td><td>调研方向是顾客的购买动因与顾虑；这题问的是货架陈列，和调研主题无关</td></tr>
+              <tr><td>Q7</td><td>那一排上有没有你看到、但没打算拿的</td><td>改成「你在决定拿这款水之前，有没有什么犹豫、担心的地方？」</td><td>原题容易得到「没有」这类无效回答，还可能聊到其他品牌，收集不到针对这款产品的顾虑；改后直接聚焦犹豫与担心</td></tr>
+              <tr><td>真人试填</td><td>—</td><td>用改后的 Q7 试填一次</td><td>试填者答：「会担心口感会不会偏怪，还有价格会不会比别的水贵一点」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>局限与待补证</h3>
+        <div class="next-card">
+          <h4>四条限制</h4>
+          <ul class="plain-list">
+            <li><b>追问「证据够了就收住」没有客观标准：</b>没有统一判据，只能按业务目标权衡边界，容易追问不够，或追问过多、冗余——工具说明里也把这条列为「仍卡在」；</li>
+            <li><b>维度留哪些仍靠人判断：</b>脚本只能查格式和条数，查不了「这个维度值不值得问」；</li>
+            <li><b>原话未提到的维度：</b>复购意愿、包装感受在 124 条里没有出现，就写「未提」；受访者只说了口感方面的顾虑，不代表没有其他影响购买的因素；</li>
+            <li><b>待补证问题：</b>这款水哪些方面让你满意，会让你之后还想选它？另外，全库为教学虚构，不能算比例、不能当真实市场数据。</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">这次相对课堂提示词改了什么</span>
+          <p>在课堂提示词基础上，我<b>前置了评论筛选打标签</b>（先把 124 条原话筛干净、标清楚来源与态度再选维度），<b>提问聚焦动机与顾虑</b>——为了拿到更多元的用户观点、挖掘购买取舍的真实原因，支撑问卷设计。</p>
+        </div>
+
+        <h3>交付物与原始材料</h3>
+        <div class="file-list">
+          <a class="file" href="assets/products/purchase-recall-questionnaire.zip" download>
+            <span class="ico">ZIP</span>
+            <span class="meta"><b>purchase-recall-questionnaire.zip</b><span>技能包 · 20 个文件：SKILL.md、9 份规则说明、5 个脚本、5 个资产（含 124 条 VOC 镜像与离线缓存）</span></span>
+            <span class="go">下载
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            </span>
+          </a>
+          <a class="file" href="https://fcnuyt8f2mwz.feishu.cn/docx/LANFdEu7YoAEBgxBlB3cU66knpf?from=from_copylink" target="_blank" rel="noopener">
+            <span class="ico">DOC</span>
+            <span class="meta"><b>杨可洢_VOC问卷工具（使用记录）</b><span>飞书文档 · 工具形态、筛选与标注、四轮记录、最终问卷表、人工把关、局限与待补证</span></span>
+            <span class="go">打开
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">证据链</span>
+          <p>124 条模拟 VOC → 筛掉 13 条并写明理由 → 标注 14 条来源与态度 → 8 个候选维度由我圈定 3 个 → 11 句中性试访题 → 引「顺手」追 1 句 → 5 列 14 行问卷（两条路径在 Q9 前汇合、价格三记、实际与假设分开）→ 九条门禁校验 + 人工删 Q3 / 改 Q7 / 试填 → 局限与待补证。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 04 复盘 ======================= -->
+    <section class="part wrap" id="review" data-part>
+      <div class="part-head">
+        <span class="part-num">04 / REVIEW</span>
+        <h2>复盘</h2>
+        <span class="en">What I learned</span>
+        <p>对作品的总结与反思。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">「在课堂提示词的基础上，我前置评论筛选打标签、提问聚焦动机顾虑，是为了挖掘顾客购买取舍的真实原因，支撑问卷设计。」</p>
+
+        <h3>做这个工具教会我的四件事</h3>
+        <div class="reflect-grid">
+          <div class="reflect">
+            <span class="no">01 / 固化</span>
+            <h4>把做法做成工具，下次不用重抄提示词</h4>
+            <p>规则、模板、脚本、缓存放在一个文件夹里：四轮格式对不上，就是这一轮没做完；脚本退出码非 0，不许交付。换一个品类，只要换维度和题干，骨架和门禁不用动。做工具比多做一遍更值——下一个人（包括我自己）拿到就能跑。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">02 / 桥梁</span>
+            <h4>评论是线索，不是证据</h4>
+            <p>电商评价、问卷开放题是事后重构，只能用来出题；能当动作证据的只有线下拦访那一段。先打标签再选维度，题才会落到货架上的动作、落到记录字段；跳过这一步，题容易飘成「你平时喜欢什么」。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">03 / 人工</span>
+            <h4>能生成不等于能交</h4>
+            <p>工具给出 14 行合规问卷，我删了跑题的 Q3、改了容易问空的 Q7，再真人试填，才拿到那句「担心口感偏怪、价格贵一点」。格式合不合规机器能查；题目该不该留、问得有没有用，还得人判断。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">04 / 边界</span>
+            <h4>敢说「不适用」，也敢写「未提」</h4>
+            <p>工具开篇就写不做量表、满意度、NPS；原话没提到的复购意愿、包装感受就写未提，不替顾客补；全库教学虚构，就不拿来算比例。工具越好用，越要先把「它不能干什么」说在前面。</p>
+          </div>
+        </div>
+
+        <h3>做得不够好的地方</h3>
+        <div class="next-card">
+          <h4>五个不足与下一步</h4>
+          <ul class="plain-list">
+            <li><b>追问「证据够了就收住」没有客观标准</b> → 把三条收住判据做成试访时能勾的清单，并把每次收住的判断依据写进记录；</li>
+            <li><b>维度留哪些仍靠人判断，脚本只查格式与条数</b> → 给候选维度加一条硬判据：能不能落到具体的记录字段；</li>
+            <li><b>只跑了一个品类（瓶装水）</b> → 换一个品类再走一遍，看模板、门禁和维度库要不要改；</li>
+            <li><b>VOC 库是 124 条教学虚构</b> → 真实项目先确认来源与授权，再谈数量与比例；</li>
+            <li><b>真人试填只有 1 位</b> → 找不同类型的顾客多试填几位，记录每道题要改几次。</li>
+          </ul>
+        </div>
+
+        <div class="quote-end">
+          <span>问卷不是问偏好，是把一次已经发生的动作，还原到可以观察、可以记录。</span>
+          <small>— 这个工具最想守住的一句</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 上下篇 ======================= -->
+    <div class="wrap">
+      <nav class="work-nav" aria-label="作品导航">
+        <a class="prev" href="work-coffee.html">
+          <span class="dir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            上一篇
+          </span>
+          <b>库迪 × 瑞幸平价咖啡调研</b>
+          <span class="sub">2 个品牌、42 条原话：两边的不满不在同一件事</span>
+        </a>
+        <a class="next" href="index.html#works">
+          <span class="dir">全部作品
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <b>回到作品列表</b>
+          <span class="sub">十个作品，按同一结构整理</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        © <span data-year>2026</span> 杨可洢 · 个人作品集
+      </span>
+      <span class="footer-links">
+        <a href="index.html#method">整理方法</a>
+        <a href="index.html#works">作品</a>
+        <a href="work-agent.html">办公智能体选型</a>
+        <a href="work-quadrant.html">四象限 Skill</a>
+        <a href="work-salary.html">薪酬并轨</a>
+        <a href="work-xianghe.html">销售助手</a>
+        <a href="work-ticket.html">票据核验</a>
+        <a href="work-hotel.html">酒店用品工具</a>
+        <a href="work-qingrong.html">顾客声音分析</a>
+        <a href="work-maoking.html">猫王音响调研</a>
+        <a href="work-coffee.html">库迪瑞幸调研</a>
+        <a href="work-questionnaire.html">VOC 问卷工具</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
