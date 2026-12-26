@@ -809,6 +809,13 @@
 }
 .reflect h4 { margin-top: 10px; font-size: 16.5px; line-height: 1.5; }
 .reflect p { margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--ink-2); }
+.reflect.reflect-wide { grid-column: 1 / -1; }
+.reflect.reflect-wide p { column-count: 2; column-gap: 36px; }
+
+@media (max-width: 900px) {
+  .reflect.reflect-wide { grid-column: auto; }
+  .reflect.reflect-wide p { column-count: 1; }
+}
 
 .next-card {
   padding: 24px 26px;
