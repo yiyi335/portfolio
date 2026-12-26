@@ -1314,52 +1314,98 @@
   color: var(--accent);
 }
 
-.shot-group { margin-top: 26px; }
-.shot-group h4 {
-  margin: 0 0 12px;
+/* 手机截图：按功能点分组，每段先说明、下面只放该段的小图 */
+.shot-part { margin-top: 36px; }
+.shot-part > h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
 }
-.shot-gallery { columns: 4; column-gap: 14px; }
-.shot-gallery-2 { columns: 2; }
-.shot {
+.shot-part > h4::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.shot-feature {
+  margin-top: 14px;
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.shot-part > h4 + .shot-feature { margin-top: 12px; }
+.shot-copy { max-width: 740px; }
+.shot-copy .shot-no {
   display: inline-block;
-  width: 100%;
-  margin: 0 0 14px;
-  break-inside: avoid;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.shot-copy h5 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.shot-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.shot-figs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 14px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.shot {
+  flex: 0 0 auto;
+  width: min(var(--w, 260px), 100%);
+  margin: 0;
   border-radius: 16px;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
-  vertical-align: top;
 }
 .shot img { display: block; width: 100%; height: auto; }
 .shot figcaption {
-  padding: 10px 12px 12px;
+  padding: 9px 12px 11px;
   font-size: 12px;
   line-height: 1.65;
   color: var(--muted);
 }
 .shot figcaption b {
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
   font-size: 12.5px;
   font-weight: 650;
   color: var(--ink-2);
 }
 
 @media (max-width: 980px) {
-  .shot-gallery { columns: 3; }
-  .shot-gallery-2 { columns: 2; }
-}
-@media (max-width: 760px) {
   .video-grid { grid-template-columns: 1fr; }
+  .shot { width: min(calc(var(--w, 260px) * 0.82), 100%); }
 }
 @media (max-width: 640px) {
-  .shot-gallery { columns: 2; column-gap: 10px; }
-  .shot { margin-bottom: 10px; border-radius: 14px; }
-  .shot figcaption { padding: 8px 9px 10px; font-size: 11px; }
-  .shot figcaption b { font-size: 11.5px; }
   .video-card figcaption { padding: 12px 15px 16px; }
+  .shot-part { margin-top: 28px; }
+  .shot-part > h4 { font-size: 15px; }
+  .shot-feature { margin-top: 12px; padding: 20px 0 22px; }
+  .shot-copy h5 { font-size: 16px; }
+  .shot-copy p { font-size: 13px; }
+  .shot-figs { gap: 12px 10px; margin-top: 14px; }
+  .shot { width: min(calc(var(--w, 260px) * 0.66), 100%); border-radius: 14px; }
+  .shot figcaption { padding: 8px 10px 10px; font-size: 11px; }
+  .shot figcaption b { font-size: 11.5px; }
 }
