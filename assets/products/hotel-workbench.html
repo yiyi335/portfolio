@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云栖酒店客房用品 · 领用与库存核对工作台</title>
+<style>
+:root{
+  --paper:#F3EFE4; --card:#FFFFFF; --ink:#1C2B25; --muted:#6C7A72; --dim:#939D97;
+  --line:#E4DBC9; --line-2:#F0EADC; --head:#F7F3EA;
+  --pine:#16453B; --pine-deep:#103A31; --pine-soft:#E8F0EC;
+  --brass:#B0793C; --brass-deep:#8A5A22; --brass-soft:#F7EDDD;
+  --red:#B23A2B; --red-soft:#FBE7E2; --amber:#9A5F16; --amber-soft:#FAF0D8;
+  --green:#2E6B54; --input:#FBF4E0; --input-line:#E6D9B8;
+  --shadow:0 10px 26px -22px rgba(22,69,59,.35);
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --mono:"SFMono-Regular","Cascadia Mono","Consolas","Menlo",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:#CFE0D6}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em}
+.dim{color:var(--dim)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#0F352D 0%,#16453B 56%,#1C5447 100%);color:#F4F0E4;padding:32px 0 94px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,107,.34),rgba(201,164,107,0) 66%)}
+.hero::before{content:"";position:absolute;left:-80px;bottom:-180px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07),rgba(255,255,255,0) 68%)}
+.hero-in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:#D2AC74;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow .sep{width:22px;height:1px;background:rgba(210,172,116,.55)}
+h1{font-family:var(--serif);font-size:37px;line-height:1.18;margin:14px 0 10px;font-weight:700;letter-spacing:.01em;color:#FBF8EF}
+h1 em{font-style:normal;color:#DDB77E}
+.hero .sub{margin:0;font-size:13px;color:rgba(244,240,228,.72);line-height:1.7}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:6px}
+.btn{border:1px solid transparent;border-radius:999px;padding:8px 14px;font-size:12.5px;background:#fff;color:var(--pine);font-weight:600;transition:.16s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#F4F0E4}
+.btn.ghost:hover{background:rgba(255,255,255,.17)}
+.btn.warn-ghost{background:rgba(210,120,92,.14);border-color:rgba(238,164,130,.38);color:#F6D2B8}
+.btn.warn-ghost:hover{background:rgba(210,120,92,.26)}
+.btn.line{background:#fff;border-color:#DCD3C1;color:var(--pine);font-weight:600}
+.btn.line:hover{border-color:var(--brass);color:var(--brass-deep)}
+.btn .badge{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;border-radius:999px;background:rgba(255,255,255,.18);font-size:11px;line-height:17px;text-align:center}
+
+/* ---------- KPI ---------- */
+.kpis{max-width:1240px;margin:-66px auto 0;padding:0 28px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative;z-index:2}
+.kpi{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;box-shadow:0 12px 28px -18px rgba(22,69,59,.35);display:flex;flex-direction:column;gap:5px;transition:.18s;position:relative;overflow:hidden}
+.kpi:hover{transform:translateY(-2px);border-color:#C9B58F;box-shadow:0 16px 30px -16px rgba(22,69,59,.32)}
+.kpi-label{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.kpi-val{display:flex;align-items:baseline;gap:5px}
+.kpi-val b{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1;font-weight:700;color:var(--pine);font-variant-numeric:tabular-nums}
+.kpi-val i{font-style:normal;font-size:12px;color:var(--muted)}
+.kpi-sub{font-size:11.5px;color:#86918B;line-height:1.4}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pine);opacity:.9}
+.kpi.amber .kpi-val b{color:var(--brass-deep)}
+.kpi.amber::after{background:var(--brass)}
+.kpi.alert .kpi-val b{color:var(--red)}
+.kpi.alert::after{background:var(--red)}
+.kpi.bump{animation:bump .55s}
+@keyframes bump{0%{box-shadow:0 0 0 0 rgba(176,121,60,.5)}100%{box-shadow:0 0 0 15px rgba(176,121,60,0)}}
+
+/* ---------- Tabs ---------- */
+.tabs-wrap{max-width:1240px;margin:22px auto 0;padding:0 28px}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;overflow-x:auto;box-shadow:0 6px 18px -14px rgba(22,69,59,.3)}
+.tab{flex:0 0 auto;border:0;background:transparent;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:600;color:#4D5C55;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
+.tab:hover{background:#F4F0E6;color:var(--pine)}
+.tab.active{background:var(--pine);color:#FBF8EF}
+.tab .tb{font-size:10.5px;font-weight:500;padding:1px 6px;border-radius:999px;background:#EFE9DC;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab.active .tb{background:rgba(255,255,255,.16);color:#F4E9D4}
+
+/* ---------- Main ---------- */
+main{max-width:1240px;margin:0 auto;padding:22px 28px 80px;min-height:520px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+.page-head h2{margin:0 0 5px;font-size:22px;font-weight:700;color:#153F35;font-family:var(--serif);letter-spacing:.01em}
+.lede{margin:0;font-size:13px;color:var(--muted);max-width:860px;line-height:1.7}
+.lede b{color:#33423B}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #DED5C3;background:#fff;color:#4D5C55;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--brass);color:var(--brass-deep)}
+.chip.on{background:var(--pine);border-color:var(--pine);color:#FBF8EF}
+.chip .n{font-weight:700;font-size:11.5px;opacity:.8;font-variant-numeric:tabular-nums}
+.search{background:#fff;border:1px solid #DED5C3;border-radius:999px;padding:6px 13px;font-size:12.5px;width:210px;outline:none;transition:.15s}
+.search:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(176,121,60,.14)}
+.cbox{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#4D5C55;white-space:nowrap;cursor:pointer;user-select:none}
+.cbox input{accent-color:var(--pine);width:14px;height:14px}
+.cbox .cnt{font-size:11px;font-weight:700;color:var(--brass-deep);background:var(--brass-soft);border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
+
+/* ---------- Tables ---------- */
+.table-card{overflow:hidden}
+.table-scroll{overflow:auto;max-height:min(650px,calc(100vh - 240px))}
+.table-foot{padding:9px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#FCFAF5}
+table.grid{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.grid thead th{position:sticky;top:0;z-index:3;background:var(--head);color:#5B685F;font-weight:600;font-size:11.5px;letter-spacing:.03em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid tbody td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.grid tbody tr:last-child td{border-bottom:0}
+.grid tbody tr:hover td{background:#FBF9F3}
+.grid.plain thead th{position:static}
+.grid th.num,.grid td.num{text-align:right}
+.grid td.mid{vertical-align:middle}
+.grid th.c{text-align:center}.grid td.c{text-align:center}
+.row-low td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.row-low td:first-child{padding-left:13px}
+.bal-cell{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.bal-num{font-weight:700;font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+.row-neg .bal-num{color:var(--red)}
+.meter{width:54px;height:4px;border-radius:2px;background:#EFE9DC;overflow:hidden;flex:0 0 auto}
+.meter i{display:block;height:100%;border-radius:2px;background:var(--green)}
+.meter.low i{background:#C0503C}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.low{background:var(--red-soft);color:#A5341F}
+.tag.amber{background:var(--amber-soft);color:var(--brass-deep)}
+.tag.neutral{background:#EEF1EE;color:#5E6B64}
+.tag.ok{background:#E4F0E9;color:#256351}
+.tag.outline{background:#fff;color:var(--muted);border:1px solid #E1D9C8}
+.link-btn{border:0;background:transparent;color:var(--brass-deep);font-size:12px;font-weight:600;padding:3px 4px;border-radius:6px;white-space:nowrap}
+.link-btn:hover{background:var(--brass-soft);color:#6E4617}
+
+/* ---------- Detail editor ---------- */
+.cell-input{background:var(--input);border:1px solid var(--input-line);border-radius:6px;padding:4px 6px;font-size:12.5px;color:var(--ink);outline:none;transition:.12s}
+.cell-input:focus{border-color:var(--brass);box-shadow:0 0 0 2px rgba(176,121,60,.18);background:#fff}
+.cell-input.num{width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.cell-input.invalid{border-color:var(--red);background:#FDF1EE}
+.cell-select{background:var(--input);border:1px solid var(--input-line);border-radius:6px;padding:4px 4px;font-size:12.5px;color:var(--ink);outline:none;cursor:pointer;transition:.12s}
+.cell-select:focus{border-color:var(--brass);box-shadow:0 0 0 2px rgba(176,121,60,.18);background:#fff}
+.cell-select.status-sel{width:108px}
+.cell-select.inc-sel{width:58px}
+.owner-input{width:60px;padding:4px 5px}
+tr.st-confirmed td:first-child{box-shadow:inset 3px 0 0 var(--brass)}
+tr.st-pending td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+tr.st-cancelled .c-no,tr.st-cancelled .c-name{color:#9AA39D}
+tr.st-cancelled .c-name{text-decoration:line-through;text-decoration-color:#C9BFAE}
+tr.row-changed td{background:#FFFDF6}
+tr.main-row td{transition:background .15s}
+.edited{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10px;font-weight:600;background:#F6E7CC;color:var(--brass-deep);border-radius:4px;padding:1px 4px;margin-left:5px;vertical-align:1px;letter-spacing:0}
+.expander{width:24px;height:24px;border-radius:50%;border:1px solid #DCD3C1;background:#fff;color:#5B685F;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:var(--mono);transition:.15s}
+.expander:hover{border-color:var(--brass);color:var(--brass-deep);background:var(--brass-soft)}
+.expander.open{background:var(--pine);border-color:var(--pine);color:#fff}
+.c-q{max-width:230px;font-size:12.5px;color:#4D5C55;line-height:1.5}
+.row-warn{font-size:11px;color:#A5341F;margin-top:2px;font-weight:600}
+.detail-row td{background:#FBF8F1!important;padding:0 16px 14px 16px!important;border-bottom:1px solid var(--line)!important}
+.detail-grid{display:grid;grid-template-columns:1.1fr 1.3fr 1.05fr;gap:12px 18px;padding:12px 2px 2px}
+.detail-item .dk{font-size:11px;color:#8A968F;letter-spacing:.05em;margin-bottom:3px}
+.detail-item .dv{font-size:12.5px;color:#33423B;line-height:1.7;word-break:break-word}
+.detail-item.full{grid-column:1/-1}
+.q-area{width:100%;resize:vertical;min-height:64px;line-height:1.6;font-size:12.5px;font-family:inherit}
+
+/* ---------- Todo ---------- */
+.todo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.tstat{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 18px;transition:.18s}
+.tstat:hover{transform:translateY(-2px);border-color:#C9B58F}
+.tstat .tl{font-size:12.5px;color:var(--muted);display:block;margin-bottom:3px}
+.tstat .tv{font-family:Georgia,serif;font-size:34px;line-height:1;font-weight:700;color:var(--pine);font-variant-numeric:tabular-nums}
+.tstat .tv i{font-style:normal;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);margin-left:4px;font-weight:400}
+.tstat .ta{font-size:11.5px;color:var(--dim);text-align:right;line-height:1.5}
+.tstat.red .tv{color:var(--red)}
+.tstat.amber .tv{color:var(--brass-deep)}
+.list-card{padding:15px 18px 6px;margin-bottom:14px}
+.list-card h3{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px;color:#153F35}
+.list-card h3 .idx{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--pine);color:#fff;font-size:11px;align-items:center;justify-content:center;font-family:Georgia,serif;flex:0 0 auto}
+.list-card h3 .tag{font-weight:500}
+.list-card .hint{font-size:12px;color:#86918B;margin:0 0 8px 28px}
+.list-card .table-wrap{margin:0 -18px;overflow-x:auto}
+.list-card table.grid thead th{padding:8px 14px;background:#FBFAF6}
+.list-card table.grid tbody td{padding:8px 14px}
+.list-card table.grid thead th:first-child,.list-card table.grid tbody td:first-child{padding-left:18px}
+.list-card table.grid thead th:last-child,.list-card table.grid tbody td:last-child{padding-right:18px}
+.empty{padding:28px 20px;text-align:center;color:#86918B;font-size:13px}
+
+/* ---------- Items / checks / tests ---------- */
+.note-card{padding:14px 18px;margin-bottom:14px;font-size:12.5px;color:#4D5C55;line-height:1.75;background:#FBF8F1;border:1px solid #E9E1D0;border-radius:12px}
+.note-card b{color:#33423B}
+.wrap-cell{white-space:normal;min-width:230px;line-height:1.65;font-size:12.5px;color:#3E4C45}
+.live-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.live{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;box-shadow:var(--shadow)}
+.live .ll{font-size:11.5px;color:var(--muted);line-height:1.4;min-height:32px}
+.live .lv{font-family:Georgia,serif;font-size:26px;font-weight:700;line-height:1.1;color:var(--pine);font-variant-numeric:tabular-nums}
+.live .lv i{font-style:normal;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.live .lb{font-size:11px;color:var(--dim);margin-top:3px;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.live.changed{border-color:#D9B98C;background:#FFFCF4}
+.live.changed .lv{color:var(--brass-deep)}
+.live .delta{font-size:10.5px;padding:1px 6px;border-radius:999px;background:#EEF1EE;color:#5E6B64;font-weight:600}
+.live.changed .delta{background:var(--brass-soft);color:var(--brass-deep)}
+
+/* ---------- Guide ---------- */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide-card{padding:18px 20px}
+.guide-card.wide{grid-column:1/-1}
+.guide-card h3{margin:0 0 8px;font-size:15px;color:#153F35;display:flex;align-items:center;gap:8px}
+.guide-card h3 .no{font-family:Georgia,serif;color:var(--brass);font-size:13px;letter-spacing:.05em}
+.guide-card p,.guide-card li{font-size:13px;color:#3E4C45;line-height:1.8}
+.guide-card p{margin:0 0 6px}
+.guide-card ul,.guide-card ol{margin:4px 0 0;padding-left:20px}
+.guide-card li{margin-bottom:3px}
+.guide-card code{font-family:var(--mono);font-size:12px;background:#F5EFE2;border:1px solid #EAE0CC;border-radius:4px;padding:0 4px}
+.formula{display:inline-block;background:var(--input);border:1px solid var(--input-line);border-radius:6px;padding:2px 8px;font-weight:600;color:#5E4423)}
+
+/* ---------- 领用出库 / 到货入库 ---------- */
+.op-card{padding:16px 18px 14px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.op-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.op-head h3{margin:0;font-size:15px;color:#153F35;display:flex;align-items:center;gap:8px}
+.op-head .opno{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--pine);color:#fff;font-size:11px;align-items:center;justify-content:center;font-family:var(--serif);flex:0 0 auto}
+.op-kicker{font-size:12px;color:#7A867F}
+.op-desc{font-size:12.5px;color:#6C7A72;line-height:1.65;margin:0 0 10px}
+.op-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:0}
+.op-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.op-field label{font-size:11.5px;color:#7A867F;font-weight:600}
+.op-field select,.op-field input{background:#fff;border:1px solid #DED5C3;border-radius:8px;padding:7px 10px;font-size:13px;outline:none;height:36px;transition:.15s;color:var(--ink)}
+.op-field select:focus,.op-field input:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(176,121,60,.14)}
+.op-field.item{flex:1 1 250px}
+.op-field.item select{width:100%}
+.op-field.qty input{width:96px}
+.op-field.floor select{width:96px}
+.op-field.receiver input{width:132px}
+.op-field.date input{width:150px}
+.op-btn{height:36px;border:0;border-radius:8px;background:var(--pine);color:#FBF8EF;font-size:13px;font-weight:600;padding:0 18px;transition:.15s;white-space:nowrap}
+.op-btn:hover{background:var(--pine-deep);transform:translateY(-1px)}
+.op-btn.alt{background:var(--brass-deep)}
+.op-btn.alt:hover{background:#6E4617}
+.op-hint{font-size:11.5px;color:#939D97;margin-top:9px;line-height:1.6}
+.row-meta{font-size:10.5px;color:#8A968F;margin-top:1px;letter-spacing:0}
+.edited.new{background:#E4F0E9;color:#256351}
+.take-btn{border:1px solid #DCD3C1;background:#fff;border-radius:999px;padding:3px 9px;font-size:11.5px}
+.take-btn:hover{background:var(--pine);border-color:var(--pine);color:#fff}
+@keyframes rowflash{0%{background:#FBEFD6}100%{background:transparent}}
+tr.row-flash td{animation:rowflash 2.2s ease-out}
+
+/* ---------- Statusbar / Toast / Drawer ---------- */
+.statusbar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,244,236,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);font-size:11.5px;color:#78857E;z-index:20}
+.statusbar-in{max-width:1240px;margin:0 auto;padding:7px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:54px;transform:translate(-50%,16px);background:#153F35;color:#F8F4E8;padding:10px 18px;border-radius:999px;font-size:13px;line-height:1.5;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:min(760px,92vw);text-align:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.warn{background:#8C3524}
+.overlay{position:fixed;inset:0;background:rgba(16,40,33,.36);opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#FBF9F3;border-left:1px solid var(--line);transform:translateX(102%);transition:.25s cubic-bezier(.2,.8,.2,1);z-index:51;display:flex;flex-direction:column;box-shadow:-20px 0 40px -30px rgba(0,0,0,.4)}
+.drawer.open{transform:none}
+.drawer-head{padding:20px 20px 14px;border-bottom:1px solid #E8E1D2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drawer-head h3{margin:0;font-size:16px;color:#153F35}
+.drawer-head p{margin:2px 0 0;font-size:11.5px;color:var(--dim)}
+.drawer-close{border:1px solid #DED5C3;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;color:#4D5C55}
+.drawer-close:hover{border-color:var(--brass);color:var(--brass-deep)}
+.log-list{overflow:auto;padding:8px 20px 24px;flex:1}
+.log-item{padding:10px 0;border-bottom:1px dashed #E8E1D2}
+.log-ts{font-size:11px;color:#9AA39D;font-variant-numeric:tabular-nums}
+.log-item p{margin:3px 0 0;font-size:12.5px;color:#33423B;line-height:1.65}
+.drawer .empty{padding:26px 6px;text-align:left;line-height:1.8}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr);margin-top:-56px}
+  .live-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .hero-in{flex-direction:column}
+  .hero-actions{justify-content:flex-start}
+  h1{font-size:29px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .todo-stats{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .statusbar-in .right{display:none}
+  main{padding:18px 16px 72px}
+  .kpis,.tabs-wrap,.hero-in{padding-left:16px;padding-right:16px}
+  .search{width:170px}
+}
+@media(max-width:520px){
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-val b{font-size:26px}
+  .live-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow"><span>云栖酒店 · 客房用品核对工作台</span><span class="sep"></span><span>本地互动版</span></div>
+      <h1>让客房用品的领用<em>与库存对得上</em></h1>
+      <p class="sub">统计时点 2026-11-15 18:00 ｜ 本周 2026-11-09 至 2026-11-15 ｜ 改动即时重算，自动保存在本机浏览器</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn ghost" id="btnUndo" title="撤销上一步改动">撤销上一步</button>
+      <button class="btn ghost" id="btnLog" title="查看改动记录">改动记录<span class="badge" id="logCount">0</span></button>
+      <button class="btn warn-ghost" id="btnReset" title="丢弃改动，恢复交付时的样例数据">恢复初始数据</button>
+    </div>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="关键指标"></section>
+
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabs" aria-label="工作表切换"></nav>
+</div>
+
+<main id="view"></main>
+
+<footer class="statusbar">
+  <div class="statusbar-in">
+    <span class="left">本地运行 · 无需联网 · 改动只保存在本机浏览器</span>
+    <span class="right">口径：预计结余 = 现有量 − 已确认待领用 ｜ 结余 &lt; 安全库存 才提示低库存 ｜ 入库较久 = 库龄 &gt; 60 天且剩余量 &gt; 0</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="改动记录">
+  <div class="drawer-head">
+    <div><h3>改动记录</h3><p>每次修改都会记下，撤销与恢复可回退</p></div>
+    <button class="drawer-close" id="btnCloseDrawer">关闭</button>
+  </div>
+  <div class="log-list" id="logList"></div>
+</aside>
+
+<script id="raw-data" type="application/json">{"meta":{"cutoff":"2026-11-15 18:00","week":"2026-11-09 至 2026-11-15 18:00"},"items":[{"code":"KY001","cat":"一次性客用品","name":"一次性拖鞋","spec":"均码，独立袋装","unit":"双","safe":120},{"code":"KY002","cat":"洗护用品","name":"牙具套装","spec":"牙刷＋牙膏，独立袋装","unit":"套","safe":160},{"code":"KY003","cat":"纸品","name":"盒装纸巾","spec":"100抽/盒","unit":"盒","safe":60},{"code":"KY004","cat":"饮品","name":"瓶装饮用水","spec":"550毫升/瓶","unit":"瓶","safe":240},{"code":"KY005","cat":"洗护用品","name":"洗发液小瓶","spec":"30毫升/瓶","unit":"瓶","safe":80},{"code":"KY006","cat":"洗护用品","name":"沐浴液小瓶","spec":"30毫升/瓶","unit":"瓶","safe":80},{"code":"KY007","cat":"一次性客用品","name":"浴帽","spec":"独立袋装","unit":"个","safe":40},{"code":"KY008","cat":"饮品","name":"独立茶包","spec":"绿茶，2克/袋","unit":"袋","safe":80},{"code":"KY009","cat":"洗护用品","name":"客用梳子","spec":"独立袋装","unit":"把","safe":60},{"code":"KY010","cat":"洗护用品","name":"剃须套装","spec":"剃须刀＋剃须膏","unit":"套","safe":30},{"code":"KY011","cat":"洗护用品","name":"护理包","spec":"棉签＋化妆棉，独立袋装","unit":"包","safe":50},{"code":"KY012","cat":"一次性客用品","name":"卫生袋","spec":"独立纸袋","unit":"个","safe":30},{"code":"KY013","cat":"清洁用品","name":"客房垃圾袋","spec":"45×50厘米，按单个发放","unit":"个","safe":100},{"code":"KY014","cat":"清洁用品","name":"马桶清洁刷头","spec":"一次性替换头","unit":"个","safe":30},{"code":"KY015","cat":"清洁用品","name":"清洁抹布","spec":"蓝色，30×30厘米","unit":"块","safe":40},{"code":"KY016","cat":"清洁用品","name":"清洁手套","spec":"M码，成双发放","unit":"双","safe":30},{"code":"KY017","cat":"洗护用品","name":"洗手液补充装","spec":"500毫升/袋","unit":"袋","safe":30},{"code":"KY018","cat":"清洁用品","name":"中性清洁剂","spec":"1升/瓶","unit":"瓶","safe":20},{"code":"KY019","cat":"一次性客用品","name":"客用洗衣袋","spec":"40×50厘米/个","unit":"个","safe":60},{"code":"KY020","cat":"饮品","name":"挂耳咖啡","spec":"10克/袋","unit":"袋","safe":60},{"code":"KY021","cat":"饮品","name":"白砂糖包","spec":"5克/袋","unit":"袋","safe":80},{"code":"KY022","cat":"饮品配套","name":"独立搅拌棒","spec":"木质，独立包装","unit":"支","safe":60},{"code":"KY023","cat":"纸品","name":"客房卷纸","spec":"140克/卷","unit":"卷","safe":120},{"code":"KY024","cat":"纸品","name":"擦手纸","spec":"200抽/包","unit":"包","safe":60}],"batches":[{"wh":"青禾店客房用品仓","code":"KY001","batch":"QH-001-20260830-A","inDate":"2026-08-30","remain":50,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY001","batch":"QH-001-20261103-B","inDate":"2026-11-03","remain":150,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY002","batch":"QH-002-20260915-A","inDate":"2026-09-15","remain":45,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY002","batch":"QH-002-20261106-B","inDate":"2026-11-06","remain":135,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY003","batch":"QH-003-20261001-A","inDate":"2026-10-01","remain":40,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY003","batch":"QH-003-20261103-B","inDate":"2026-11-03","remain":120,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY004","batch":"QH-004-20260925-A","inDate":"2026-09-25","remain":105,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY004","batch":"QH-004-20261106-B","inDate":"2026-11-06","remain":315,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY005","batch":"QH-005-20261015-A","inDate":"2026-10-15","remain":27,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY005","batch":"QH-005-20261103-B","inDate":"2026-11-03","remain":83,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY006","batch":"QH-006-20260801-A","inDate":"2026-08-01","remain":40,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY006","batch":"QH-006-20261106-B","inDate":"2026-11-06","remain":120,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY007","batch":"QH-007-20261020-A","inDate":"2026-10-20","remain":23,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY007","batch":"QH-007-20261103-B","inDate":"2026-11-03","remain":72,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY008","batch":"QH-008-20260916-A","inDate":"2026-09-16","remain":15,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY008","batch":"QH-008-20261106-B","inDate":"2026-11-06","remain":45,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY009","batch":"QH-009-20261010-A","inDate":"2026-10-10","remain":32,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY009","batch":"QH-009-20261103-B","inDate":"2026-11-03","remain":98,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY010","batch":"QH-010-20261018-A","inDate":"2026-10-18","remain":18,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY010","batch":"QH-010-20261106-B","inDate":"2026-11-06","remain":57,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY011","batch":"QH-011-20261021-A","inDate":"2026-10-21","remain":35,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY011","batch":"QH-011-20261103-B","inDate":"2026-11-03","remain":105,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY012","batch":"QH-012-20260909-A","inDate":"2026-09-09","remain":4,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY012","batch":"QH-012-20261106-B","inDate":"2026-11-06","remain":14,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY013","batch":"QH-013-20261005-A","inDate":"2026-10-05","remain":52,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY013","batch":"QH-013-20261103-B","inDate":"2026-11-03","remain":158,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY014","batch":"QH-014-20261017-A","inDate":"2026-10-17","remain":20,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY014","batch":"QH-014-20261106-B","inDate":"2026-11-06","remain":60,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY015","batch":"QH-015-20261015-A","inDate":"2026-10-15","remain":25,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY015","batch":"QH-015-20261103-B","inDate":"2026-11-03","remain":75,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY016","batch":"QH-016-20260916-A","inDate":"2026-09-16","remain":21,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY016","batch":"QH-016-20261106-B","inDate":"2026-11-06","remain":64,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY017","batch":"QH-017-20261012-A","inDate":"2026-10-12","remain":18,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY017","batch":"QH-017-20261103-B","inDate":"2026-11-03","remain":57,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY018","batch":"QH-018-20261003-A","inDate":"2026-10-03","remain":11,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY018","batch":"QH-018-20261106-B","inDate":"2026-11-06","remain":35,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY019","batch":"QH-019-20261026-A","inDate":"2026-10-26","remain":37,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY019","batch":"QH-019-20261103-B","inDate":"2026-11-03","remain":113,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY020","batch":"QH-020-20260810-A","inDate":"2026-08-10","remain":0,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY020","batch":"QH-020-20261106-B","inDate":"2026-11-06","remain":120,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY021","batch":"QH-021-20260912-A","inDate":"2026-09-12","remain":45,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY021","batch":"QH-021-20261103-B","inDate":"2026-11-03","remain":135,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY022","batch":"QH-022-20261022-A","inDate":"2026-10-22","remain":37,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY022","batch":"QH-022-20261106-B","inDate":"2026-11-06","remain":113,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY023","batch":"QH-023-20261016-A","inDate":"2026-10-16","remain":42,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY023","batch":"QH-023-20261103-B","inDate":"2026-11-03","remain":126,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY024","batch":"QH-024-20260903-A","inDate":"2026-09-03","remain":11,"snap":"2026-11-15 18:00"},{"wh":"青禾店客房用品仓","code":"KY024","batch":"QH-024-20261106-B","inDate":"2026-11-06","remain":34,"snap":"2026-11-15 18:00"}],"reqs":[{"no":"LY-1109-01","line":1,"src":"03_纸质领用单内容转录.html#LY-1109-01 第1行","raw":"原单第1行：一次性拖鞋，双，36；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY001","unit":"双","qty":36,"status":"已领用","inc":"否","basis":"LY-1109-01 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-01","line":2,"src":"03_纸质领用单内容转录.html#LY-1109-01 第2行","raw":"原单第2行：牙刷套装，套，46；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY002","unit":"套","qty":46,"status":"已领用","inc":"否","basis":"LY-1109-01 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-01","line":3,"src":"03_纸质领用单内容转录.html#LY-1109-01 第3行","raw":"原单第3行：盒装纸巾，盒，16；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY003","unit":"盒","qty":16,"status":"已领用","inc":"否","basis":"LY-1109-01 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-02","line":1,"src":"03_纸质领用单内容转录.html#LY-1109-02 第1行","raw":"原单第1行：550毫升饮用水，瓶，92；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY004","unit":"瓶","qty":92,"status":"已领用","inc":"否","basis":"LY-1109-02 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-02","line":2,"src":"03_纸质领用单内容转录.html#LY-1109-02 第2行","raw":"原单第2行：洗发液小瓶，瓶，20；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY005","unit":"瓶","qty":20,"status":"已领用","inc":"否","basis":"LY-1109-02 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-02","line":3,"src":"03_纸质领用单内容转录.html#LY-1109-02 第3行","raw":"原单第3行：沐浴液小瓶，瓶，20；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY006","unit":"瓶","qty":20,"status":"已领用","inc":"否","basis":"LY-1109-02 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-03","line":1,"src":"03_纸质领用单内容转录.html#LY-1109-03 第1行","raw":"原单第1行：浴帽，个，13；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY007","unit":"个","qty":13,"status":"已领用","inc":"否","basis":"LY-1109-03 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-03","line":2,"src":"03_纸质领用单内容转录.html#LY-1109-03 第2行","raw":"原单第2行：独立茶包，袋，26；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY008","unit":"袋","qty":26,"status":"已领用","inc":"否","basis":"LY-1109-03 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-03","line":3,"src":"03_纸质领用单内容转录.html#LY-1109-03 第3行","raw":"原单第3行：梳子，把，16；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY009","unit":"把","qty":16,"status":"已领用","inc":"否","basis":"LY-1109-03 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-04","line":1,"src":"03_纸质领用单内容转录.html#LY-1109-04 第1行","raw":"原单第1行：剃须套装，套，6；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY010","unit":"套","qty":6,"status":"已领用","inc":"否","basis":"LY-1109-04 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-04","line":2,"src":"03_纸质领用单内容转录.html#LY-1109-04 第2行","raw":"原单第2行：客用护理包，包，10；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY011","unit":"包","qty":10,"status":"已领用","inc":"否","basis":"LY-1109-04 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1109-04","line":3,"src":"03_纸质领用单内容转录.html#LY-1109-04 第3行","raw":"原单第3行：卫生袋，个，8；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY012","unit":"个","qty":8,"status":"已领用","inc":"否","basis":"LY-1109-04 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-05","line":1,"src":"03_纸质领用单内容转录.html#LY-1110-05 第1行","raw":"原单第1行：小垃圾袋，个，46；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY013","unit":"个","qty":46,"status":"已领用","inc":"否","basis":"LY-1110-05 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中；M02、M03补充领取确认","question":"无","owner":"陈主管"},{"no":"LY-1110-05","line":2,"src":"03_纸质领用单内容转录.html#LY-1110-05 第2行","raw":"原单第2行：马桶清洁刷头，个，6；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY014","unit":"个","qty":6,"status":"已领用","inc":"否","basis":"LY-1110-05 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中；M02、M03补充领取确认","question":"无","owner":"陈主管"},{"no":"LY-1110-05","line":3,"src":"03_纸质领用单内容转录.html#LY-1110-05 第3行","raw":"原单第3行：清洁抹布，块，10；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY015","unit":"块","qty":10,"status":"已领用","inc":"否","basis":"LY-1110-05 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中；M02、M03补充领取确认","question":"无","owner":"陈主管"},{"no":"LY-1110-06","line":1,"src":"03_纸质领用单内容转录.html#LY-1110-06 第1行","raw":"原单第1行：清洁手套，双，6；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY016","unit":"双","qty":6,"status":"已领用","inc":"否","basis":"LY-1110-06 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-06","line":2,"src":"03_纸质领用单内容转录.html#LY-1110-06 第2行","raw":"原单第2行：洗手液补充装，袋，4；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY017","unit":"袋","qty":4,"status":"已领用","inc":"否","basis":"LY-1110-06 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-06","line":3,"src":"03_纸质领用单内容转录.html#LY-1110-06 第3行","raw":"原单第3行：1升清洁剂，瓶，2；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY018","unit":"瓶","qty":2,"status":"已领用","inc":"否","basis":"LY-1110-06 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-07","line":1,"src":"03_纸质领用单内容转录.html#LY-1110-07 第1行","raw":"原单第1行：客用洗衣袋，个，16；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY019","unit":"个","qty":16,"status":"已领用","inc":"否","basis":"LY-1110-07 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-07","line":2,"src":"03_纸质领用单内容转录.html#LY-1110-07 第2行","raw":"原单第2行：挂耳包，袋，20；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY020","unit":"袋","qty":20,"status":"已领用","inc":"否","basis":"LY-1110-07 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-07","line":3,"src":"03_纸质领用单内容转录.html#LY-1110-07 第3行","raw":"原单第3行：白砂糖包，袋，26；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY021","unit":"袋","qty":26,"status":"已领用","inc":"否","basis":"LY-1110-07 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-08","line":1,"src":"03_纸质领用单内容转录.html#LY-1110-08 第1行","raw":"原单第1行：搅拌棒，支，16；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY022","unit":"支","qty":16,"status":"已领用","inc":"否","basis":"LY-1110-08 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-08","line":2,"src":"03_纸质领用单内容转录.html#LY-1110-08 第2行","raw":"原单第2行：客房卷纸，卷，32；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY023","unit":"卷","qty":32,"status":"已领用","inc":"否","basis":"LY-1110-08 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1110-08","line":3,"src":"03_纸质领用单内容转录.html#LY-1110-08 第3行","raw":"原单第3行：擦手纸，包，10；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY024","unit":"包","qty":10,"status":"已领用","inc":"否","basis":"LY-1110-08 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-09","line":1,"src":"03_纸质领用单内容转录.html#LY-1111-09 第1行","raw":"原单第1行：一次性拖鞋，双，40；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY001","unit":"双","qty":40,"status":"已领用","inc":"否","basis":"LY-1111-09 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-09","line":2,"src":"03_纸质领用单内容转录.html#LY-1111-09 第2行","raw":"原单第2行：牙具套装，套，50；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY002","unit":"套","qty":50,"status":"已领用","inc":"否","basis":"LY-1111-09 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-09","line":3,"src":"03_纸质领用单内容转录.html#LY-1111-09 第3行","raw":"原单第3行：纸巾盒，盒，20；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY003","unit":"盒","qty":20,"status":"已领用","inc":"否","basis":"LY-1111-09 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-10","line":1,"src":"03_纸质领用单内容转录.html#LY-1111-10 第1行","raw":"原单第1行：瓶装饮用水，瓶，96；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY004","unit":"瓶","qty":96,"status":"已领用","inc":"否","basis":"LY-1111-10 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-10","line":2,"src":"03_纸质领用单内容转录.html#LY-1111-10 第2行","raw":"原单第2行：洗发水小瓶，瓶，24；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY005","unit":"瓶","qty":24,"status":"已领用","inc":"否","basis":"LY-1111-10 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-10","line":3,"src":"03_纸质领用单内容转录.html#LY-1111-10 第3行","raw":"原单第3行：沐浴液小瓶，瓶，24；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY006","unit":"瓶","qty":24,"status":"已领用","inc":"否","basis":"LY-1111-10 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-11","line":1,"src":"03_纸质领用单内容转录.html#LY-1111-11 第1行","raw":"原单第1行：客用浴帽，个，15；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY007","unit":"个","qty":15,"status":"已领用","inc":"否","basis":"LY-1111-11 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-11","line":2,"src":"03_纸质领用单内容转录.html#LY-1111-11 第2行","raw":"原单第2行：独立茶包，袋，30；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY008","unit":"袋","qty":30,"status":"已领用","inc":"否","basis":"LY-1111-11 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-11","line":3,"src":"03_纸质领用单内容转录.html#LY-1111-11 第3行","raw":"原单第3行：客用梳子，把，20；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY009","unit":"把","qty":20,"status":"已领用","inc":"否","basis":"LY-1111-11 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-12","line":1,"src":"03_纸质领用单内容转录.html#LY-1111-12 第1行","raw":"原单第1行：剃须套装，套，8；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY010","unit":"套","qty":8,"status":"已领用","inc":"否","basis":"LY-1111-12 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-12","line":2,"src":"03_纸质领用单内容转录.html#LY-1111-12 第2行","raw":"原单第2行：护理包，包，12；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY011","unit":"包","qty":12,"status":"已领用","inc":"否","basis":"LY-1111-12 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1111-12","line":3,"src":"03_纸质领用单内容转录.html#LY-1111-12 第3行","raw":"原单第3行：卫生纸袋，个，10；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY012","unit":"个","qty":10,"status":"已领用","inc":"否","basis":"LY-1111-12 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-13","line":1,"src":"03_纸质领用单内容转录.html#LY-1112-13 第1行","raw":"原单第1行：客房垃圾袋，个，50；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY013","unit":"个","qty":50,"status":"已领用","inc":"否","basis":"LY-1112-13 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-13","line":2,"src":"03_纸质领用单内容转录.html#LY-1112-13 第2行","raw":"原单第2行：替换刷头，个，8；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY014","unit":"个","qty":8,"status":"已领用","inc":"否","basis":"LY-1112-13 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-13","line":3,"src":"03_纸质领用单内容转录.html#LY-1112-13 第3行","raw":"原单第3行：清洁抹布，块，12；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY015","unit":"块","qty":12,"status":"已领用","inc":"否","basis":"LY-1112-13 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-14","line":1,"src":"03_纸质领用单内容转录.html#LY-1112-14 第1行","raw":"原单第1行：M码手套，双，8；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY016","unit":"双","qty":8,"status":"已领用","inc":"否","basis":"LY-1112-14 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-14","line":2,"src":"03_纸质领用单内容转录.html#LY-1112-14 第2行","raw":"原单第2行：洗手液补充装，袋，6；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY017","unit":"袋","qty":6,"status":"已领用","inc":"否","basis":"LY-1112-14 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-14","line":3,"src":"03_纸质领用单内容转录.html#LY-1112-14 第3行","raw":"原单第3行：中性清洁剂，瓶，4；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY018","unit":"瓶","qty":4,"status":"已领用","inc":"否","basis":"LY-1112-14 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-15","line":1,"src":"03_纸质领用单内容转录.html#LY-1112-15 第1行","raw":"原单第1行：客用洗衣袋，个，20；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY019","unit":"个","qty":20,"status":"已领用","inc":"否","basis":"LY-1112-15 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-15","line":2,"src":"03_纸质领用单内容转录.html#LY-1112-15 第2行","raw":"原单第2行：挂耳咖啡，袋，24；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY020","unit":"袋","qty":24,"status":"已领用","inc":"否","basis":"LY-1112-15 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-15","line":3,"src":"03_纸质领用单内容转录.html#LY-1112-15 第3行","raw":"原单第3行：糖包，袋，30；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY021","unit":"袋","qty":30,"status":"已领用","inc":"否","basis":"LY-1112-15 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-16","line":1,"src":"03_纸质领用单内容转录.html#LY-1112-16 第1行","raw":"原单第1行：独立搅拌棒，支，20；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY022","unit":"支","qty":20,"status":"已领用","inc":"否","basis":"LY-1112-16 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-16","line":2,"src":"03_纸质领用单内容转录.html#LY-1112-16 第2行","raw":"原单第2行：卷纸，卷，36；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY023","unit":"卷","qty":36,"status":"已领用","inc":"否","basis":"LY-1112-16 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1112-16","line":3,"src":"03_纸质领用单内容转录.html#LY-1112-16 第3行","raw":"原单第3行：擦手纸，包，12；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY024","unit":"包","qty":12,"status":"已领用","inc":"否","basis":"LY-1112-16 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-17","line":1,"src":"03_纸质领用单内容转录.html#LY-1113-17 第1行","raw":"原单第1行：拖鞋，双，44；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY001","unit":"双","qty":44,"status":"已领用","inc":"否","basis":"LY-1113-17 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-17","line":2,"src":"03_纸质领用单内容转录.html#LY-1113-17 第2行","raw":"原单第2行：牙具套装，套，54；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY002","unit":"套","qty":54,"status":"已领用","inc":"否","basis":"LY-1113-17 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-17","line":3,"src":"03_纸质领用单内容转录.html#LY-1113-17 第3行","raw":"原单第3行：盒装纸巾，盒，24；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。林悦，08:55；仓管刘师傅已登记","code":"KY003","unit":"盒","qty":24,"status":"已领用","inc":"否","basis":"LY-1113-17 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-18","line":1,"src":"03_纸质领用单内容转录.html#LY-1113-18 第1行","raw":"原单第1行：瓶装饮用水，瓶，100；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY004","unit":"瓶","qty":100,"status":"已领用","inc":"否","basis":"LY-1113-18 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-18","line":2,"src":"03_纸质领用单内容转录.html#LY-1113-18 第2行","raw":"原单第2行：洗发液小瓶，瓶，28；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY005","unit":"瓶","qty":28,"status":"已领用","inc":"否","basis":"LY-1113-18 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-18","line":3,"src":"03_纸质领用单内容转录.html#LY-1113-18 第3行","raw":"原单第3行：沐浴露小瓶，瓶，28；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。陈洁，10:55；仓管刘师傅已登记","code":"KY006","unit":"瓶","qty":28,"status":"已领用","inc":"否","basis":"LY-1113-18 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-19","line":1,"src":"03_纸质领用单内容转录.html#LY-1113-19 第1行","raw":"原单第1行：浴帽，个，17；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY007","unit":"个","qty":17,"status":"已领用","inc":"否","basis":"LY-1113-19 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-19","line":2,"src":"03_纸质领用单内容转录.html#LY-1113-19 第2行","raw":"原单第2行：茶包，袋，34；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY008","unit":"袋","qty":34,"status":"已领用","inc":"否","basis":"LY-1113-19 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-19","line":3,"src":"03_纸质领用单内容转录.html#LY-1113-19 第3行","raw":"原单第3行：客用梳子，把，24；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。周晓，12:55；仓管刘师傅已登记","code":"KY009","unit":"把","qty":24,"status":"已领用","inc":"否","basis":"LY-1113-19 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-20","line":1,"src":"03_纸质领用单内容转录.html#LY-1113-20 第1行","raw":"原单第1行：剃须包，套，10；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY010","unit":"套","qty":10,"status":"已领用","inc":"否","basis":"LY-1113-20 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-20","line":2,"src":"03_纸质领用单内容转录.html#LY-1113-20 第2行","raw":"原单第2行：护理包，包，14；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY011","unit":"包","qty":14,"status":"已领用","inc":"否","basis":"LY-1113-20 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1113-20","line":3,"src":"03_纸质领用单内容转录.html#LY-1113-20 第3行","raw":"原单第3行：卫生袋，个，12；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。徐静，14:55；仓管刘师傅已登记","code":"KY012","unit":"个","qty":12,"status":"已领用","inc":"否","basis":"LY-1113-20 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-21","line":1,"src":"03_纸质领用单内容转录.html#LY-1114-21 第1行","raw":"原单第1行：客房垃圾袋，个，54；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY013","unit":"个","qty":54,"status":"已领用","inc":"否","basis":"LY-1114-21 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-21","line":2,"src":"03_纸质领用单内容转录.html#LY-1114-21 第2行","raw":"原单第2行：马桶清洁刷头，个，10；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY014","unit":"个","qty":10,"status":"已领用","inc":"否","basis":"LY-1114-21 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-21","line":3,"src":"03_纸质领用单内容转录.html#LY-1114-21 第3行","raw":"原单第3行：蓝抹布，块，14；主管意见：同意按单备料。陈主管，08:25；领取回执：以上3项按单数领齐。何颖，08:55；仓管刘师傅已登记","code":"KY015","unit":"块","qty":14,"status":"已领用","inc":"否","basis":"LY-1114-21 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-22","line":1,"src":"03_纸质领用单内容转录.html#LY-1114-22 第1行","raw":"原单第1行：清洁手套，双，10；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY016","unit":"双","qty":10,"status":"已领用","inc":"否","basis":"LY-1114-22 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-22","line":2,"src":"03_纸质领用单内容转录.html#LY-1114-22 第2行","raw":"原单第2行：洗手液补充袋，袋，8；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY017","unit":"袋","qty":8,"status":"已领用","inc":"否","basis":"LY-1114-22 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-22","line":3,"src":"03_纸质领用单内容转录.html#LY-1114-22 第3行","raw":"原单第3行：中性清洁剂，瓶，6；主管意见：同意按单备料。陈主管，10:25；领取回执：以上3项按单数领齐。吴晨，10:55；仓管刘师傅已登记","code":"KY018","unit":"瓶","qty":6,"status":"已领用","inc":"否","basis":"LY-1114-22 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-23","line":1,"src":"03_纸质领用单内容转录.html#LY-1114-23 第1行","raw":"原单第1行：洗衣袋，个，24；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY019","unit":"个","qty":24,"status":"已领用","inc":"否","basis":"LY-1114-23 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-23","line":2,"src":"03_纸质领用单内容转录.html#LY-1114-23 第2行","raw":"原单第2行：挂耳咖啡，袋，28；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY020","unit":"袋","qty":28,"status":"已领用","inc":"否","basis":"LY-1114-23 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-23","line":3,"src":"03_纸质领用单内容转录.html#LY-1114-23 第3行","raw":"原单第3行：白砂糖包，袋，34；主管意见：同意按单备料。陈主管，12:25；领取回执：以上3项按单数领齐。赵宁，12:55；仓管刘师傅已登记","code":"KY021","unit":"袋","qty":34,"status":"已领用","inc":"否","basis":"LY-1114-23 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-24","line":1,"src":"03_纸质领用单内容转录.html#LY-1114-24 第1行","raw":"原单第1行：独立搅拌棒，支，24；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY022","unit":"支","qty":24,"status":"已领用","inc":"否","basis":"LY-1114-24 第1行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-24","line":2,"src":"03_纸质领用单内容转录.html#LY-1114-24 第2行","raw":"原单第2行：客房卷纸，卷，40；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY023","unit":"卷","qty":40,"status":"已领用","inc":"否","basis":"LY-1114-24 第2行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1114-24","line":3,"src":"03_纸质领用单内容转录.html#LY-1114-24 第3行","raw":"原单第3行：擦手纸包，包，14；主管意见：同意按单备料。陈主管，14:25；领取回执：以上3项按单数领齐。孙萍，14:55；仓管刘师傅已登记","code":"KY024","unit":"包","qty":14,"status":"已领用","inc":"否","basis":"LY-1114-24 第3行；主管签注和领取回执确认已领；已含在11月15日18:00库存快照中","question":"无","owner":"陈主管"},{"no":"LY-1115-25","line":1,"src":"03_纸质领用单内容转录.html#LY-1115-25 第1行","raw":"原单第1行：一次性拖鞋，双，40；主管意见：同意按单备料。陈主管，09:20；领取回执：领取人签字栏：空白","code":"KY001","unit":"双","qty":40,"status":"已确认待领用","inc":"是","basis":"LY-1115-25 第1行；主管签注同意，领取回执留空，单据留在待取夹；相关群消息M13、M14","question":"无","owner":"陈主管"},{"no":"LY-1115-25","line":2,"src":"03_纸质领用单内容转录.html#LY-1115-25 第2行","raw":"原单第2行：牙刷套装，套，60；主管意见：同意按单备料。陈主管，09:20；领取回执：领取人签字栏：空白","code":"KY002","unit":"套","qty":60,"status":"已确认待领用","inc":"是","basis":"LY-1115-25 第2行；主管签注同意，领取回执留空，单据留在待取夹；相关群消息M13、M14","question":"无","owner":"陈主管"},{"no":"LY-1115-25","line":3,"src":"03_纸质领用单内容转录.html#LY-1115-25 第3行","raw":"原单第3行：瓶装饮用水，瓶，80；主管意见：同意按单备料。陈主管，09:20；领取回执：领取人签字栏：空白","code":"KY004","unit":"瓶","qty":80,"status":"已确认待领用","inc":"是","basis":"LY-1115-25 第3行；主管签注同意，领取回执留空，单据留在待取夹；相关群消息M13、M14","question":"无","owner":"陈主管"},{"no":"LY-1115-26","line":1,"src":"03_纸质领用单内容转录.html#LY-1115-26 第1行","raw":"原单第1行：550毫升饮用水，瓶，60；主管意见：同意按单备料。陈主管，11:20；领取回执：领取人签字栏：空白","code":"KY004","unit":"瓶","qty":120,"status":"已确认待领用","inc":"是","basis":"LY-1115-26 第1行原填60瓶；M09申请改为120瓶，M10主管同意，M11仓库回执；尚未领取，待领数量为120瓶，不能把原数与新数相加；群消息编号 M09、M10、M11","question":"无","owner":"陈主管"},{"no":"LY-1115-26","line":2,"src":"03_纸质领用单内容转录.html#LY-1115-26 第2行","raw":"原单第2行：洗发液小瓶，瓶，30；主管意见：同意按单备料。陈主管，11:20；领取回执：领取人签字栏：空白","code":"KY005","unit":"瓶","qty":30,"status":"已确认待领用","inc":"是","basis":"LY-1115-26 第2行；主管签注同意，领取回执留空，单据留在待取夹","question":"无","owner":"陈主管"},{"no":"LY-1115-26","line":3,"src":"03_纸质领用单内容转录.html#LY-1115-26 第3行","raw":"原单第3行：沐浴液小瓶，瓶，30；主管意见：同意按单备料。陈主管，11:20；领取回执：领取人签字栏：空白","code":"KY006","unit":"瓶","qty":30,"status":"已确认待领用","inc":"是","basis":"LY-1115-26 第3行；主管签注同意，领取回执留空，单据留在待取夹","question":"无","owner":"陈主管"},{"no":"LY-1115-27","line":1,"src":"03_纸质领用单内容转录.html#LY-1115-27 第1行","raw":"原单第1行：独立茶包，袋，80；主管意见：同意按单备料。陈主管，15:10；领取回执：领取人签字栏：空白","code":"KY008","unit":"袋","qty":80,"status":"已确认待领用","inc":"是","basis":"LY-1115-27 第1行；主管签注同意，领取回执留空，单据留在待取夹；相关群消息M15","question":"无","owner":"陈主管"},{"no":"LY-1115-27","line":2,"src":"03_纸质领用单内容转录.html#LY-1115-27 第2行","raw":"原单第2行：客房垃圾袋，个，90；主管意见：同意按单备料。陈主管，15:10；领取回执：领取人签字栏：空白","code":"KY013","unit":"个","qty":90,"status":"已确认待领用","inc":"是","basis":"LY-1115-27 第2行；主管签注同意，领取回执留空，单据留在待取夹；相关群消息M15","question":"无","owner":"陈主管"},{"no":"LY-1115-27","line":3,"src":"03_纸质领用单内容转录.html#LY-1115-27 第3行","raw":"原单第3行：卷纸，卷，48；主管意见：同意按单备料。陈主管，15:10；领取回执：领取人签字栏：空白","code":"KY023","unit":"卷","qty":48,"status":"已确认待领用","inc":"是","basis":"LY-1115-27 第3行；主管签注同意，领取回执留空，单据留在待取夹；相关群消息M15","question":"无","owner":"陈主管"},{"no":"LY-1114-28","line":1,"src":"03_纸质领用单内容转录.html#LY-1114-28 第1行","raw":"原单第1行：瓶装饮用水，瓶，48；主管意见：同意按单备料。陈主管，16:20；领取回执：领取人签字栏：空白","code":"KY004","unit":"瓶","qty":48,"status":"已取消","inc":"否","basis":"LY-1114-28 第1行；主管签注原单仍有同意签注，以后续群内取消确认核对；相关群消息M05、M06、M07","question":"无","owner":"陈主管"},{"no":"LY-1114-28","line":2,"src":"03_纸质领用单内容转录.html#LY-1114-28 第2行","raw":"原单第2行：客用浴帽，个，12；主管意见：同意按单备料。陈主管，16:20；领取回执：领取人签字栏：空白","code":"KY007","unit":"个","qty":12,"status":"已取消","inc":"否","basis":"LY-1114-28 第2行；主管签注原单仍有同意签注，以后续群内取消确认核对；相关群消息M05、M06、M07","question":"无","owner":"陈主管"},{"no":"LY-1114-28","line":3,"src":"03_纸质领用单内容转录.html#LY-1114-28 第3行","raw":"原单第3行：客用洗衣袋，个，20；主管意见：同意按单备料。陈主管，16:20；领取回执：领取人签字栏：空白","code":"KY019","unit":"个","qty":20,"status":"已取消","inc":"否","basis":"LY-1114-28 第3行；主管签注原单仍有同意签注，以后续群内取消确认核对；相关群消息M05、M06、M07","question":"无","owner":"陈主管"},{"no":"LY-1115-29","line":1,"src":"03_纸质领用单内容转录.html#LY-1115-29 第1行","raw":"原单第1行：纸巾盒，盒，12；主管意见：同意按单备料。陈主管，08:35；领取回执：领取人签字栏：空白","code":"KY003","unit":"盒","qty":12,"status":"已取消","inc":"否","basis":"LY-1115-29 第1行；主管签注原单仍有同意签注，以后续群内取消确认核对；相关群消息M08","question":"无","owner":"陈主管"},{"no":"LY-1115-29","line":2,"src":"03_纸质领用单内容转录.html#LY-1115-29 第2行","raw":"原单第2行：挂耳咖啡，袋，24；主管意见：同意按单备料。陈主管，08:35；领取回执：领取人签字栏：空白","code":"KY020","unit":"袋","qty":24,"status":"已取消","inc":"否","basis":"LY-1115-29 第2行；主管签注原单仍有同意签注，以后续群内取消确认核对；相关群消息M08","question":"无","owner":"陈主管"},{"no":"LY-1115-29","line":3,"src":"03_纸质领用单内容转录.html#LY-1115-29 第3行","raw":"原单第3行：白砂糖包，袋，24；主管意见：同意按单备料。陈主管，08:35；领取回执：领取人签字栏：空白","code":"KY021","unit":"袋","qty":24,"status":"已取消","inc":"否","basis":"LY-1115-29 第3行；主管签注原单仍有同意签注，以后续群内取消确认核对；相关群消息M08","question":"无","owner":"陈主管"},{"no":"LY-1115-30","line":1,"src":"03_纸质领用单内容转录.html#LY-1115-30 第1行","raw":"原单第1行：牙具套装，套，数字涂改，看不清（原单如此）；主管意见：主管意见栏：空白，未签字；领取回执：领取人签字栏：空白","code":"KY002","unit":"套","qty":null,"status":"待确认","inc":"否","basis":"LY-1115-30 第1行；主管签注主管未签字；数量和批准情况需再次确认；相关群消息M17、M18","question":"数量不清，且整单尚未批准；需重新核对数量并确认审批","owner":"陈主管"},{"no":"LY-1115-30","line":2,"src":"03_纸质领用单内容转录.html#LY-1115-30 第2行","raw":"原单第2行：瓶装饮用水，瓶，48；主管意见：主管意见栏：空白，未签字；领取回执：领取人签字栏：空白","code":"KY004","unit":"瓶","qty":48,"status":"待确认","inc":"否","basis":"LY-1115-30 第2行；主管签注主管未签字；数量和批准情况需再次确认；相关群消息M17、M18","question":"原单数量可辨，但整单尚未批准；需确认审批","owner":"陈主管"},{"no":"LY-1115-30","line":3,"src":"03_纸质领用单内容转录.html#LY-1115-30 第3行","raw":"原单第3行：一次性梳子，把，12；主管意见：主管意见栏：空白，未签字；领取回执：领取人签字栏：空白","code":"KY009","unit":"把","qty":12,"status":"待确认","inc":"否","basis":"LY-1115-30 第3行；主管签注主管未签字；数量和批准情况需再次确认；相关群消息M17、M18","question":"原单数量可辨，但整单尚未批准；需确认审批","owner":"陈主管"}],"notes":["客房用品领用 / 库存核对小工具 · 使用说明","一、这是什么","一个本地 Excel 文件。不用装任何程序、不用宏、不用联网、不用连系统，双击打开就能用。","二、打开先看哪一页","看【汇总看板】：24 种用品的现有量、已确认待领用、预计结余、预警，全部自动算好。","三、怎么让它“跑起来”","没有运行按钮。改动【开发_完整90行】的 H 列（标准状态）和 I 列（纳入待领用量），看板自动重算。","前提：Excel 计算选项设置为“自动”（文件→选项→公式→自动）；若是手动，改完按 F9。","注意：H 和 I 必须同步改，只改一个数字不会变。","四、三个待办数字会自己变","【本周待处理】顶部三个数：低库存用品 5 项、入库较久批次 6 条、待确认 3 行，随数据自动更新。","五、计算口径（和任务要求一致）","预计结余 = 现有量 − 已确认待领用；允许负数，负数不改成 0。","低库存提示：仅当 预计结余 \u003c 安全库存 时提示；等于安全库存不提示。","入库较久提示：库龄 \u003e 60 天 且 该批次剩余 \u003e 0 才提示；刚好 60 天或已耗尽不提示。","纳入待领合计：只有“已确认待领用 + 纳入=是 + 数量明确”才算；已领用、已取消、待确认一律不计。","改量单：确认数量写获批后的新数，不与原数相加。待确认单数量未知时留空，不填 0。","六、改了数字不变化？按顺序排查","① 计算选项是否为“自动”；② H、I 是否同步改；③ 改的是不是【开发_完整90行】（改上交版不会变）。","七、各工作表分工","汇总看板＝结果页；本周待处理＝待办清单；开发_完整90行＝演示用数据源（90 行全填）；","用品基础＝24 种用品主数据；库存批次＝48 条批次与库龄。上交用的 15 行核对记录是另一个独立文件。"]}</script>
+<script>
+(function(){
+'use strict';
+
+/* ===================== 基础工具 ===================== */
+const RAW = JSON.parse(document.getElementById('raw-data').textContent);
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n === null || n === undefined || n === '' || isNaN(Number(n))) ? '—' : Number(n).toLocaleString('zh-CN');
+const $ = sel => document.querySelector(sel);
+const view = $('#view');
+const STORAGE_KEY = 'yunqi-hotel-workbench-v1';
+const STATUS_OPTS = ['已领用','已确认待领用','已取消','待确认'];
+const STATUS_CLASS = {'已领用':'st-done','已确认待领用':'st-confirmed','已取消':'st-cancelled','待确认':'st-pending'};
+
+/* ===================== 口径计算 ===================== */
+function derive(items, batches, reqs){
+  const itemMap = {};
+  items.forEach(it => { itemMap[it.code] = it; });
+  const stock = {};
+  items.forEach(it => { stock[it.code] = 0; });
+
+  const batchInfo = batches.map((b, i) => {
+    const parts = String(b.inDate).split('-').map(Number);
+    const rawDays = Math.round((Date.UTC(2026, 10, 15) - Date.UTC(parts[0], parts[1] - 1, parts[2])) / 86400000);
+    const future = rawDays < 0;
+    const days = future ? 0 : rawDays;
+    const remain = Number(b.remain);
+    const safeRemain = Number.isFinite(remain) ? remain : 0;
+    stock[b.code] = (stock[b.code] || 0) + safeRemain;
+    const long = days > 60 && safeRemain > 0;
+    return Object.assign({}, b, { idx: i, days, future, remain: safeRemain, long, eq60: days === 60, exhausted: safeRemain === 0, name: (itemMap[b.code] || {}).name || '' });
+  });
+
+  const pend = {};
+  const statusCounts = {'已领用':0,'已确认待领用':0,'已取消':0,'待确认':0};
+  const pendingRows = [];
+  const countedIdxs = new Set();
+  const inconsistent = [];
+  const changedReqIdxs = [];
+
+  reqs.forEach((r, i) => {
+    statusCounts[r.status] = (statusCounts[r.status] || 0) + 1;
+    const qtyOk = r.qty !== null && r.qty !== '' && r.qty !== undefined && Number.isFinite(Number(r.qty));
+    const counted = r.status === '已确认待领用' && r.inc === '是' && qtyOk;
+    if (counted) { pend[r.code] = (pend[r.code] || 0) + Number(r.qty); countedIdxs.add(i); }
+    if (r.status === '待确认') pendingRows.push(Object.assign({}, r, { idx: i }));
+    const shouldInc = r.status === '已确认待领用';
+    if (shouldInc && r.inc !== '是') inconsistent.push({ idx: i, msg: '状态为已确认待领用，但纳入待领为「否」，不计入待领合计' });
+    else if (!shouldInc && r.inc === '是') inconsistent.push({ idx: i, msg: '纳入待领为「是」，但状态不是已确认待领用，按口径不计入' });
+    else if (shouldInc && r.inc === '是' && !qtyOk) inconsistent.push({ idx: i, msg: '已纳入待领，但确认数量为空，按口径不计入' });
+    const b = RAW.reqs[i] || {};
+    const rqEmpty = (r.qty === null || r.qty === undefined || r.qty === '');
+    const bqEmpty = (b.qty === null || b.qty === undefined || b.qty === '');
+    const qtyDiff = rqEmpty ? !bqEmpty : (bqEmpty || Number(r.qty) !== Number(b.qty));
+    if (qtyDiff || r.status !== b.status || r.inc !== b.inc || (r.owner || '') !== (b.owner || '') || (r.question || '') !== (b.question || '')) changedReqIdxs.push(i);
+  });
+
+  const rows = items.map(it => {
+    const existing = stock[it.code] || 0;
+    const p = pend[it.code] || 0;
+    const balance = existing - p;
+    const safe = Number(it.safe) || 0;
+    return Object.assign({}, it, {
+      existing, pending: p, balance, safe,
+      low: balance < safe,
+      longCount: batchInfo.filter(b => b.code === it.code && b.long).length
+    });
+  });
+  const rowByCode = {};
+  rows.forEach(r => { rowByCode[r.code] = r; });
+
+  const lowRows = rows.filter(r => r.low);
+  const longList = batchInfo.filter(b => b.long);
+  const eq60List = batchInfo.filter(b => b.eq60 && b.remain > 0);
+  const exhaustedList = batchInfo.filter(b => b.exhausted);
+  const eqSafeRows = rows.filter(r => r.balance === r.safe);
+  const negRows = rows.filter(r => r.balance < 0);
+  const countedRows = reqs.filter((r, i) => countedIdxs.has(i));
+
+  return { itemMap, stock, batchInfo, rows, rowByCode, lowRows, longList, eq60List, exhaustedList, eqSafeRows, negRows, pendingRows, countedRows, statusCounts, inconsistent, changedReqIdxs, dqty: 0 };
+}
+
+/* ===================== 状态与持久化 ===================== */
+let state = { items: clone(RAW.items), batches: clone(RAW.batches), reqs: clone(RAW.reqs), log: [] };
+let history = [];
+let calc = derive(state.items, state.batches, state.reqs);
+const baseCalc = derive(RAW.items, RAW.batches, RAW.reqs);
+let prevKpis = {};
+let toastTimer = null;
+
+const ui = {
+  tab: 'board',
+  boardFilter: 'all', boardSearch: '',
+  detailStatus: 'all', detailSearch: '', detailOnlyChanged: false,
+  batchFilter: 'all',
+  expanded: new Set()
+};
+
+function save(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, items: state.items, batches: state.batches, reqs: state.reqs, log: state.log }));
+  } catch (e) { /* 浏览器禁用 localStorage 时静默降级 */ }
+}
+function load(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (!d || d.v !== 1 || !Array.isArray(d.reqs) || !Array.isArray(d.batches) || !Array.isArray(d.items)) return false;
+    if (d.reqs.length < RAW.reqs.length || d.batches.length < RAW.batches.length || d.items.length !== RAW.items.length) return false;
+    state.items = d.items; state.batches = d.batches; state.reqs = d.reqs; state.log = Array.isArray(d.log) ? d.log : [];
+    return true;
+  } catch (e) { return false; }
+}
+function snapshot(){ return JSON.stringify({ items: state.items, batches: state.batches, reqs: state.reqs }); }
+function nowStr(){ const d = new Date(); return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2,'0')).join(':'); }
+function pad2(n){ return String(n).padStart(2, '0'); }
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function nowFull(){ const d = new Date(); return todayStr() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+function toast(msg, tone){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'show' + (tone === 'warn' ? ' warn' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 4600);
+}
+
+/* 所有改动都走这里：记快照 → 改数据 → 记日志 → 存档 → 重算 → 重绘 */
+function mutate(desc, fn, toastMsg, tone){
+  history.push(snapshot());
+  if (history.length > 100) history.shift();
+  fn();
+  state.log.unshift({ ts: nowStr(), text: desc });
+  if (state.log.length > 120) state.log.length = 120;
+  save();
+  renderAll();
+  if (toastMsg) toast(toastMsg, tone);
+}
+
+/* ===================== 编辑动作 ===================== */
+function setQty(idx, rawVal){
+  const v = (rawVal === '' || rawVal === null) ? null : Number(rawVal);
+  if (v !== null && (!Number.isFinite(v) || v < 0)) { toast('确认数量需为不小于 0 的数字；数量未知时请留空，不要填 0', 'warn'); renderView(); return; }
+  const r = state.reqs[idx];
+  const old = r.qty;
+  if ((old === null || old === undefined) && v === null) return;
+  if (Number(old) === v) return;
+  const note = (r.status === '已确认待领用' && r.inc === '是' && v === null) ? '（数量留空，不计入待领）' : '';
+  mutate('明细 ' + r.no + ' 第' + r.line + '行 · 确认数量 ' + (old === null || old === undefined ? '空' : old) + ' → ' + (v === null ? '空' : v) + note,
+    () => { r.qty = v; }, '已更新 ' + r.no + ' 第' + r.line + '行的确认数量，看板与本周待处理已重算');
+}
+function setStatus(idx, val){
+  const r = state.reqs[idx];
+  if (r.status === val) return;
+  const old = r.status;
+  const syncInc = val === '已确认待领用' ? '是' : '否';
+  const extra = r.inc !== syncInc ? '（纳入待领同步为「' + syncInc + '」）' : '';
+  mutate('明细 ' + r.no + ' 第' + r.line + '行 · 标准状态 ' + old + ' → ' + val + extra,
+    () => { r.status = val; r.inc = syncInc; });
+  if (val === '已确认待领用' && (r.qty === null || r.qty === '')) {
+    toast('状态已改为「已确认待领用」，但确认数量为空：按口径不计入待领。请补数量，或把状态改回「待确认」', 'warn');
+  } else if (val === '已确认待领用') {
+    toast('已改为「已确认待领用」，纳入待领同步为「是」；' + r.no + ' 第' + r.line + '行已计入看板');
+  } else {
+    toast('已改为「' + val + '」，纳入待领同步为「' + syncInc + '」；看板已重算');
+  }
+}
+function setInc(idx, val){
+  const r = state.reqs[idx];
+  if (r.inc === val) return;
+  mutate('明细 ' + r.no + ' 第' + r.line + '行 · 纳入待领 ' + r.inc + ' → ' + val,
+    () => { r.inc = val; });
+  if (val === '是' && r.status !== '已确认待领用') toast('已设为「纳入」，但状态不是「已确认待领用」：按口径仍不计入，需要状态同步改对', 'warn');
+  else if (val === '是') toast('已纳入待领合计，看板与本周待处理已重算');
+  else toast('已设为不纳入，看板与本周待处理已重算');
+}
+function setOwner(idx, val){
+  const r = state.reqs[idx];
+  if ((r.owner || '') === val) return;
+  mutate('明细 ' + r.no + ' 第' + r.line + '行 · 复核人 「' + (r.owner || '空') + '」 → 「' + (val || '空') + '」', () => { r.owner = val; });
+}
+function setQuestion(idx, val){
+  const r = state.reqs[idx];
+  if ((r.question || '') === val) return;
+  mutate('明细 ' + r.no + ' 第' + r.line + '行 · 待确认问题已修改', () => { r.question = val; });
+}
+function setRemain(bidx, rawVal){
+  const v = rawVal === '' ? 0 : Number(rawVal);
+  if (!Number.isFinite(v) || v < 0) { toast('剩余量需为不小于 0 的数字', 'warn'); renderView(); return; }
+  const b = state.batches[bidx];
+  if (Number(b.remain) === v) return;
+  const before = calc.rowByCode[b.code];
+  const beforeExisting = before.existing, beforeBalance = before.balance, beforeLow = before.low;
+  mutate('批次 ' + b.batch + ' · 剩余量 ' + b.remain + ' → ' + v, () => { b.remain = v; });
+  const after = calc.rowByCode[b.code];
+  let msg = b.code + ' ' + after.name + '：现有量 ' + beforeExisting + ' → ' + after.existing + '，结余 ' + beforeBalance + ' → ' + after.balance;
+  if (beforeLow !== after.low) msg += after.low ? '（变为低库存）' : '（不再低库存）';
+  toast(msg);
+}
+function setSafe(iidx, rawVal){
+  const v = Number(rawVal);
+  if (!Number.isFinite(v) || v < 0) { toast('安全库存需为不小于 0 的数字', 'warn'); renderView(); return; }
+  const it = state.items[iidx];
+  if (Number(it.safe) === v) return;
+  const before = calc.rowByCode[it.code];
+  const beforeLow = before.low;
+  mutate('用品基础 ' + it.code + ' ' + it.name + ' · 安全库存 ' + it.safe + ' → ' + v, () => { it.safe = v; });
+  const after = calc.rowByCode[it.code];
+  let msg = it.name + ' 安全库存 ' + before.safe + ' → ' + v + '，结余 ' + after.balance;
+  if (beforeLow !== after.low) msg += after.low ? '（变为低库存）' : '（不再低库存）';
+  toast(msg);
+}
+
+function demoLinkage(){
+  const idxs = [];
+  state.reqs.forEach((r, i) => { if (r.no === 'LY-1114-28') idxs.push(i); });
+  if (!idxs.length) return;
+  const allPending = idxs.every(i => state.reqs[i].status === '已确认待领用');
+  const before = calc.rowByCode['KY004'];
+  if (!allPending) {
+    mutate('演示联动：LY-1114-28 三行由「已取消」改为「已确认待领用」，纳入同步为「是」', () => {
+      idxs.forEach(i => { const r = state.reqs[i]; r.status = '已确认待领用'; r.inc = '是'; });
+    }, null);
+    const after = calc.rowByCode['KY004'];
+    toast('已恢复 LY-1114-28 待领：瓶装水已确认待领 ' + before.pending + ' → ' + after.pending + '，结余 ' + before.balance + ' → ' + after.balance + '（同单浴帽、洗衣袋同步计入）');
+  } else {
+    mutate('演示联动：LY-1114-28 三行还原为「已取消」，纳入同步为「否」', () => {
+      idxs.forEach(i => { const r = state.reqs[i]; r.status = '已取消'; r.inc = '否'; });
+    }, null);
+    const after = calc.rowByCode['KY004'];
+    toast('已还原 LY-1114-28 为已取消：瓶装水已确认待领 ' + before.pending + ' → ' + after.pending + '，结余 ' + before.balance + ' → ' + after.balance);
+  }
+}
+
+/* ===================== 新增：领用出库 / 整单取走 / 到货入库 ===================== */
+function nextSlipNo(){
+  const d = new Date();
+  const mmdd = pad2(d.getMonth() + 1) + pad2(d.getDate());
+  let max = 0;
+  state.reqs.forEach(r => { const m = /^LY-\d{4}-(\d+)$/.exec(r.no || ''); if (m) max = Math.max(max, Number(m[1])); });
+  return 'LY-' + mmdd + '-' + pad2(max + 1);
+}
+function openRequisition(){
+  const code = ($('#outCode') || {}).value;
+  const item = calc.rowByCode[code];
+  if (!item) { toast('请选择用品', 'warn'); return; }
+  const rawQty = ($('#outQty') || {}).value;
+  const qty = Number(rawQty);
+  if (rawQty === '' || !Number.isFinite(qty) || qty <= 0 || Math.floor(qty) !== qty) { toast('数量需为大于 0 的整数', 'warn'); return; }
+  const floor = ($('#outFloor') || {}).value || '未填楼层';
+  const person = (($('#outPerson') || {}).value || '').trim();
+  if (!person) { toast('请填写领用人', 'warn'); return; }
+  const stamp = nowFull();
+  const no = nextSlipNo();
+  const rec = {
+    no: no, line: 1, src: '领用出库 · 现场开单（本工具新增）',
+    raw: '现场开单：' + floor + '，领用人 ' + person + '，' + item.name + ' ' + qty + ' ' + item.unit + '；开单时间 ' + stamp,
+    code: item.code, unit: item.unit, qty: qty, status: '已确认待领用', inc: '是',
+    basis: '开单只是「答应给」：先记「已确认待领用」占用可用量；仓管点「整单取走」后改「已领用」并按先进先出扣减库存批次',
+    question: '无', owner: '陈主管', added: true, floor: floor, receiver: person, createdAt: stamp
+  };
+  const before = { balance: item.balance, low: item.low };
+  const idx = state.reqs.length;
+  mutate('领用出库：开单 ' + no + '（' + floor + ' · ' + person + '）' + item.name + ' ' + qty + ' ' + item.unit + ' → 已确认待领用，计入待领',
+    () => { state.reqs.push(rec); });
+  ui.tab = 'detail'; ui.detailStatus = 'all'; ui.detailSearch = ''; ui.detailOnlyChanged = false;
+  renderAll();
+  const after = calc.rowByCode[code];
+  let msg = '已开领用单 ' + no + '：' + item.name + ' ' + qty + ' ' + item.unit + '（' + floor + ' · ' + person + '）；预计结余 ' + before.balance + ' → ' + after.balance;
+  if (!before.low && after.low) msg += '（变为低库存）';
+  else if (before.low && after.low) msg += '（仍为低库存）';
+  toast(msg);
+  setTimeout(() => {
+    const tr = view.querySelector('tr.main-row[data-idx="' + idx + '"]');
+    if (tr) { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); tr.classList.add('row-flash'); }
+  }, 60);
+}
+function nextBatchNo(code, inDate){
+  const num = String(code).replace(/^KY/, '');
+  const ymd = String(inDate).replace(/-/g, '');
+  const prefix = 'QH-' + num + '-' + ymd + '-';
+  const used = {};
+  state.batches.forEach(b => { const t = String(b.batch || ''); if (t.indexOf(prefix) === 0) used[t.slice(prefix.length)] = true; });
+  for (let i = 0; i < 26; i++) { const l = String.fromCharCode(65 + i); if (!used[l]) return prefix + l; }
+  return prefix + 'X' + (state.batches.length + 1);
+}
+function receiveStock(){
+  const code = ($('#inCode') || {}).value;
+  const item = calc.rowByCode[code];
+  if (!item) { toast('请选择用品', 'warn'); return; }
+  const rawQty = ($('#inQty') || {}).value;
+  const qty = Number(rawQty);
+  if (rawQty === '' || !Number.isFinite(qty) || qty <= 0 || Math.floor(qty) !== qty) { toast('到货数量需为大于 0 的整数', 'warn'); return; }
+  const inDate = ($('#inDate') || {}).value || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(inDate) || isNaN(new Date(inDate + 'T00:00:00').getTime())) { toast('请选择有效的到货日期', 'warn'); return; }
+  if (inDate > todayStr()) { toast('到货日期不能晚于今天', 'warn'); return; }
+  const batch = nextBatchNo(code, inDate);
+  const rec = { wh: '青禾店客房用品仓', code: code, batch: batch, inDate: inDate, remain: qty, snap: '到货入库 ' + nowFull() };
+  const before = { existing: item.existing, balance: item.balance, low: item.low };
+  ui.batchFilter = 'all';
+  mutate('到货入库：' + code + ' ' + item.name + ' +' + qty + ' ' + item.unit + '，批次 ' + batch + '，到货日期 ' + inDate,
+    () => { state.batches.unshift(rec); });
+  const after = calc.rowByCode[code];
+  let msg = '已入库：' + item.name + ' +' + qty + ' ' + item.unit + '（批次 ' + batch + '，到货日期 ' + inDate + '）；现有量 ' + before.existing + ' → ' + after.existing + '，预计结余 ' + before.balance + ' → ' + after.balance;
+  if (before.low && !after.low) msg += '（不再低库存）';
+  toast(msg);
+  setTimeout(() => {
+    const tr = view.querySelector('tr[data-batch-idx="0"]');
+    if (tr) { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); tr.classList.add('row-flash'); }
+  }, 60);
+}
+function fulfillSlip(no){
+  const rows = state.reqs.filter(r => r.no === no && r.status === '已确认待领用');
+  if (!rows.length) { toast('该单没有「已确认待领用」的行，无需取走', 'warn'); return; }
+  const need = {};
+  for (let k = 0; k < rows.length; k++) {
+    const r = rows[k];
+    const q = Number(r.qty);
+    if (r.qty === null || r.qty === '' || r.qty === undefined || !Number.isFinite(q) || q <= 0) {
+      toast('整单取走失败：' + no + ' 第' + r.line + '行数量不明确，请先补数量', 'warn'); return;
+    }
+    need[r.code] = (need[r.code] || 0) + q;
+  }
+  const stock = {};
+  state.batches.forEach(b => { stock[b.code] = (stock[b.code] || 0) + (Number(b.remain) || 0); });
+  for (const code in need) {
+    if ((stock[code] || 0) < need[code]) {
+      const nm = (calc.itemMap[code] || {}).name || code;
+      toast('整单取走失败：' + no + ' 的' + nm + '需 ' + need[code] + '，现有 ' + (stock[code] || 0) + '，差 ' + (need[code] - (stock[code] || 0)) + '；请先到货入库或调减数量', 'warn');
+      return;
+    }
+  }
+  const names = rows.map(r => ((calc.itemMap[r.code] || {}).name || r.code) + ' ' + r.qty).join('、');
+  mutate('领用出库：整单取走 ' + no + '（' + rows.length + ' 行）改「已领用」，并按先进先出扣减库存批次',
+    () => {
+      Object.keys(need).forEach(c => {
+        let left = need[c];
+        const list = state.batches.map((b, i) => ({ b: b, i: i })).filter(x => x.b.code === c && Number(x.b.remain) > 0)
+          .sort((x, y) => x.b.inDate === y.b.inDate ? (String(x.b.batch) < String(y.b.batch) ? -1 : 1) : (x.b.inDate < y.b.inDate ? -1 : 1));
+        for (let k = 0; k < list.length && left > 0; k++) {
+          const x = list[k];
+          const take = Math.min(Number(x.b.remain), left);
+          x.b.remain = Number(x.b.remain) - take;
+          left -= take;
+        }
+      });
+      rows.forEach(r => { r.status = '已领用'; r.inc = '否'; r.takenAt = nowFull(); });
+    });
+  toast('已整单取走 ' + no + '：' + names + '；已改为「已领用」并按先进先出扣减库存批次（预计结余不变）');
+}
+
+function undo(){
+  if (!history.length) { toast('没有可撤销的改动了', 'warn'); return; }
+  const prev = JSON.parse(history.pop());
+  state.items = prev.items; state.batches = prev.batches; state.reqs = prev.reqs;
+  state.log.unshift({ ts: nowStr(), text: '撤销上一步改动' });
+  save(); renderAll(); toast('已撤销上一步改动');
+}
+function resetAll(){
+  if (!confirm('将丢弃当前所有改动，恢复为交付时的初始样例数据。确定吗？')) return;
+  history = [snapshot()];
+  state.items = clone(RAW.items); state.batches = clone(RAW.batches); state.reqs = clone(RAW.reqs);
+  state.log = [{ ts: nowStr(), text: '恢复初始样例数据（原有改动已清除，可点「撤销上一步」找回）' }];
+  ui.expanded.clear(); ui.boardFilter = 'all'; ui.boardSearch = ''; ui.detailStatus = 'all'; ui.detailSearch = ''; ui.detailOnlyChanged = false; ui.batchFilter = 'all';
+  save(); renderAll(); toast('已恢复为初始样例数据');
+}
+
+/* ===================== 渲染：指标卡 / 标签页 ===================== */
+function renderKpis(){
+  const defs = [
+    { key:'low', label:'低库存用品', unit:'项', val:calc.lowRows.length, sub:'预计结余 < 安全库存，需先看', tone:'', jump:'todo' },
+    { key:'counted', label:'已确认待领用', unit:'行', val:calc.countedRows.length, sub:'已批未领，计入待领合计', tone:'', jump:'detail-counted' },
+    { key:'long', label:'入库较久批次', unit:'条', val:calc.longList.length, sub:'库龄 > 60 天且仍有剩余', tone:'amber', jump:'batches-long' },
+    { key:'pending', label:'待确认单据', unit:'行', val:calc.pendingRows.length, sub:'数量不清或未批准，不计入', tone:'amber', jump:'detail-pending' },
+    { key:'neg', label:'预计结余为负', unit:'项', val:calc.negRows.length, sub:'允许负数，不改成 0', tone:'alert', jump:'board-neg' }
+  ];
+  $('#kpis').innerHTML = defs.map(d => {
+    const bump = prevKpis[d.key] !== undefined && prevKpis[d.key] !== d.val ? ' bump' : '';
+    return '<button class="kpi ' + d.tone + bump + '" data-kpi="' + d.jump + '" title="点击查看对应清单">' +
+      '<span class="kpi-label">' + d.label + '</span>' +
+      '<span class="kpi-val"><b>' + d.val + '</b><i>' + d.unit + '</i></span>' +
+      '<span class="kpi-sub">' + d.sub + '</span></button>';
+  }).join('');
+  prevKpis = {}; defs.forEach(d => { prevKpis[d.key] = d.val; });
+}
+
+const TABS = [
+  { id:'board', label:'汇总看板' },
+  { id:'todo', label:'本周待处理' },
+  { id:'detail', label:'领用明细' },
+  { id:'batches', label:'库存批次' },
+  { id:'items', label:'用品基础' },
+  { id:'guide', label:'使用说明' }
+];
+function tabBadge(id){
+  if (id === 'board') return '<span class="tb">' + calc.rows.length + ' 种</span>';
+  if (id === 'todo') return '<span class="tb">' + calc.lowRows.length + '·' + calc.longList.length + '·' + calc.pendingRows.length + '</span>';
+  if (id === 'detail') return '<span class="tb">' + state.reqs.length + ' 行 · 可改</span>';
+  if (id === 'batches') return '<span class="tb">' + calc.batchInfo.length + '</span>';
+  if (id === 'items') return '<span class="tb">' + calc.rows.length + '</span>';
+  return '';
+}
+function renderTabs(){
+  $('#tabs').innerHTML = TABS.map(t => '<button class="tab ' + (ui.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' + t.label + tabBadge(t.id) + '</button>').join('');
+}
+
+/* ===================== 渲染：汇总看板 ===================== */
+function viewBoard(){
+  const q = ui.boardSearch.trim().toLowerCase();
+  let rows = calc.rows;
+  if (ui.boardFilter === 'low') rows = rows.filter(r => r.low);
+  else if (ui.boardFilter === 'neg') rows = rows.filter(r => r.balance < 0);
+  else if (ui.boardFilter === 'long') rows = rows.filter(r => r.longCount > 0);
+  if (q) rows = rows.filter(r => (r.code + ' ' + r.name).toLowerCase().indexOf(q) >= 0);
+  const chip = (id, label, n) => '<button class="chip ' + (ui.boardFilter === id ? 'on' : '') + '" data-board-filter="' + id + '">' + label + '<span class="n">' + n + '</span></button>';
+  const body = rows.length ? rows.map(r => {
+    const pct = r.safe > 0 ? Math.max(0, Math.min(1, r.balance / r.safe)) * 100 : 0;
+    return '<tr class="' + (r.low ? 'row-low ' : '') + (r.balance < 0 ? 'row-neg' : '') + '">' +
+      '<td class="mono">' + r.code + '</td>' +
+      '<td><strong>' + esc(r.name) + '</strong></td>' +
+      '<td>' + esc(r.unit) + '</td>' +
+      '<td class="num">' + fmt(r.existing) + '</td>' +
+      '<td class="num">' + fmt(r.safe) + '</td>' +
+      '<td class="num">' + fmt(r.pending) + '</td>' +
+      '<td class="num"><div class="bal-cell"><span class="bal-num">' + fmt(r.balance) + '</span><span class="meter ' + (r.low ? 'low' : '') + '"><i style="width:' + pct.toFixed(1) + '%"></i></span></div></td>' +
+      '<td>' + (r.low ? '<span class="tag low">低库存</span>' : '<span class="dim">—</span>') + '</td>' +
+      '<td class="num">' + (r.longCount > 0 ? '<span class="tag amber">' + r.longCount + ' 条</span>' : '<span class="dim">—</span>') + '</td>' +
+      '<td class="num"><button class="link-btn" data-goto-code="' + r.code + '" title="到领用明细查看该用品的所有单据行">查看明细 ›</button></td>' +
+      '</tr>';
+  }).join('') : '<tr><td colspan="10"><div class="empty">没有符合条件的用品，试试切回「全部」。</div></td></tr>';
+
+  return '<div class="page-head"><div><h2>汇总看板</h2>' +
+    '<p class="lede">24 种用品的现有量、已确认待领用、预计结余与预警，全部由「领用明细」和「库存批次」实时算出。' +
+    '<b>现有量</b> = 同编码批次剩余量合计；<b>预计结余</b> = 现有量 − 已确认待领用；仅当结余 &lt; 安全库存才提示低库存（等于不提示）。点某行的「查看明细」可下钻到原始单据行。</p></div>' +
+    '<button class="btn line" data-act="export">导出当前看板 CSV</button></div>' +
+    '<div class="toolbar"><div class="chips">' +
+      chip('all','全部',calc.rows.length) + chip('low','低库存',calc.lowRows.length) + chip('neg','负结余',calc.negRows.length) + chip('long','有久存批次',calc.rows.filter(r => r.longCount > 0).length) +
+    '</div><div class="tools"><input class="search" id="boardSearch" data-search="board" type="search" placeholder="搜索编码或用品名称" value="' + esc(ui.boardSearch) + '"></div></div>' +
+    '<div class="card table-card"><div class="table-scroll"><table class="grid"><thead><tr>' +
+      '<th style="width:70px">用品编码</th><th>用品名称</th><th style="width:46px">单位</th><th class="num" style="width:74px">现有量</th><th class="num" style="width:80px">安全库存</th><th class="num" style="width:104px">已确认待领用</th><th class="num" style="width:132px">预计结余</th><th style="width:82px">预警</th><th class="num" style="width:98px">入库较久批次</th><th class="num" style="width:90px"></th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="table-foot"><span>显示 ' + rows.length + ' / ' + calc.rows.length + ' 种用品 · 基线：低库存 ' + baseCalc.lowRows.length + '、负结余 ' + baseCalc.negRows.length + '、久存批次 ' + baseCalc.longList.length + '</span><span>负数照实显示，不改成 0；不同品类不做总件数相加</span></div></div>';
+}
+
+/* ===================== 渲染：本周待处理 ===================== */
+function viewTodo(){
+  const low = calc.lowRows, long = calc.longList, pend = calc.pendingRows;
+  const stat = (jump, label, val, unit, note, tone) => '<button class="tstat card ' + tone + '" data-kpi="' + jump + '"><span><span class="tl">' + label + '</span><span class="tv">' + val + '<i>' + unit + '</i></span></span><span class="ta">' + note + '<br>随数据自动变</span></button>';
+
+  const lowBody = low.length ? low.map(r => '<tr><td class="mono">' + r.code + '</td><td><strong>' + esc(r.name) + '</strong></td><td>' + esc(r.unit) + '</td><td class="num">' + fmt(r.existing) + '</td><td class="num">' + fmt(r.safe) + '</td><td class="num">' + fmt(r.pending) + '</td><td class="num"><strong>' + fmt(r.balance) + '</strong></td><td class="num"><button class="link-btn" data-goto-code="' + r.code + '">去核对 ›</button></td></tr>').join('')
+    : '<tr><td colspan="8"><div class="empty">当前没有低库存用品。</div></td></tr>';
+  const longBody = long.length ? long.map(b => '<tr><td class="mono">' + b.code + '</td><td>' + esc(b.name) + '</td><td class="mono">' + esc(b.batch) + '</td><td>' + esc(b.inDate) + '</td><td class="num">' + fmt(b.remain) + '</td><td class="num"><strong>' + b.days + '</strong></td><td><button class="link-btn" data-act="jump-batches">去批次表 ›</button></td></tr>').join('')
+    : '<tr><td colspan="7"><div class="empty">当前没有入库较久且仍有剩余的批次。</div></td></tr>';
+  const pendBody = pend.length ? pend.map(r => '<tr><td class="mono">' + r.no + '</td><td class="num">' + r.line + '</td><td class="mono">' + r.code + '</td><td>' + esc((calc.itemMap[r.code] || {}).name || '') + '</td><td class="wrap-cell">' + esc(r.question || '需确认') + '</td><td>' + esc(r.owner || '') + '</td><td class="num"><button class="link-btn" data-goto-pending="' + r.no + '">去核对 ›</button></td></tr>').join('')
+    : '<tr><td colspan="7"><div class="empty">当前没有待确认单据。</div></td></tr>';
+
+  return '<div class="page-head"><div><h2>本周待处理</h2>' +
+    '<p class="lede">本周 2026-11-09 至 2026-11-15 18:00。三个数字与下面三张清单由当前数据实时算出，可用来核对筛选是否漏行；点数字可跳到对应明细。</p></div></div>' +
+    '<div class="todo-stats">' +
+      stat('todo-low', '低库存用品数', low.length, '项', '结余 < 安全库存', 'red') +
+      stat('batches-long', '入库较久批次数', long.length, '条', '库龄 > 60 天且剩余 > 0', 'amber') +
+      stat('detail-pending', '待确认单据行数', pend.length, '行', '状态 = 待确认', 'amber') +
+    '</div>' +
+    '<section class="card list-card"><h3><span class="idx">一</span>低库存用品<span class="tag low">需要先看</span></h3>' +
+      '<p class="hint">口径：预计结余 = 现有量 − 已确认待领用；预计结余 &lt; 安全库存 才列入，等于安全库存不列入。</p>' +
+      '<div class="table-wrap"><table class="grid plain"><thead><tr><th>用品编码</th><th>用品名称</th><th>单位</th><th class="num">现有量</th><th class="num">安全库存</th><th class="num">已确认待领用</th><th class="num">预计结余</th><th></th></tr></thead><tbody>' + lowBody + '</tbody></table></div></section>' +
+    '<section class="card list-card"><h3><span class="idx">二</span>入库超 60 天且仍有剩余的批次<span class="tag amber">待人工核查</span></h3>' +
+      '<p class="hint">口径：库龄 &gt; 60 天 且 该批次剩余量 &gt; 0；刚好 60 天或已耗尽不列入。此处只做提醒，不判定是否报废。</p>' +
+      '<div class="table-wrap"><table class="grid plain"><thead><tr><th>用品编码</th><th>用品名称</th><th>批次号</th><th>入库日期</th><th class="num">剩余量</th><th class="num">库龄(天)</th><th></th></tr></thead><tbody>' + longBody + '</tbody></table></div></section>' +
+    '<section class="card list-card"><h3><span class="idx">三</span>待确认单据<span class="tag outline">暂不计入待领</span></h3>' +
+      '<p class="hint">口径：状态为「待确认」的行（数量不清或整单未批）。不计入待领合计，需向申请人或主管确认后再改。</p>' +
+      '<div class="table-wrap"><table class="grid plain"><thead><tr><th>领用单号</th><th class="num">行号</th><th>用品编码</th><th>用品名称</th><th>缺什么信息 / 待确认问题</th><th>复核人</th><th></th></tr></thead><tbody>' + pendBody + '</tbody></table></div></section>' +
+    '<p class="lede" style="margin-top:12px">这三个数不是独立抄写的，而是直接从「汇总看板」「库存批次」「领用明细」派生；改动明细后若结果变化，说明联动生效。</p>';
+}
+
+/* ===================== 渲染：领用明细 90 行 ===================== */
+function detailList(){
+  const changedSet = new Set(calc.changedReqIdxs);
+  const q = ui.detailSearch.trim().toLowerCase();
+  let idxs = state.reqs.map((_, i) => i);
+  if (ui.detailStatus !== 'all') idxs = idxs.filter(i => state.reqs[i].status === ui.detailStatus);
+  if (ui.detailOnlyChanged) idxs = idxs.filter(i => changedSet.has(i));
+  if (q) idxs = idxs.filter(i => {
+    const r = state.reqs[i];
+    const nm = (calc.itemMap[r.code] || {}).name || '';
+    return (r.no + ' ' + r.line + ' ' + r.code + ' ' + nm + ' ' + (r.raw || '') + ' ' + (r.basis || '') + ' ' + (r.question || '')).toLowerCase().indexOf(q) >= 0;
+  });
+  return { idxs, changedSet };
+}
+
+function viewDetail(){
+  const changedSet = new Set(calc.changedReqIdxs);
+  const list = detailList();
+  const idxs = list.idxs;
+  const warnMap = new Map(calc.inconsistent.map(x => [x.idx, x.msg]));
+  const sc = calc.statusCounts;
+  const chip = (id, label, n) => '<button class="chip ' + (ui.detailStatus === id ? 'on' : '') + '" data-status-filter="' + id + '">' + label + '<span class="n">' + n + '</span></button>';
+  const slipFirst = {};
+  state.reqs.forEach((r, i) => { if (r.status === '已确认待领用' && slipFirst[r.no] === undefined) slipFirst[r.no] = i; });
+  const itemOpts = calc.rows.map(r => '<option value="' + r.code + '">' + esc(r.name) + '（结余 ' + fmt(r.balance) + ' ' + esc(r.unit) + '）</option>').join('');
+  const floorOpts = ['1楼','2楼','3楼','4楼','5楼','6楼','7楼','8楼','9楼','10楼','11楼','12楼'].map(f => '<option' + (f === '3楼' ? ' selected' : '') + '>' + f + '</option>').join('');
+  const outCard = '<section class="op-card">' +
+    '<div class="op-head"><h3><span class="opno">出</span>领用出库</h3><span class="op-kicker">谁领的、领了什么、什么时候、取走没有</span></div>' +
+    '<p class="op-desc">开单只是「答应给」，仓管点「整单取走」才真正减库存。每笔都有单号，能一路追回原单。</p>' +
+    '<form class="op-form" data-form="out" autocomplete="off">' +
+      '<div class="op-field item"><label>用品</label><select id="outCode">' + itemOpts + '</select></div>' +
+      '<div class="op-field qty"><label>数量</label><input id="outQty" type="number" min="1" step="1" placeholder="1"></div>' +
+      '<div class="op-field floor"><label>楼层</label><select id="outFloor">' + floorOpts + '</select></div>' +
+      '<div class="op-field receiver"><label>领用人</label><input id="outPerson" type="text" maxlength="12" placeholder="如 林悦"></div>' +
+      '<button class="op-btn" type="submit">开领用单</button>' +
+    '</form>' +
+    '<div class="op-hint">开单后在本页末尾追加一行：标准状态「已确认待领用」、纳入待领「是」，立即计入待领并减少预计结余（只是“答应给”，还没扣库存）。仓管在对应行点「整单取走」后，该行改为「已领用」并按先进先出扣减库存批次；库存不足时整单不扣。</div>' +
+    '</section>';
+
+  const rowsHtml = idxs.length ? idxs.map(i => {
+    const r = state.reqs[i];
+    const name = (calc.itemMap[r.code] || {}).name || '';
+    const isOpen = ui.expanded.has(i);
+    const changed = changedSet.has(i);
+    const qtyMissing = (r.qty === null || r.qty === undefined || r.qty === '');
+    const qtyInvalid = r.status === '已确认待领用' && r.inc === '是' && qtyMissing;
+    const warn = warnMap.get(i);
+    let html = '<tr class="main-row ' + (STATUS_CLASS[r.status] || '') + (changed ? ' row-changed' : '') + '" data-idx="' + i + '">' +
+      '<td><button class="expander ' + (isOpen ? 'open' : '') + '" data-expand="' + i + '" aria-expanded="' + isOpen + '" title="展开来源与原话">' + (isOpen ? '−' : '+') + '</button></td>' +
+      '<td class="mono c-no">' + esc(r.no) + (r.added ? '<span class="edited new" title="本工具新增的领用单">新增</span>' : (changed ? '<span class="edited" title="与初始样例不同">已改</span>' : '')) + ((r.floor || r.receiver) ? '<div class="row-meta">' + esc([r.floor, r.receiver].filter(Boolean).join(' · ')) + '</div>' : '') + '</td>' +
+      '<td class="num">' + r.line + '</td>' +
+      '<td class="mono">' + esc(r.code) + '</td>' +
+      '<td class="c-name">' + esc(name) + '</td>' +
+      '<td>' + esc(r.unit || '') + '</td>' +
+      '<td class="num"><input class="cell-input num ' + (qtyInvalid ? 'invalid' : '') + '" type="number" min="0" step="1" placeholder="未知" value="' + (qtyMissing ? '' : esc(r.qty)) + '" data-edit="qty" data-idx="' + i + '" aria-label="确认数量"></td>' +
+      '<td><select class="cell-select status-sel" data-edit="status" data-idx="' + i + '" aria-label="标准状态">' + STATUS_OPTS.map(s => '<option' + (r.status === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></td>' +
+      '<td><select class="cell-select inc-sel" data-edit="inc" data-idx="' + i + '" aria-label="纳入待领用量">' + ['是','否'].map(s => '<option' + (r.inc === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></td>' +
+      '<td class="c-q">' + (r.question && r.question !== '无' ? esc(r.question) : '<span class="dim">—</span>') + (warn ? '<div class="row-warn">' + esc(warn) + '</div>' : '') + '</td>' +
+      '<td><input class="cell-input owner-input" type="text" value="' + esc(r.owner || '') + '" data-edit="owner" data-idx="' + i + '" aria-label="复核人"></td>' +
+      '<td>' + (r.status === '已确认待领用' && slipFirst[r.no] === i ? '<button class="link-btn take-btn" data-take="' + esc(r.no) + '" title="整单取走：本单已确认待领用的行改为已领用，并按先进先出扣减库存批次">整单取走</button>' : '<span class="dim">—</span>') + '</td>' +
+      '</tr>';
+    if (isOpen) {
+      html += '<tr class="detail-row"><td colspan="12"><div class="detail-grid">' +
+        '<div class="detail-item full"><div class="dk">来源文件与位置</div><div class="dv mono">' + esc(r.src || '') + '</div></div>' +
+        (r.added ? '<div class="detail-item full"><div class="dk">开单信息（谁领的 · 什么时候 · 取走没有）</div><div class="dv">' + esc('楼层 ' + (r.floor || '—') + ' ｜ 领用人 ' + (r.receiver || '—') + ' ｜ 开单 ' + (r.createdAt || '—') + ' ｜ ' + (r.takenAt ? '已取走 ' + r.takenAt : (r.status === '已领用' ? '已领用' : '待取走'))) + '</div></div>' : '') +
+        '<div class="detail-item"><div class="dk">关键原话或签注</div><div class="dv">' + esc(r.raw || '') + '</div></div>' +
+        '<div class="detail-item"><div class="dk">判断依据与群消息编号</div><div class="dv">' + esc(r.basis || '') + '</div></div>' +
+        '<div class="detail-item"><div class="dk">待确认问题（可改，失焦保存）</div><textarea class="cell-input q-area" rows="3" data-edit="question" data-idx="' + i + '">' + esc(r.question || '') + '</textarea></div>' +
+        '</div></td></tr>';
+    }
+    return html;
+  }).join('') : '<tr><td colspan="12"><div class="empty">没有符合条件的明细行。可以清空搜索，或把状态筛选切回「全部」。</div></td></tr>';
+
+  const foot = '显示 ' + idxs.length + ' / ' + state.reqs.length + ' 行 · 已纳入待领 ' + calc.countedRows.length + ' 行 · 已改动 ' + changedSet.size + ' 行';
+
+  return '<div class="page-head"><div><h2>领用明细</h2>' +
+    '<p class="lede">原有 30 张纸单 × 3 行 = 90 行，一行对应“一张单的一项用品”；上方「领用出库」可现场开新单，新单追加在表尾。<b>浅黄底为可改单元格</b>：确认数量、标准状态、纳入待领、复核人；改状态会自动同步纳入（已确认待领用 → 是，其余 → 否）。点左侧「+」看来源原文与判断依据。</p></div></div>' +
+    outCard +
+    '<div class="toolbar"><div class="chips">' +
+      chip('all','全部',state.reqs.length) + chip('已领用','已领用',sc['已领用']||0) + chip('已确认待领用','已确认待领用',sc['已确认待领用']||0) + chip('已取消','已取消',sc['已取消']||0) + chip('待确认','待确认',sc['待确认']||0) +
+    '</div><div class="tools">' +
+      '<input class="search" id="detailSearch" data-search="detail" type="search" placeholder="搜索单号 / 用品 / 原话" value="' + esc(ui.detailSearch) + '">' +
+      '<label class="cbox"><input type="checkbox" id="onlyChanged"' + (ui.detailOnlyChanged ? ' checked' : '') + '> 仅看已改动<span class="cnt">' + changedSet.size + '</span></label>' +
+      '<button class="btn line" data-act="demo" title="把 LY-1114-28 三行在已取消与已确认待领用之间切换，观察看板联动">演示联动：LY-1114-28</button>' +
+    '</div></div>' +
+    '<div class="card table-card"><div class="table-scroll"><table class="grid detail-grid-table"><thead><tr>' +
+      '<th style="width:38px"></th><th style="width:134px">领用单号</th><th class="num" style="width:44px">行号</th><th style="width:62px">用品编码</th><th style="width:104px">用品名称</th><th style="width:44px">单位</th><th class="num" style="width:82px">确认数量 <span class="dim">可改</span></th><th style="width:126px">标准状态 <span class="dim">可改</span></th><th style="width:78px">纳入待领 <span class="dim">可改</span></th><th>待确认问题</th><th style="width:80px">复核人</th><th style="width:86px">操作</th>' +
+    '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+    '<div class="table-foot"><span>' + foot + '</span><span>口径：只有 已确认待领用 + 纳入=是 + 数量明确 才计入待领合计</span></div></div>';
+}
+
+/* ===================== 渲染：库存批次 ===================== */
+function viewBatches(){
+  let list = calc.batchInfo;
+  if (ui.batchFilter === 'long') list = list.filter(b => b.long);
+  else if (ui.batchFilter === 'eq60') list = list.filter(b => b.eq60 && b.remain > 0);
+  else if (ui.batchFilter === 'exhausted') list = list.filter(b => b.exhausted);
+  const chip = (id, label, n) => '<button class="chip ' + (ui.batchFilter === id ? 'on' : '') + '" data-batch-filter="' + id + '">' + label + '<span class="n">' + n + '</span></button>';
+  const inOpts = calc.rows.map(r => '<option value="' + r.code + '">' + esc(r.name) + '（现有 ' + fmt(r.existing) + ' ' + esc(r.unit) + '）</option>').join('');
+  const inCard = '<section class="op-card">' +
+    '<div class="op-head"><h3><span class="opno">入</span>到货入库</h3><span class="op-kicker">到货以后录入库存，并记录到货日期</span></div>' +
+    '<p class="op-desc">到货后在这里登记：选择用品，填到货数量与到货日期（默认今天），系统自动生成批次号并写入下方库存批次；现有量、预计结余、低库存与入库较久提醒立即重算。</p>' +
+    '<form class="op-form" data-form="in" autocomplete="off">' +
+      '<div class="op-field item"><label>用品</label><select id="inCode">' + inOpts + '</select></div>' +
+      '<div class="op-field qty"><label>到货数量</label><input id="inQty" type="number" min="1" step="1" placeholder="如 50"></div>' +
+      '<div class="op-field date"><label>到货日期</label><input id="inDate" type="date" value="' + todayStr() + '" max="' + todayStr() + '"></div>' +
+      '<button class="op-btn alt" type="submit">到货入库</button>' +
+    '</form>' +
+    '<div class="op-hint">批次号自动生成：QH-用品编号-到货日期-序号（如 QH-001-20261226-A）；到货日期记录在下方「入库日期」列，新批次排在最前。库龄按统计时点 2026-11-15 计算，晚于该时点到货的批次库龄记 0 天、不触发「入库较久」。</div>' +
+    '</section>';
+  const body = list.length ? list.map(b => {
+    let tag;
+    if (b.long) tag = '<span class="tag amber">入库较久待核查</span>';
+    else if (b.eq60 && b.remain > 0) tag = '<span class="tag outline">刚好 60 天 · 不提示</span>';
+    else if (b.remain === 0) tag = '<span class="tag neutral">已耗尽 · 不提示</span>';
+    else if (b.future) tag = '<span class="tag outline">新入库 · 不提示</span>';
+    else tag = '<span class="dim">—</span>';
+    return '<tr class="' + (b.long ? 'row-low' : '') + '" data-batch-idx="' + b.idx + '">' +
+      '<td class="dim">' + esc(b.wh) + '</td>' +
+      '<td class="mono">' + esc(b.code) + '</td>' +
+      '<td><strong>' + esc(b.name) + '</strong></td>' +
+      '<td class="mono">' + esc(b.batch) + '</td>' +
+      '<td>' + esc(b.inDate) + '</td>' +
+      '<td class="num"><input class="cell-input num" type="number" min="0" step="1" value="' + esc(b.remain) + '" data-edit="remain" data-idx="' + b.idx + '" aria-label="剩余量"></td>' +
+      '<td class="num">' + (b.future ? 0 : b.days) + '</td>' +
+      '<td>' + tag + '</td></tr>';
+  }).join('') : '<tr><td colspan="8"><div class="empty">当前筛选条件下没有批次。</div></td></tr>';
+
+  return '<div class="page-head"><div><h2>库存批次（' + calc.batchInfo.length + ' 条）</h2>' +
+    '<p class="lede">初始 48 条来自 2026-11-15 18:00 的库存系统批次快照，之后到货的批次由上方「到货入库」追加并排在最前。<b>剩余量可改</b>（浅黄底），改完立即影响对应用品的现有量、结余与预警。库龄按统计时点 2026-11-15 计算：<b>库龄 &gt; 60 天且剩余量 &gt; 0</b> 才标记「入库较久待核查」；恰好 60 天或剩余为 0 都不提示。</p></div></div>' +
+    inCard +
+    '<div class="toolbar"><div class="chips">' +
+      chip('all','全部',calc.batchInfo.length) + chip('long','入库较久待核查',calc.longList.length) + chip('eq60','刚好 60 天',calc.eq60List.length) + chip('exhausted','已耗尽',calc.exhaustedList.length) +
+    '</div><div class="tools"><span class="lede">统计时点 2026-11-15 ｜ 共 ' + calc.batchInfo.length + ' 条 · 现有量由本表按用品编码合计</span></div></div>' +
+    '<div class="card table-card"><div class="table-scroll"><table class="grid"><thead><tr>' +
+      '<th style="width:150px">仓库</th><th style="width:64px">用品编码</th><th style="width:112px">用品名称</th><th style="width:170px">批次号</th><th style="width:96px">入库日期</th><th class="num" style="width:86px">剩余量 <span class="dim">可改</span></th><th class="num" style="width:76px">库龄(天)</th><th style="width:150px">判断</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="table-foot"><span>显示 ' + list.length + ' / ' + calc.batchInfo.length + ' 条批次</span><span>提醒不等于判定：是否先用、退仓或报废，由主管现场看摆放与包装后决定</span></div></div>';
+}
+
+/* ===================== 渲染：用品基础 ===================== */
+function viewItems(){
+  const body = calc.rows.map((r, i) => {
+    return '<tr class="' + (r.low ? 'row-low' : '') + '">' +
+      '<td class="mono">' + r.code + '</td>' +
+      '<td>' + esc(r.cat) + '</td>' +
+      '<td><strong>' + esc(r.name) + '</strong></td>' +
+      '<td class="dim">' + esc(r.spec) + '</td>' +
+      '<td>' + esc(r.unit) + '</td>' +
+      '<td class="num"><input class="cell-input num" type="number" min="0" step="1" value="' + esc(r.safe) + '" data-edit="safe" data-idx="' + i + '" aria-label="安全库存"></td>' +
+      '<td class="num"><strong>' + fmt(r.balance) + '</strong></td>' +
+      '<td>' + (r.low ? '<span class="tag low">低库存</span>' : '<span class="dim">—</span>') + '</td></tr>';
+  }).join('');
+  return '<div class="page-head"><div><h2>用品基础（24 种）</h2>' +
+    '<p class="lede">客户用品主管电脑里的《客房用品清单》主数据：编码、类别、名称、规格、发放单位、安全库存参考数。<b>安全库存可改</b>（浅黄底），改完立即重判低库存；当前结余与预警两列由其他表实时算出。</p></div></div>' +
+    '<div class="card table-card"><div class="table-scroll"><table class="grid"><thead><tr>' +
+      '<th style="width:70px">用品编码</th><th style="width:96px">类别</th><th style="width:112px">用品名称</th><th>规格</th><th style="width:56px">发放单位</th><th class="num" style="width:96px">安全库存 <span class="dim">可改</span></th><th class="num" style="width:90px">当前预计结余</th><th style="width:82px">当前预警</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="table-foot"><span>共 ' + calc.rows.length + ' 种用品</span><span>安全库存为题面给定参考值，本页可改仅用于演示阈值变化</span></div></div>';
+}
+
+/* ===================== 渲染：使用说明 ===================== */
+function viewGuide(){
+  return '<div class="page-head"><div><h2>使用说明</h2>' +
+    '<p class="lede">本页是《云栖酒店客房用品工具_完整版_含核对记录.xlsx》的本地互动复刻：把原工作簿里的核心工作表做成一个不需要安装、不需要联网、双击就能用的 HTML 小工具。</p></div></div>' +
+    '<div class="guide-grid">' +
+      '<section class="card guide-card"><h3><span class="no">01</span>这是什么</h3>' +
+        '<p>一个本地 HTML 文件。不用装程序、不用宏、不用联网、不连系统，双击用浏览器打开就能用。它只做一件事：<b>发料前把“还能发多少”对一遍。</b></p>' +
+        '<p>主要使用者只有<b>客房主管陈主管</b>一人：清单与安全库存在他电脑上、只有他批单、协调缺口与定久存批次处置。领班与仓管刘师傅是信息来源。</p></section>' +
+      '<section class="card guide-card"><h3><span class="no">02</span>打开先看哪一页</h3>' +
+        '<p>先看<b>汇总看板</b>：' + calc.rows.length + ' 种用品的现有量、已确认待领用、预计结余、预警一次性算好。顶部五个数字卡片可点击，直接跳到低库存清单、待确认行、久存批次等对应位置。</p>' +
+        '<p>再看<b>本周待处理</b>：低库存用品、入库超 60 天且仍有剩余的批次、待确认单据三张清单，以及顶部三个随数据自动变的计数。</p></section>' +
+      '<section class="card guide-card"><h3><span class="no">03</span>怎么让它“跑起来”</h3>' +
+        '<p>没有运行按钮。到<b>领用明细</b>，浅黄底单元格可直接改：</p><ul>' +
+        '<li><b>标准状态</b>：下拉选 已领用 / 已确认待领用 / 已取消 / 待确认；改状态会自动同步「纳入待领」列（已确认待领用 → 是，其余 → 否），也可以单独改「纳入待领」。</li>' +
+        '<li><b>确认数量</b>：数量未知时留空，不要填 0；改量单只填获批后的新数，不与原数相加。</li>' +
+        '<li><b>库存批次</b>的剩余量、<b>用品基础</b>的安全库存也可改，分别改变“现有量”和低库存阈值。</li></ul>' +
+        '<p>改完不用按任何按钮，看板、本周待处理、批次标记立即重算；改动自动保存在本机浏览器，右上角可看「改动记录」、撤销上一步或恢复初始数据。</p></section>' +
+      '<section class="card guide-card"><h3><span class="no">04</span>新增两张录入入口</h3><ul>' +
+        '<li><b>领用出库（领用明细页顶部）</b>：选用品（带当前结余）、填数量、楼层、领用人，点「开领用单」→ 自动生成单号（LY-MMDD-NN）并在表尾追加一行，状态为「已确认待领用」、纳入为「是」，立即计入待领、减少预计结余。此时只是“答应给”，尚未扣库存。</li>' +
+        '<li><b>整单取走</b>：仓管在明细行点「整单取走」→ 该单已确认待领用的行全部改为「已领用」，并按先进先出扣减对应库存批次；现有量与待领同步减少，预计结余保持不变。库存不足时整单不扣，并提示差额。</li>' +
+        '<li><b>到货入库（库存批次页顶部）</b>：选用品、填到货数量与到货日期（默认今天），点「到货入库」→ 自动生成批次号并记入库存批次，现有量、预计结余与预警立即重算。</li></ul></section>' +
+      '<section class="card guide-card"><h3><span class="no">05</span>计算口径（与任务要求一致）</h3><ul>' +
+        '<li><span class="formula">预计结余 = 现有量 − 已确认待领用</span>；允许负数，负数不改成 0。</li>' +
+        '<li><b>现有量</b>：同编码各批次剩余量合计（库存批次，含后续到货入库的批次）。</li>' +
+        '<li><b>已确认待领用</b>：同时满足「标准状态=已确认待领用」「纳入待领=是」「确认数量明确」才计入；已领用、已取消、待确认一律不计。</li>' +
+        '<li><b>低库存提示</b>：仅当 预计结余 &lt; 安全库存 时提示；正好等于安全库存不提示（如洗发液 80=80、卷纸 120=120）。</li>' +
+        '<li><b>入库较久提示</b>：库龄 &gt; 60 天 且 该批次剩余量 &gt; 0 才提示；刚好 60 天或已耗尽不提示；按统计时点 2026-11-15 计算，晚于该时点到货的批次库龄记 0 天。</li>' +
+        '<li>不同品类、不同单位不做数量简单相加；看板只按单品给数。</li></ul></section>' +
+      '<section class="card guide-card"><h3><span class="no">06</span>三个待办数字会自己变</h3>' +
+        '<p>「本周待处理」顶部三个数（初始样例：低库存 ' + baseCalc.lowRows.length + ' 项、入库较久 ' + baseCalc.longList.length + ' 条、待确认 ' + baseCalc.pendingRows.length + ' 行）是实时计数，随数据自动更新，可用来核对筛选是否漏行。</p>' +
+        '<p>想快速看联动：在「领用明细」点<b>「演示联动：LY-1114-28」</b>，三行由已取消切到已确认待领用，瓶装水待领 200 → 248、结余 220 → 172，再点一次或撤销即可还原。</p></section>' +
+      '<section class="card guide-card"><h3><span class="no">07</span>改了数字不变化？按顺序排查</h3><ol>' +
+        '<li>改的是不是「领用明细」「库存批次」「用品基础」这些数据源页（看板、本周待处理是派生结果，不能直接改）。</li>' +
+        '<li>状态与纳入是否都对上：只有「已确认待领用 + 是 + 数量明确」才进待领合计；行内出现红色提示时就是没对上。</li>' +
+        '<li>筛选或搜索是否把该行/该用品遮住了（切回「全部」或清空搜索）。</li></ol>' +
+        '<p>本工具的边界：不联网、不接系统、不自动审批、不自动报废、不替人签字；数量、状态、复核都必须由人确认。已领用或已取消的不重复扣减；未知数量留空不猜。</p></section>' +
+      '<section class="card guide-card wide"><h3><span class="no">08</span>各页分工</h3>' +
+        '<p><b>汇总看板</b>＝结果页；<b>本周待处理</b>＝待办清单（实时派生）；<b>领用明细</b>＝可改的数据源（可编辑、可开新单、可整单取走）；<b>库存批次</b>＝批次、库龄与到货入库；<b>用品基础</b>＝24 种用品主数据；<b>使用说明</b>＝本页。</p>' +
+        '<p>数据来源：《云栖酒店客房用品工具_完整版_含核对记录.xlsx》；统计时点 2026-11-15 18:00；本周 2026-11-09 至 11-15。原始资料为教学样例，请勿替换或当作真实客户数据。</p></section>' +
+    '</div>';
+}
+
+/* ===================== 视图调度 ===================== */
+function renderView(){
+  let html = '';
+  if (ui.tab === 'board') html = viewBoard();
+  else if (ui.tab === 'todo') html = viewTodo();
+  else if (ui.tab === 'detail') html = viewDetail();
+  else if (ui.tab === 'batches') html = viewBatches();
+  else if (ui.tab === 'items') html = viewItems();
+  else html = viewGuide();
+  view.innerHTML = html;
+}
+function renderAll(){
+  calc = derive(state.items, state.batches, state.reqs);
+  renderKpis();
+  renderTabs();
+  renderView();
+  $('#logCount').textContent = state.log.length;
+  if ($('#drawer').classList.contains('open')) renderLog();
+}
+function renderLog(){
+  const el = $('#logList');
+  if (!state.log.length) {
+    el.innerHTML = '<div class="empty">还没有改动。<br>去「领用明细」把某一行改成「已确认待领用」，或用「领用出库」开一张新单，看板会立即变化；改动都会记在这里。</div>';
+    return;
+  }
+  el.innerHTML = state.log.map(l => '<div class="log-item"><span class="log-ts">' + esc(l.ts) + '</span><p>' + esc(l.text) + '</p></div>').join('');
+}
+
+/* ===================== 跳转 ===================== */
+function jump(kind){
+  if (kind === 'todo' || kind === 'todo-low') { ui.tab = 'todo'; }
+  else if (kind === 'detail-counted') { ui.tab = 'detail'; ui.detailStatus = '已确认待领用'; ui.detailSearch = ''; ui.detailOnlyChanged = false; }
+  else if (kind === 'detail-pending') { ui.tab = 'detail'; ui.detailStatus = '待确认'; ui.detailSearch = ''; ui.detailOnlyChanged = false; }
+  else if (kind === 'batches-long') { ui.tab = 'batches'; ui.batchFilter = 'long'; }
+  else if (kind === 'board-neg') { ui.tab = 'board'; ui.boardFilter = 'neg'; ui.boardSearch = ''; }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===================== CSV 导出 ===================== */
+function exportCSV(){
+  const head = ['用品编码','用品名称','单位','现有量','安全库存','已确认待领用','预计结余','预警','入库较久批次数'];
+  const lines = [head].concat(calc.rows.map(r => [r.code, r.name, r.unit, r.existing, r.safe, r.pending, r.balance, r.low ? '低库存' : '', r.longCount]));
+  const csv = '\uFEFF' + lines.map(l => l.map(x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '云栖酒店_汇总看板_2026-11-15_18-00.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('已导出当前汇总看板 CSV（24 种用品，含预警与久存批次数）');
+}
+
+/* ===================== 事件绑定 ===================== */
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab[data-tab]');
+  if (!b) return;
+  ui.tab = b.dataset.tab;
+  renderAll();
+});
+$('#kpis').addEventListener('click', e => {
+  const b = e.target.closest('[data-kpi]');
+  if (!b) return;
+  jump(b.dataset.kpi);
+});
+$('#btnUndo').addEventListener('click', undo);
+$('#btnReset').addEventListener('click', resetAll);
+$('#btnLog').addEventListener('click', () => {
+  renderLog();
+  $('#drawer').classList.add('open');
+  $('#overlay').classList.add('show');
+});
+function closeDrawer(){ $('#drawer').classList.remove('open'); $('#overlay').classList.remove('show'); }
+$('#btnCloseDrawer').addEventListener('click', closeDrawer);
+$('#overlay').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+function restoreFocus(id){
+  const el = document.getElementById(id);
+  if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (err) {} }
+}
+let composing = false;
+view.addEventListener('compositionstart', () => { composing = true; });
+view.addEventListener('compositionend', e => {
+  composing = false;
+  const el = e.target;
+  if (el && el.dataset && el.dataset.search) {
+    if (el.dataset.search === 'board') ui.boardSearch = el.value; else ui.detailSearch = el.value;
+    renderView(); restoreFocus(el.id);
+  }
+});
+view.addEventListener('input', e => {
+  const el = e.target;
+  if (!el || !el.dataset || !el.dataset.search) return;
+  if (composing || e.isComposing) return;
+  if (el.dataset.search === 'board') ui.boardSearch = el.value; else ui.detailSearch = el.value;
+  renderView(); restoreFocus(el.id);
+});
+view.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'onlyChanged') { ui.detailOnlyChanged = el.checked; renderView(); return; }
+  const edit = el.dataset ? el.dataset.edit : null;
+  if (!edit) return;
+  const idx = Number(el.dataset.idx);
+  if (edit === 'qty') setQty(idx, el.value);
+  else if (edit === 'status') setStatus(idx, el.value);
+  else if (edit === 'inc') setInc(idx, el.value);
+  else if (edit === 'owner') setOwner(idx, el.value.trim());
+  else if (edit === 'question') setQuestion(idx, el.value.trim());
+  else if (edit === 'remain') setRemain(idx, el.value);
+  else if (edit === 'safe') setSafe(idx, el.value);
+});
+view.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  if (f.dataset.form === 'out') openRequisition();
+  else if (f.dataset.form === 'in') receiveStock();
+});
+view.addEventListener('click', e => {
+  const el = e.target.closest('[data-board-filter],[data-status-filter],[data-batch-filter],[data-expand],[data-goto-code],[data-goto-pending],[data-act],[data-take]');
+  if (!el) return;
+  if (el.dataset.take) { fulfillSlip(el.dataset.take); return; }
+  if (el.dataset.boardFilter) { ui.boardFilter = el.dataset.boardFilter; renderView(); return; }
+  if (el.dataset.statusFilter) { ui.detailStatus = el.dataset.statusFilter; renderView(); return; }
+  if (el.dataset.batchFilter) { ui.batchFilter = el.dataset.batchFilter; renderView(); return; }
+  if (el.dataset.expand !== undefined) {
+    const i = Number(el.dataset.expand);
+    if (ui.expanded.has(i)) ui.expanded.delete(i); else ui.expanded.add(i);
+    renderView(); return;
+  }
+  if (el.dataset.gotoCode) {
+    ui.tab = 'detail'; ui.detailStatus = 'all'; ui.detailOnlyChanged = false; ui.detailSearch = el.dataset.gotoCode;
+    renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+  }
+  if (el.dataset.gotoPending) {
+    ui.tab = 'detail'; ui.detailStatus = 'all'; ui.detailOnlyChanged = false; ui.detailSearch = el.dataset.gotoPending;
+    renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+  }
+  if (el.dataset.act === 'demo') { demoLinkage(); return; }
+  if (el.dataset.act === 'export') { exportCSV(); return; }
+  if (el.dataset.act === 'jump-batches') { jump('batches-long'); return; }
+});
+
+/* ===================== 启动 ===================== */
+load();
+renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四象限日常安排 Skill · 杨可洢作品集</title>
+  <meta name="description" content="四象限日常安排 Skill：把零散待办变成可执行的排期——四象限判定、拆分步骤、排执行时段、设提醒，附真实排期表与复盘。">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ky-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="杨可洢 · 作品集 首页">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        <span class="brand-text">
+          <b>杨可洢</b>
+          <span>Portfolio · 2026</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#method">整理方法</a>
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于我</a>
+        </nav>
+        <a class="nav-mobile" href="index.html#works">作品</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= 作品头部 ======================= -->
+    <section class="work-hero">
+      <div class="wrap">
+        <div class="work-top">
+          <a class="back-list" href="index.html#works">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回作品列表
+          </a>
+          <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a><span>/</span><a href="index.html#works">作品</a><span>/</span><span>02 四象限日常安排 Skill</span>
+          </nav>
+        </div>
+        <div class="work-hero-grid">
+          <div>
+            <p class="work-kicker">02 · 效率工具 · 自研 Skill</p>
+            <h1>四象限日常安排<br>Skill</h1>
+            <p class="work-lead">日常的事太多太碎，截止时间各不相同。我把「四象限法则」做成一个可以反复调用的 skill：输入待办，自动完成优先级判断、任务拆分、时段安排和提醒，最后输出一张能直接照着做的排期表。</p>
+          </div>
+          <dl class="work-meta-grid">
+            <div><dt>时间</dt><dd>2026.10</dd></div>
+            <div><dt>类型</dt><dd>效率工具 · 自研 Skill</dd></div>
+            <div><dt>我的角色</dt><dd>独立设计与使用</dd></div>
+            <div><dt>交付物</dt><dd>Skill 流程 + 排期表</dd></div>
+          </dl>
+        </div>
+        <div class="work-stats">
+          <div class="work-stat"><b>3<small> 项</small></b><span>用真实待办跑通的排期任务</span></div>
+          <div class="work-stat"><b>200<small> min</small></b><span>排期总耗时（105 + 55 + 40）</span></div>
+          <div class="work-stat"><b>6<small> 步</small></b><span>从输入待办到输出计划表</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 四段式导航 ======================= -->
+    <nav class="subnav" aria-label="案例结构" data-subnav>
+      <div class="wrap subnav-inner">
+        <a href="#basis"><span class="n">01</span>依据</a>
+        <a href="#work"><span class="n">02</span>作品</a>
+        <a href="#evidence"><span class="n">03</span>证据</a>
+        <a href="#review"><span class="n">04</span>复盘</a>
+        <a class="subnav-back" href="index.html#works" title="返回作品列表" aria-label="返回作品列表"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>作品列表</a>
+      </div>
+    </nav>
+
+    <!-- ======================= 01 依据 ======================= -->
+    <section class="part wrap" id="basis" data-part>
+      <div class="part-head">
+        <span class="part-num">01 / BASIS</span>
+        <h2>依据</h2>
+        <span class="en">Why this topic</span>
+        <p>课题背景、选题与问题来源。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">日常的事太多太碎，截止时间各不相同——我需要一套不靠记忆的安排方法。</p>
+
+        <h3>课题背景</h3>
+        <p>学习任务、寄快递、签单、采购这些事混在一起，截止时间从早上 9 点到晚上 11 点不等。靠脑子记，容易漏；凭感觉做，又容易把时间花在「紧急但不重要」的事上，真正重要的事反而被挤掉。</p>
+
+        <h3>问题从哪来</h3>
+        <p>我缺的不是一份待办清单，而是一套固定的处理流程：<b>先判断什么重要，再拆到下一步能动手，最后落到具体时段并设提醒</b>。既然这套判断每次都要重复，不如把它沉淀成一个 skill，下次直接调用。</p>
+
+        <div class="callout">
+          <span class="callout-label">方法来源</span>
+          <p><b>四象限法则（紧急 × 重要）</b> + 任务拆解 + 时间预估 + 提醒 + 验收。先分清轻重缓急，再决定什么时候做、做多久、做到什么程度算完成。</p>
+        </div>
+
+        <h3>设计目标</h3>
+        <div class="finding-grid">
+          <div class="finding">
+            <span class="k">可复用</span>
+            <h4>做成 Skill，而不是一次性计划</h4>
+            <p>流程、字段和输出格式固定下来，下次有新的待办，直接调用同一套方法。</p>
+          </div>
+          <div class="finding">
+            <span class="k">可执行</span>
+            <h4>每条任务都落到具体时段</h4>
+            <p>拆成 30–45 分钟能完成的步骤，排进具体时间，而不是写「有空再做」。</p>
+          </div>
+          <div class="finding">
+            <span class="k">可检查</span>
+            <h4>有验收标准，也有状态记录</h4>
+            <p>什么算完成、当前进展到哪一步，都写在表里，方便回看和调整。</p>
+          </div>
+          <div class="finding">
+            <span class="k">有边界</span>
+            <h4>避开固定日程，不把一天排满</h4>
+            <p>排期时避开上课等固定安排，并给突发情况留出余量。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 02 作品 ======================= -->
+    <section class="part wrap" id="work" data-part>
+      <div class="part-head">
+        <span class="part-num">02 / WORK</span>
+        <h2>作品</h2>
+        <span class="en">What I made</span>
+        <p>课题原作，以及我在项目里的个人贡献。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">把重复的判断沉淀成流程，下一次就不用从零想。</p>
+
+        <h3>我做的 Skill：从待办到排期的 6 步</h3>
+        <ol class="step-list">
+          <li class="step">
+            <span class="n">01</span>
+            <div><h4>提取任务名称与截止时间</h4><p>把脑子里、聊天里、通知里的零散待办先落到纸面，缺截止时间的先标出来确认。</p></div>
+          </li>
+          <li class="step">
+            <span class="n">02</span>
+            <div><h4>四象限判定优先级</h4><p>按「紧急 × 重要」放进 Q1–Q4：紧急重要先做，紧急不重要尽量压缩，不紧急重要留固定时段，不紧急不重要延后或删掉。</p></div>
+          </li>
+          <li class="step">
+            <span class="n">03</span>
+            <div><h4>拆分步骤 + 预估耗时</h4><p>把一项任务拆成能直接动手的子步骤，每一步单独估时，避免「这件事要花一整天」的模糊感。</p></div>
+          </li>
+          <li class="step">
+            <span class="n">04</span>
+            <div><h4>排执行时段</h4><p>把子步骤放进具体时间段，避开上课等固定日程；相邻步骤之间留缓冲。</p></div>
+          </li>
+          <li class="step">
+            <span class="n">05</span>
+            <div><h4>设置提醒</h4><p>提醒时间贴合执行时段的开始，而不是统一放在早上，确保提醒出现时正好能动手。</p></div>
+          </li>
+          <li class="step">
+            <span class="n">06</span>
+            <div><h4>输出计划表 + 验收</h4><p>按固定字段输出表格，记录状态；完成标准写清楚，逾期或未完成也能被看见。</p></div>
+          </li>
+        </ol>
+
+        <h3>个人贡献</h3>
+        <div class="contrib">
+          <span class="role">我的角色 · 独立设计与使用</span>
+          <h3>独立设计整套流程，并用自己的真实待办跑通。</h3>
+          <p>这个作品从方法选择、流程设计到字段定义都由我独立完成，然后用当周的待办实际排了一次期，形成下面的排期表。</p>
+          <ul class="check-list">
+            <li>定义输入与输出字段：任务、截止、象限、拆分步骤、执行时段、预估、状态；</li>
+            <li>把四象限判定、任务拆分、时段安排写成可复用的步骤；</li>
+            <li>用真实待办验证，并保留状态记录与逾期预警。</li>
+          </ul>
+        </div>
+
+        <h3 id="schedule">作品示例：一次真实排期</h3>
+        <p>下面是用这个 skill 排出来的一张真实排期表（共 3 项任务）。<b>万圣节采购的具体清单已打码</b>，其余字段保留原样；表格较宽，手机上可左右滑动。</p>
+        <span class="table-scroll-hint">← 左右滑动查看完整表格 →</span>
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>任务</th>
+                <th>截止</th>
+                <th>象限</th>
+                <th>拆分步骤</th>
+                <th>执行时段</th>
+                <th>预估</th>
+                <th>状态（记录）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td class="task">万圣节采购：<span class="nowrap"><span class="mask" aria-hidden="true"></span> + <span class="mask" aria-hidden="true"></span> + <span class="mask" aria-hidden="true"></span></span> <span class="nowrap">（全网购）</span><span class="redact-flag">清单已打码</span></td>
+                <td class="num">10/25 23:59</td>
+                <td><span class="q-pill q1">Q1 紧急重要</span></td>
+                <td class="steps">① 量三围、对尺码表、选品下单（30min）<br>② 查物流 + 到货试穿验收（30min）<br>③ 不合身或缺件：线下换购或补买（45min）</td>
+                <td class="time">① 10/22 21:05–21:35<br>② 10/24 20:00–20:30<br>③ 10/25 10:00–10:45</td>
+                <td class="num">105min</td>
+                <td class="status">验收中（结论待确认，尚未标为完成）</td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td class="task">第一节课前寄快递</td>
+                <td class="num">10/23 09:00</td>
+                <td><span class="q-pill q2">Q2 紧急不重要</span></td>
+                <td class="steps">① 打包、贴单、拍照留存（25min）<br>② 到快递点寄出并确认单号（30min）</td>
+                <td class="time">① 10/23 07:30–07:55<br>② 10/23 08:00–08:30</td>
+                <td class="num">55min</td>
+                <td class="status">未开始（10/24 播报已将它标为逾期预警）</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td class="task">党建办签单</td>
+                <td class="num">10/27 17:00</td>
+                <td><span class="q-pill q4">Q4 不紧急不重要</span></td>
+                <td class="steps">① 带齐材料前往党建办完成签单，含往返（40min）</td>
+                <td class="time">10/27 16:40–17:20</td>
+                <td class="num">40min</td>
+                <td class="status">未开始</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>四象限分布</h3>
+        <div class="quad-map">
+          <div class="quad-block q1">
+            <div class="qhead"><b>Q1 · 紧急重要</b><span>先做</span></div>
+            <p class="qsub">有明确截止，且直接影响结果</p>
+            <div class="qtasks">
+              <div class="qtask"><span>万圣节采购</span><em>105 min · 验收中</em></div>
+            </div>
+          </div>
+          <div class="quad-block">
+            <div class="qhead"><b>Q2 · 紧急不重要</b><span>压缩做</span></div>
+            <p class="qsub">时间紧，但价值有限，尽量用碎片时间</p>
+            <div class="qtasks">
+              <div class="qtask"><span>第一节课前寄快递</span><em>55 min · 已标逾期预警</em></div>
+            </div>
+          </div>
+          <div class="quad-block q3">
+            <div class="qhead"><b>Q3 · 不紧急重要</b><span>留时段</span></div>
+            <p class="qsub">这次排期里暂无任务，后续要主动留出固定时段</p>
+          </div>
+          <div class="quad-block">
+            <div class="qhead"><b>Q4 · 不紧急不重要</b><span>延后做</span></div>
+            <p class="qsub">不着急，安排在空档完成</p>
+            <div class="qtasks">
+              <div class="qtask"><span>党建办签单</span><em>40 min · 未开始</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="quad-axes"><span>横轴：紧急程度 →</span><span>纵轴：重要程度 ↑</span></div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 证据 ======================= -->
+    <section class="part wrap" id="evidence" data-part>
+      <div class="part-head">
+        <span class="part-num">03 / EVIDENCE</span>
+        <h2>证据</h2>
+        <span class="en">How I know</span>
+        <p>过程记录、产出物等佐证材料。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">不是列一份清单，而是每条任务都能落到具体时段和下一步动作。</p>
+
+        <h3>关键数字</h3>
+        <div class="evidence-stats">
+          <div class="evidence-stat"><b>3<small> 项</small></b><span>真实待办任务</span></div>
+          <div class="evidence-stat"><b>200<small> min</small></b><span>排期总耗时</span></div>
+          <div class="evidence-stat"><b>8<small> 列</small></b><span>计划表固定字段</span></div>
+          <div class="evidence-stat"><b>3<small> 个</small></b><span>象限有任务（Q3 暂空）</span></div>
+          <div class="evidence-stat"><b>1<small> 条</small></b><span>被标为逾期预警</span></div>
+          <div class="evidence-stat"><b>1<small> 份</small></b><span>脱敏后的排期 CSV</span></div>
+        </div>
+
+        <h3>交付物</h3>
+        <div class="file-list">
+          <a class="file" href="assets/files/daily-schedule-masked.csv" download>
+            <span class="ico">CSV</span>
+            <span class="meta"><b>日常安排排期表（已脱敏）</b><span>3 项任务 · 8 列字段 · 万圣节采购清单已打码</span></span>
+            <span class="go">下载
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+            </span>
+          </a>
+          <a class="file" href="#work">
+            <span class="ico">TABLE</span>
+            <span class="meta"><b>本页排期表与四象限分布</b><span>回到「作品」部分查看完整表格</span></span>
+            <span class="go">查看
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <h3>验收点</h3>
+        <ul class="check-list">
+          <li>每项任务都有截止时间、象限、拆分步骤、执行时段与预估时长；</li>
+          <li>每条执行时段都落到具体分钟，不是「有空再做」；</li>
+          <li>状态列记录真实进展，其中一条被标为逾期预警，说明检查机制在工作；</li>
+          <li>万圣节采购的具体清单已打码，其余字段保留原样，可核对排期逻辑。</li>
+        </ul>
+
+        <h3>输出字段（8 列）</h3>
+        <div class="card">
+          <span class="card-label">Plan Schema</span>
+          <p><b>#</b> 序号 · <b>任务</b> 任务名称 · <b>截止</b> 截止时间 · <b>象限</b> Q1–Q4 · <b>拆分步骤</b> 子步骤与单步耗时 · <b>执行时段</b> 具体起止时间 · <b>预估</b> 总耗时 · <b>状态（记录）</b> 当前进展与预警。</p>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">证据链</span>
+          <p>问题（事情多、截止杂）→ 方法（四象限 + 拆解 + 排期 + 提醒）→ 作品（6 步 Skill 流程）→ 证据（3 项真实任务的排期表、四象限分布、脱敏 CSV）→ 复盘（效率提升与可改进点）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 04 复盘 ======================= -->
+    <section class="part wrap" id="review" data-part>
+      <div class="part-head">
+        <span class="part-num">04 / REVIEW</span>
+        <h2>复盘</h2>
+        <span class="en">What I learned</span>
+        <p>对作品的总结与反思。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">好的安排不是把时间填满，而是让重要的事先发生。</p>
+
+        <h3>我学到的四件事</h3>
+        <div class="reflect-grid">
+          <div class="reflect">
+            <span class="no">01 / 效率</span>
+            <h4>用 Skill 提高学习和工作效率</h4>
+            <p>把重复的判断沉淀成流程，下次直接调用，不用每次从零想「先做什么、怎么拆、什么时候做」。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">02 / 判断</span>
+            <h4>先分象限，再排时间</h4>
+            <p>四象限让我先看「重要且紧急」，不被琐事牵着走；紧急但不重要的事，尽量压缩在碎片时间里完成。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">03 / 执行</span>
+            <h4>拆到能直接动手的颗粒度</h4>
+            <p>把任务拆成 30–45 分钟的具体步骤，预估才靠谱，开始的时候也不会因为「不知道从哪下手」而拖延。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">04 / 校准</span>
+            <h4>状态记录让计划能自我修正</h4>
+            <p>表里保留状态列，逾期预警能提醒我调整；后续可以用实际耗时回看预估准不准。</p>
+          </div>
+        </div>
+
+        <h3>如果再做一次</h3>
+        <div class="next-card">
+          <h4>四个可以做得更好的地方</h4>
+          <ul class="plain-list">
+            <li>每天结束花 1 分钟更新状态，避免逾期预警滞后；</li>
+            <li>记录实际耗时，用真实数据校准预估；</li>
+            <li>给不紧急但重要的事（Q3）留固定时段，别被 Q1、Q2 挤掉；</li>
+            <li>把常用场景（每周安排、采购、作业）做成 skill 的不同模板，减少每次重新输入。</li>
+          </ul>
+        </div>
+
+        <div class="quote-end">
+          <span>把判断交给流程，把时间留给重要的事。</span>
+          <small>— 做完这个 Skill 之后最大的体会</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 上下篇 ======================= -->
+    <div class="wrap">
+      <nav class="work-nav" aria-label="作品导航">
+        <a class="prev" href="work-agent.html">
+          <span class="dir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            上一篇
+          </span>
+          <b>公司办公智能体选型调研</b>
+          <span class="sub">三款产品的横向评估与选型建议</span>
+        </a>
+        <a class="next" href="work-salary.html">
+          <span class="dir">下一篇
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <b>恒锐薪酬并轨方案</b>
+          <span class="sub">先脱敏，再用 AI 做薪酬数据分析</span>
+        </a>
+        <a class="all" href="index.html#works">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          返回作品列表
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        © <span data-year>2026</span> 杨可洢 · 个人作品集
+      </span>
+      <span class="footer-links">
+        <a href="index.html#method">整理方法</a>
+        <a href="index.html#works">作品</a>
+        <a href="work-agent.html">办公智能体选型</a>
+        <a href="work-quadrant.html">四象限 Skill</a>
+        <a href="work-salary.html">薪酬并轨</a>
+        <a href="work-xianghe.html">销售助手</a>
+        <a href="work-ticket.html">票据核验</a>
+        <a href="work-hotel.html">酒店用品工具</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

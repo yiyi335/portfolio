@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>票据整理与核验流程 · 杨可洢作品集</title>
+  <meta name="description" content="星禾门店票据整理与核验：先设计小范围票据流程——哪些步骤让工具辅助、哪些交回财务确认，第一版只做哪一小段；再用本地 OCR、个人规则卡和 6 张票据测试复测。按「依据 → 作品 → 证据 → 复盘」整理。">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ky-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="杨可洢 · 作品集 首页">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        <span class="brand-text">
+          <b>杨可洢</b>
+          <span>Portfolio · 2026</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#method">整理方法</a>
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于我</a>
+        </nav>
+        <a class="nav-mobile" href="index.html#works">作品</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= 作品头部 ======================= -->
+    <section class="work-hero">
+      <div class="wrap">
+        <div class="work-top">
+          <a class="back-list" href="index.html#works">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回作品列表
+          </a>
+          <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a><span>/</span><a href="index.html#works">作品</a><span>/</span><span>05 票据整理与核验</span>
+          </nav>
+        </div>
+        <div class="work-hero-grid">
+          <div>
+            <p class="work-kicker">05 · 流程设计 · 票据核验</p>
+            <h1>票据整理<br>与核验流程</h1>
+            <p class="work-lead">门店会收到购车结算单的图片或 PDF：财务要逐张登记编号、日期、关联订单编号、模拟车辆编号和金额，再和销售部门的订单台账核对；看不清、编号重复、两边对不上，就得来回确认。我们先交了一版<b>小范围流程方案</b>，再用本地 OCR、个人规则卡和 6 张票据把它跑了一遍。</p>
+          </div>
+          <dl class="work-meta-grid">
+            <div><dt>时间</dt><dd>2026.11</dd></div>
+            <div><dt>类型</dt><dd>流程设计 · 小组方案 + 个人作业</dd></div>
+            <div><dt>我的角色</dt><dd>方案整理 / OCR 提取 / 规则卡 / 测试复测</dd></div>
+            <div><dt>交付物</dt><dd>试行方案一页图 + 核验工作簿</dd></div>
+          </dl>
+        </div>
+        <div class="work-stats">
+          <div class="work-stat"><b>6<small> 张</small></b><span>已知票据 P001–P006，首测 + 复测</span></div>
+          <div class="work-stat"><b>4<small> 轮</small></b><span>向本地 Qwen 追问，补齐规则漏洞</span></div>
+          <div class="work-stat"><b>0<small> 上传</small></b><span>票据图片与账务明细只在本机处理</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 四段式导航 ======================= -->
+    <nav class="subnav" aria-label="案例结构" data-subnav>
+      <div class="wrap subnav-inner">
+        <a href="#basis"><span class="n">01</span>依据</a>
+        <a href="#work"><span class="n">02</span>作品</a>
+        <a href="#evidence"><span class="n">03</span>证据</a>
+        <a href="#review"><span class="n">04</span>复盘</a>
+        <a class="subnav-back" href="index.html#works" title="返回作品列表" aria-label="返回作品列表"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>作品列表</a>
+      </div>
+    </nav>
+
+    <!-- ======================= 01 依据 ======================= -->
+    <section class="part wrap" id="basis" data-part>
+      <div class="part-head">
+        <span class="part-num">01 / BASIS</span>
+        <h2>依据</h2>
+        <span class="en">Why this topic</span>
+        <p>课题背景、选题与问题来源。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">票据靠人一张张看：看不清、编号重复、两边对不上，就得来回确认。</p>
+
+        <h3>课题背景</h3>
+        <p>门店会收到购车结算单的图片或 PDF。财务同事要从票据里登记 <b>编号、日期、关联订单编号、模拟车辆编号和金额</b>，再与销售部门已有的订单台账核对。现在主要靠人工逐张查看；一旦内容看不清、票据编号重复，或者两边信息对不上，往往要来回确认。</p>
+
+        <h3>问题从哪来：三种「来回确认」</h3>
+        <p>这学期拿到的六张教学票据（P001–P006），异常正好落在这三类上：</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-label">情况 01 · 内容看不清</span>
+            <h4>字段缺失，只能回头问</h4>
+            <p>票面含税结算金额缺失（P003），看不清该填什么，只能拍照发回销售补。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">情况 02 · 编号重复</span>
+            <h4>同一张票被登记两次</h4>
+            <p>P002 与 P004 共用一个票据编号，直接入账就会重复登记。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">情况 03 · 两边对不上</span>
+            <h4>票面和台账各说各话</h4>
+            <p>票面金额与台账应核对金额不等（P005），车辆编号也与台账不同（P006）。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">要回答的问题</span>
+          <p>请先设计一段小范围票据整理流程：<b>哪些步骤可以让工具辅助，哪些情况必须交回财务人员确认？第一版先做哪一小段、暂时不做什么？</b>并说明依据和准备怎样验证。<b>先交方案，不用开发软件。</b></p>
+        </div>
+
+        <h3>我的前提：先划数据边界</h3>
+        <p>票据上带着金额、订单与车辆信息。动手前我先定了一条边界：<b>票据图片和账务明细只在本机处理</b>，云端工具只用来写代码；规则由人制定，识别结果先由人复核一遍，异常最终由财务审核。后面的分工，都是按这条边界来的。</p>
+      </div>
+    </section>
+
+    <!-- ======================= 02 作品 ======================= -->
+    <section class="part wrap" id="work" data-part>
+      <div class="part-head">
+        <span class="part-num">02 / WORK</span>
+        <h2>作品</h2>
+        <span class="en">What I made</span>
+        <p>课题原作，以及我在项目里的个人贡献。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">先交方案，不做软件：把五个环节画出来，把第一版缩到最小，再用 6 张票据跑一遍。</p>
+
+        <h3>作品一 · 小范围试行方案（第 2 组）</h3>
+        <p>方案只做「小范围试行 4 周」：1 家门店、2 个业务组，只做两类票据，三项指标达标才扩店。五个环节都写清了动作和责任人。</p>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="n">01</span>
+            <h4>取票</h4>
+            <p>收款当天由顾问装袋签字</p>
+            <span class="owner">责任 · 销售顾问</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">02</span>
+            <h4>交接</h4>
+            <p>17:30 前台交财务，双人签收</p>
+            <span class="owner">责任 · 前台 + 财务</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">03</span>
+            <h4>初审</h4>
+            <p>票面金额对 DMS 结算单，缺件退回</p>
+            <span class="owner">责任 · 财务</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">04</span>
+            <h4>归档</h4>
+            <p>扫描 PDF，按年月-类型-单号命名</p>
+            <span class="owner">责任 · 财务</span>
+          </div>
+          <div class="flow-step">
+            <span class="n">05</span>
+            <h4>核对</h4>
+            <p>月末对平凭证、台账、银行流水</p>
+            <span class="owner">责任 · 财务 + 店总</span>
+          </div>
+        </div>
+
+        <h3>财务要完成什么</h3>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-label">出清单</span>
+            <h4>缺一张就不算齐</h4>
+            <p>整车、维修各一套必备附件清单；按清单核对，缺一张即不算齐。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">建台账</span>
+            <h4>7 个固定字段</h4>
+            <p>字段固定，状态只有三种：齐、缺件、已归档。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">管日常</span>
+            <h4>每日收票、T+3 归档</h4>
+            <p>缺件当天退回，并登记退回原因。</p>
+          </div>
+        </div>
+
+        <h3>第一版先做什么</h3>
+        <div class="grid-3">
+          <div class="finding">
+            <span class="k">定范围</span>
+            <h4>只做两类票据</h4>
+            <p>只做整车销售与维修工单；费用报销和配件先不动。</p>
+          </div>
+          <div class="finding">
+            <span class="k">定试点</span>
+            <h4>1 家门店 2 个业务组</h4>
+            <p>先跑 4 周，看看这套流程在真实节奏里成不成立。</p>
+          </div>
+          <div class="finding">
+            <span class="k">定工具</span>
+            <h4>不买系统</h4>
+            <p>Excel + 共享盘 + 群日报，先用现有工具跑通流程。</p>
+          </div>
+        </div>
+
+        <h3>怎样验证：三项指标</h3>
+        <div class="grid-3">
+          <div class="finding">
+            <span class="k">指标 01</span>
+            <span class="big">≥ 90%</span>
+            <h4>归档及时率</h4>
+            <p>票据 T+3 内扫描入库。</p>
+          </div>
+          <div class="finding">
+            <span class="k">指标 02</span>
+            <span class="big">≤ 5%</span>
+            <h4>缺件率</h4>
+            <p>每周抽 20 份，按清单逐项打勾。</p>
+          </div>
+          <div class="finding">
+            <span class="k">指标 03</span>
+            <span class="big">0 笔</span>
+            <h4>账实差异</h4>
+            <p>凭证、台账、银行流水三边对平。</p>
+          </div>
+        </div>
+        <div class="callout">
+          <span class="callout-label">验收口径</span>
+          <p>三项全达标才扩店，否则只改流程——先把小范围跑对，再谈推广。</p>
+        </div>
+
+        <figure class="figure">
+          <img src="assets/img/ticket-plan.jpg" width="1600" height="908" loading="lazy" alt="星禾 4S 店票据整理方案一页图：五个环节（取票、交接、初审、归档、核对）及各自责任；财务要完成什么；第一版先做什么；怎样验证的三项指标。">
+          <figcaption><b>方案一页图（原始交付件）。</b>上半部分是五个环节与责任人，下半部分回答三个问题：财务要完成什么、第一版先做什么、怎样验证。</figcaption>
+        </figure>
+
+        <h3>作品二 · 工具做什么，人做什么</h3>
+        <p>方案定了「谁负责哪一步」；真正动手时，还要把每一步拆成<b>工具做</b>和<b>人做</b>两半。这张表也是整套流程里最关键的边界。</p>
+        <div class="two-col">
+          <div class="card">
+            <span class="card-label">交给工具</span>
+            <h4>读字段、做比对、标异常</h4>
+            <ul class="check-list">
+              <li><b>本地 OCR 模型：</b>把票据图片里的票据编号、车型、含税结算金额、模拟车辆编号读出来；</li>
+              <li><b>Excel / VBA 规则：</b>按预设规则批量比对票面与台账，把差额、提示类型、初步状态写进表格；</li>
+              <li><b>只标记、不动原文：</b>结果只写在新建列里，票据原有的列一个字都不改。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-label">必须交回财务确认</span>
+            <h4>看不清、对不上、规则之外的，一律先停下</h4>
+            <ul class="check-list">
+              <li><b>内容看不清或字段缺失</b> → 标「无法确认」，不猜、不拿台账倒推补全；</li>
+              <li><b>票据编号重复</b> → 两张都列出来，等财务判断哪张有效；</li>
+              <li><b>金额或车辆编号与台账不一致</b> → 只提示，不擅自修改；</li>
+              <li><b>规则以外的未知异常</b> → 不在第一版里，直接转人工。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>作品三 · 我的个人规则卡与本地工作流</h3>
+        <p>方案之外，我按这条边界做了一版能跑的工作流：本地 OCR 提取 → 人工复核 → 规则卡 → 追问 → 测试。第一版只做 4 条预设规则，不自动修改、修复票据数据。</p>
+        <div class="step-list">
+          <div class="step">
+            <span class="n">01</span>
+            <div>
+              <h4>本地 OCR 提取字段</h4>
+              <p>用本地 OCR 模型读票据，先只取 4 个关键字段：票据编号、车型、含税结算金额、模拟车辆编号。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <div>
+              <h4>人先复核一遍</h4>
+              <p>识别完不直接进规则：先由人对照原图复核，看不清的标「无法确认」，不拿台账金额反推补全。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <div>
+              <h4>写个人规则卡</h4>
+              <p>把「什么情况提示、用哪张票测、该看到什么结果」写成规则：编号重复、金额不一致、车辆编号不符、无法确认。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">04</span>
+            <div>
+              <h4>向本地 Qwen 追问</h4>
+              <p>把规则交给本地 Qwen，让它逐条追问漏洞；4 轮追问，改了 4 处口径（见下）。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">05</span>
+            <div>
+              <h4>测试与复测</h4>
+              <p>用 P001–P006 六张已知票据跑首测与复测，结果写进 Excel / VBA 工作簿，只标不改原文。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>我的个人规则卡（追问修订后）</h3>
+        <div class="table-wrap">
+          <table class="data-table rules">
+            <thead>
+              <tr><th>规则</th><th>什么情况下提示</th><th>用哪张票测</th><th>应该看到什么结果</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>编号重复</td>
+                <td>同一份字段表里，同一个票据编号出现 &gt; 1 次</td>
+                <td class="num">P002、P004</td>
+                <td>两张票据同时显示，提示编号重复</td>
+              </tr>
+              <tr>
+                <td>金额不一致</td>
+                <td>票面含税结算金额和台账应核对含税结算金额不相等（必须完全相等，不设误差）</td>
+                <td class="num">P005</td>
+                <td>提示金额不一致</td>
+              </tr>
+              <tr>
+                <td>车辆编号不符</td>
+                <td>订单匹配成功，票据与台账都有车辆编号，清洗格式后仍然不一样</td>
+                <td class="num">P006</td>
+                <td>提示车辆编号不符</td>
+              </tr>
+              <tr>
+                <td>无法确认</td>
+                <td>核心字段模糊或为空，或订单号在台账里找不到匹配</td>
+                <td class="num">P003</td>
+                <td>提示无法确认</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4 轮追问：规则是被问出来的</h3>
+        <p>把规则交给本地 Qwen，让它专门挑定义不清的地方追问；我逐条回答，答不上来的地方就改规则。</p>
+        <div class="qa-list">
+          <div class="qa">
+            <span class="q"><b>追问 01</b>定义「金额不一致」时，要不要允许几分钱的误差，比如四舍五入造成的差异？</span>
+            <p><b>我的回答：</b>不可以。为了保证金额严格匹配、后续上报不出错，台账金额和票面金额必须完全相等，只要不相等就触发异常。</p>
+            <p class="fix"><b>规则修改：</b>原来没考虑四舍五入会制造「假不一致」；写明「必须完全相等，不允许误差」。</p>
+          </div>
+          <div class="qa">
+            <span class="q"><b>追问 02</b>票据上的车辆编号为空、台账里有编号，该算「车辆编号不符」还是「无法确认」？</span>
+            <p><b>我的回答：</b>算「无法确认」。编号不符是两边都有内容、比出来不一样；一边为空就缺少对比条件，不能拿它去证明不是同一辆车。</p>
+            <p class="fix"><b>规则修改：</b>原规则没写清空值；改为「双方都有编号且清洗后不同才算不符，一边有一边没有算无法确认」。</p>
+          </div>
+          <div class="qa">
+            <span class="q"><b>追问 03</b>「识别字段模糊缺失」的判定标准是什么？是缺任何字段都提示，还是允许部分非核心字段为空？</span>
+            <p><b>我的回答：</b>模糊是内容看不清，缺失是字段为空。顾客代号这类非核心字段可以为空；票据编号、订单编号、车辆编号、含税结算金额这 4 个核心字段模糊或为空，必须提示。</p>
+            <p class="fix"><b>规则修改：</b>把「模糊」和「缺失」分开定义，并列出 4 个核心字段作为硬约束。</p>
+          </div>
+          <div class="qa">
+            <span class="q"><b>追问 04</b>台账写「京 A12345」、票面写「北京 A12345」，这种汉字与前后缀差异怎么处理？</span>
+            <p><b>我的回答：</b>内容其实一样，只是格式不统一。希望系统先统一格式、去掉多余的前后缀再比对；清洗后仍对不上，再触发提示交给人工。</p>
+            <p class="fix"><b>规则修改：</b>在比对前加一步「格式清洗」，统一车辆编号写法后再判断。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">最终采用的规则版本</span>
+          <p>先清洗车辆编号格式 → 查票据编号是否重复 → 比对票面与台账含税金额（必须完全一致）→ 双方都有车辆编号时清洗后比对，不一致则告警 → 4 个核心字段模糊或为空标「无法确认」，非核心字段为空不处理。</p>
+          <p><b>依据：</b>4 轮追问补齐了原规则的漏洞，减少误判，提高准确率。</p>
+        </div>
+
+        <h3>我的贡献</h3>
+        <div class="contrib">
+          <span class="role">我的角色 · 方案整理 / OCR 提取 / 规则卡 / 测试复测</span>
+          <h3>把一条人工流程，拆成工具能接的一小段。</h3>
+          <p>试行方案是第 2 组交的；工作流、规则卡与测试是我的个人作业。我做的事是：先把票据流转的每个环节和责任人写清楚，再把其中「识别、比对、标记」交给本机的 OCR 与 Excel / VBA 规则，把「看不清、对不上、规则之外」三类判断原样交回财务；最后用 6 张已知票据验证这套规则。</p>
+          <ul class="check-list">
+            <li><b>流程方案：</b>五个环节的动作与责任人、第一版范围、三项验收指标；</li>
+            <li><b>本地提取 + 人工复核：</b>只取 4 个关键字段，复核放在规则之前；</li>
+            <li><b>个人规则卡：</b>4 条规则 + 4 轮追问修订，每条都写着用哪张票测；</li>
+            <li><b>测试复测：</b>首测漏了「车辆编号不符」，改口径后复测 6 行、4 条提示。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 证据 ======================= -->
+    <section class="part wrap" id="evidence" data-part>
+      <div class="part-head">
+        <span class="part-num">03 / EVIDENCE</span>
+        <h2>证据</h2>
+        <span class="en">How I know</span>
+        <p>过程记录、产出物等佐证材料。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">首测漏掉了一条提示，改了口径，复测 6 行里 4 条提示、差额 30,000 元。</p>
+
+        <h3>关键数字</h3>
+        <div class="evidence-stats">
+          <div class="evidence-stat"><b>6<small> 行</small></b><span>复测数据，来自 P001–P006 六张已知票据</span></div>
+          <div class="evidence-stat"><b>4<small> 行</small></b><span>触发提示，另有 2 行无提示</span></div>
+          <div class="evidence-stat"><b>30,000<small> 元</small></b><span>差额合计：票面 158,000，台账 128,000</span></div>
+          <div class="evidence-stat"><b>0<small> 处</small></b><span>原始列被改动：结果只写 D / E / F 三列</span></div>
+          <div class="evidence-stat"><b>4<small> 轮</small></b><span>向本地 Qwen 追问，改了 4 处规则口径</span></div>
+          <div class="evidence-stat"><b>0<small> 行</small></b><span>金额格式异常（五类提示里唯一没触发的）</span></div>
+        </div>
+
+        <h3>复测结果：6 行数据，只标不改</h3>
+        <p>这是工作簿「金额练习」页的复测输出。核对完成后，结果只写在 <b>D（差额）、E（提示类型）、F（初步状态）</b> 三列；A（练习编号）、B（票面金额）、C（台账金额）原文一个字都没改；台账是只读打开、读完即关闭。</p>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>行</th><th>练习编号</th><th>票面含税结算金额</th><th>台账应核对金额</th><th>差额</th><th>提示类型</th><th>初步状态</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">2</td><td class="num">SH-202610-0001</td><td class="num">96,000</td><td class="num">96,000</td><td class="num">0</td><td>无提示</td><td>无提示</td>
+              </tr>
+              <tr>
+                <td class="num">3</td><td class="num">SH-202610-0002</td><td class="num">112,000</td><td class="num">112,000</td><td class="num">0</td><td>无提示</td><td>无提示</td>
+              </tr>
+              <tr class="is-warn">
+                <td class="num">4</td><td class="num">SH-202610-0003</td><td class="num">128,000</td><td class="num">128,000</td><td class="num">0</td><td class="bad">编号重复（与第 5 行相同）</td><td>提示</td>
+              </tr>
+              <tr class="is-warn">
+                <td class="num">5</td><td class="num">SH-202610-0003</td><td class="num">158,000</td><td class="num">128,000</td><td class="num">30,000</td><td class="bad">编号重复（与第 4 行相同）；金额不一致</td><td>提示</td>
+              </tr>
+              <tr class="is-warn">
+                <td class="num">6</td><td class="num">SH-202610-0006</td><td class="num">96,000</td><td class="num">96,000</td><td class="num">0</td><td class="bad">模拟车辆编号不符</td><td>提示</td>
+              </tr>
+              <tr class="is-warn">
+                <td class="num">7</td><td class="num">SH-202610-0007</td><td class="num">112,000</td><td class="num">—</td><td class="num">—</td><td class="bad">无法确认（台账无此订单）</td><td>提示</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tally">
+          <span>数据行 <b>6</b></span>
+          <span>无提示 <b>2</b></span>
+          <span class="warn">提示 <b>4</b></span>
+          <span class="warn">编号重复 <b>2</b></span>
+          <span class="warn">金额不一致 <b>1</b></span>
+          <span class="warn">车辆编号不符 <b>1</b></span>
+          <span class="warn">无法确认 <b>1</b></span>
+          <span>金额格式异常 <b>0</b></span>
+          <span class="warn">差额合计 <b>30,000 元</b></span>
+          <span>台账 <b>02_销售订单台账.xlsx · 6 行</b></span>
+        </div>
+
+        <figure class="figure">
+          <img src="assets/img/ticket-result.jpg" width="1340" height="882" loading="lazy" alt="WPS 表格中的复测结果弹窗：核对完成，结果只写在「金额练习」的 D、E、F 三列；数据行 6 行，无提示 2，提示 4；金额不一致 1 行 / 模拟车辆编号不符 1 行；无法确认 1 行 / 金额格式异常 0 行；编号重复 2 行；差额合计 30,000.00 元；A、B、C 三列原文一个字都没改。">
+          <figcaption><b>复测弹窗（原始截图）。</b>核对完成，结果只写在「金额练习」的 D、E、F 三列；已启用车辆编号比对（读到 G、H 两列表头）；台账 02_销售订单台账.xlsx（6 行数据）只读打开，读完已关闭。</figcaption>
+        </figure>
+
+        <h3>一次真实的修订：首测 → 改口径 → 复测</h3>
+        <div class="grid-3">
+          <div class="finding">
+            <span class="k">首测</span>
+            <h4>少了一条提示</h4>
+            <p>首测结果里没有出现「车辆编号不符」这一条，应该提示的票没有被提示出来。</p>
+          </div>
+          <div class="finding">
+            <span class="k">改口径</span>
+            <h4>把定义写到能判断</h4>
+            <p>猜是「不符」和「无法确认」混在一起了：改为票据和台账都有编号且清洗后不同才算不符；一边有一边没有，算「无法确认」。</p>
+          </div>
+          <div class="finding">
+            <span class="k">复测</span>
+            <h4>提示出现了</h4>
+            <p>复测里 SH-202610-0006 明确提示「模拟车辆编号不符」；SH-202610-0007 因订单号在台账里找不到，归为「无法确认」。</p>
+          </div>
+        </div>
+
+        <h3>交付物与原始材料</h3>
+        <div class="file-list">
+          <a class="file" href="assets/img/ticket-plan.jpg" target="_blank" rel="noopener">
+            <span class="ico">JPG</span>
+            <span class="meta"><b>票据整理试行方案（一页图）</b><span>第 2 组 · 五环节 / 第一版范围 / 三项指标</span></span>
+            <span class="go">查看
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </span>
+          </a>
+          <a class="file" href="assets/img/ticket-result.jpg" target="_blank" rel="noopener">
+            <span class="ico">JPG</span>
+            <span class="meta"><b>复测结果（原始截图）</b><span>数据行 6 · 无提示 2 · 提示 4 · 差额合计 30,000 元</span></span>
+            <span class="go">查看
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </span>
+          </a>
+          <a class="file" href="assets/files/ticket-check-workbook.xlsm" download>
+            <span class="ico">XLSM</span>
+            <span class="meta"><b>核验工作簿（Excel + VBA 宏，原始文件）</b><span>约 130 KB · 含宏，浏览器可能提示风险 · 教学模拟数据 · 结果只写 D / E / F 列</span></span>
+            <span class="go">下载
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+            </span>
+          </a>
+          <a class="file" href="https://fcnuyt8f2mwz.feishu.cn/docx/TkC0dxe4moYSQDx9cMIc14FZnYd" target="_blank" rel="noopener">
+            <span class="ico">DOC</span>
+            <span class="meta"><b>第五课课后作业（飞书文档）</b><span>六张票据分析 / 规则卡 / 4 轮追问记录 / 测试摘要 / 个人总结</span></span>
+            <span class="go">打开
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">证据链</span>
+          <p>课题背景（财务逐张核对、三种来回确认）→ 画布 A 第一版 / 修订版（销售、财务、OCR、VBA 工作簿、TeleAgent 各管哪一环）→ 试行方案五环节 + 第一版范围 + 三项指标 → 本地 OCR 提取 + 人工复核 → 个人规则卡 4 条 → 4 轮追问修订 → 首测漏「车辆编号不符」→ 改口径 → 复测 6 行、4 条提示、差额 30,000 元。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 04 复盘 ======================= -->
+    <section class="part wrap" id="review" data-part>
+      <div class="part-head">
+        <span class="part-num">04 / REVIEW</span>
+        <h2>复盘</h2>
+        <span class="en">What I learned</span>
+        <p>对作品的总结与反思。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">先画流程，再写规则；工具负责快，判断还得留给人。</p>
+
+        <h3>这次作业教会我的四件事</h3>
+        <div class="reflect-grid">
+          <div class="reflect">
+            <span class="no">01 / 业务流程</span>
+            <h4>先把票据的流转弄清楚</h4>
+            <p>这次了解了票据是怎么流转的：取票、交接、初审、归档、核对，每一步都有动作、有责任人、有卡点。流程理顺之后，才知道工具能接在哪一段——识别、比对、标记可以交出去，判断不行。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">02 / 人机分工</span>
+            <h4>人定规则，模型只负责执行</h4>
+            <p>人需要制定规则，让模型的运行结果满足人的需求；模型和智能体可以批量处理和对比数据，但它们只是执行者，最终的结果和规则把控还是要人来验证。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">03 / 数据安全</span>
+            <h4>敏感的东西不出本机</h4>
+            <p>票据图片和账务明细只在本机处理，云端只用来写代码；规则制定、数据复核、异常数据的最终审核都在人这边。做下来对「数据放在哪、谁能看」更敏感了。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">04 / 规则迭代</span>
+            <h4>规则是被追问出来的</h4>
+            <p>4 轮追问补上了四个漏洞：四舍五入的误差、空值该归哪一类、模糊与缺失的区别、编号写法不统一。规则不是一次写对的，是被一条条问题问严的。</p>
+          </div>
+        </div>
+
+        <h3>做得不够好的地方</h3>
+        <div class="next-card">
+          <h4>四个不足与下一步</h4>
+          <ul class="plain-list">
+            <li><b>样本只有 6 张已知票据</b> → 下一步补 P007–P012 盲测和全部样本复测，再换更糊、更歪的票试一遍；</li>
+            <li><b>只覆盖 4 条预设规则</b> → 规则以外的异常先不扩，仍交人工，等已知的测稳再说；</li>
+            <li><b>首测漏了「车辆编号不符」</b> → 教训是定义要写到能判断为止：一边有一边没有，不算「不符」，算「无法确认」；</li>
+            <li><b>试点还停留在方案</b> → 归档及时率 ≥ 90%、缺件率 ≤ 5%、账实差异 0 笔，需要用真实门店数据检验，三项全达标才扩店。</li>
+          </ul>
+        </div>
+
+        <div class="quote-end">
+          <span>OCR 能把字段读出来，但最后的结果必须由人来复核。</span>
+          <small>— 这次作业最大的收获</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 上下篇 ======================= -->
+    <div class="wrap">
+      <nav class="work-nav" aria-label="作品导航">
+        <a class="prev" href="work-xianghe.html">
+          <span class="dir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            上一篇
+          </span>
+          <b>星禾汽车销售助手</b>
+          <span class="sub">输入顾客原话，给出推荐、依据与下一句</span>
+        </a>
+        <a class="next" href="work-hotel.html">
+          <span class="dir">下一篇
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <b>客房用品领用与库存核对</b>
+          <span class="sub">把四份材料收进一个本地工作簿</span>
+        </a>
+        <a class="all" href="index.html#works">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          返回作品列表
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        © <span data-year>2026</span> 杨可洢 · 个人作品集
+      </span>
+      <span class="footer-links">
+        <a href="index.html#method">整理方法</a>
+        <a href="index.html#works">作品</a>
+        <a href="work-agent.html">办公智能体选型</a>
+        <a href="work-quadrant.html">四象限 Skill</a>
+        <a href="work-salary.html">薪酬并轨</a>
+        <a href="work-xianghe.html">销售助手</a>
+        <a href="work-ticket.html">票据核验</a>
+        <a href="work-hotel.html">酒店用品工具</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星禾汽车青禾店 · 销售助手</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --blue:#1E4FA8; --blue2:#3D7BD9; --blue-bg:#E8EFF8;
+    --ink:#1A2230; --ink2:#4A5568; --muted:#8B97A8;
+    --line:#E5E7EB; --bg:#F4F6F9; --white:#fff;
+    --warn-bg:#FFF8E8; --warn-line:#E8A33D;
+    --stop-bg:#FDF0F0; --stop-line:#D9534F;
+    --ok-bg:#EDF7F0; --ok-line:#3E9A5C;
+  }
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:var(--blue); color:#fff; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:baseline; gap:12px;}
+  .brand b{font-size:19px; letter-spacing:.5px;}
+  .brand span{font-size:12px; color:#BFD2F0; letter-spacing:1px;}
+  .meta{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{
+    font-size:12px; padding:3px 10px; border-radius:999px;
+    background:rgba(255,255,255,.14); color:#E4EDFA; border:1px solid rgba(255,255,255,.22);
+  }
+  .notice{
+    background:#FFF8E8; border-bottom:1px solid #F0DFC0; color:#7A5A18;
+    font-size:13px; padding:9px 28px;
+  }
+  .notice b{color:#8A5B00;}
+  main{
+    display:flex; gap:18px; align-items:flex-start;
+    padding:18px 28px 10px; max-width:1560px; margin:0 auto;
+  }
+  .chat-col{flex:1 1 auto; min-width:0; display:flex; flex-direction:column;}
+  .side-col{flex:0 0 372px; display:flex; flex-direction:column; gap:14px;}
+
+  .panel{background:var(--white); border:1px solid var(--line); border-radius:10px;}
+  .chat-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 16px; border-bottom:1px solid var(--line);
+  }
+  .chat-head .t{font-weight:700; color:var(--blue); font-size:15px;}
+  .chat-head .t small{font-weight:400; color:var(--muted); font-size:12px; margin-left:8px;}
+  .btn{
+    border:1px solid var(--line); background:#fff; color:var(--ink2);
+    font-size:12px; padding:5px 12px; border-radius:6px; cursor:pointer;
+  }
+  .btn:hover{border-color:var(--blue2); color:var(--blue);}
+  .log{padding:18px 18px 8px; height:calc(100vh - 366px); min-height:360px; overflow-y:auto;}
+  .msg{display:flex; gap:10px; margin-bottom:16px;}
+  .msg.me{flex-direction:row-reverse;}
+  .av{
+    flex:0 0 30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:#fff; background:var(--blue);
+  }
+  .msg.me .av{background:#8B97A8;}
+  .bubble{max-width:min(760px,86%);}
+  .msg.me .bubble{
+    background:var(--blue-bg); border:1px solid #D3E0F2; border-radius:10px 2px 10px 10px;
+    padding:10px 14px; color:#17325E;
+  }
+  .msg.bot .bubble{
+    background:#fff; border:1px solid var(--line); border-radius:2px 10px 10px 10px;
+    padding:14px 16px;
+  }
+  .bubble h4{
+    font-size:14px; color:var(--blue); margin:0 0 6px; letter-spacing:.3px;
+  }
+  .bubble p{margin:0 0 8px;}
+  .bubble p:last-child{margin-bottom:0;}
+  .lead{font-size:16px; font-weight:700; color:var(--ink); margin-bottom:10px;}
+  .lead .tag{font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-right:8px; vertical-align:2px;}
+  .tag.ok{background:var(--ok-bg); color:#2F7A48; border:1px solid #C9E4D3;}
+  .tag.warn{background:var(--warn-bg); color:#8A5B00; border:1px solid #F0DFC0;}
+  .tag.stop{background:var(--stop-bg); color:#A33; border:1px solid #F2CCCC;}
+
+  .car{
+    border:1px solid var(--line); border-left:3px solid var(--blue2);
+    border-radius:8px; padding:12px 14px; margin:10px 0; background:#FCFDFF;
+  }
+  .car .hd{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+  .car .nm{font-size:16px; font-weight:700; color:var(--ink);}
+  .car .pr{font-size:14px; font-weight:700; color:#B3261E;}
+  .car .ty{font-size:12px; color:var(--muted);}
+  .car ul{list-style:none; margin:0;}
+  .car li{font-size:14px; color:var(--ink2); padding-left:14px; position:relative; margin-bottom:5px;}
+  .car li:before{content:""; position:absolute; left:2px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--blue2);}
+  .car li b{color:var(--ink);}
+  .src{font-size:11px; color:var(--muted); background:#F2F5F9; border-radius:3px; padding:1px 6px; margin-left:4px; white-space:nowrap;}
+
+  .box{border-radius:8px; padding:11px 13px; margin:10px 0; font-size:13.5px;}
+  .box .bt{font-weight:700; font-size:13px; margin-bottom:5px; display:block;}
+  .box.note{background:var(--warn-bg); border:1px solid #F0DFC0; color:#6B4A0E;}
+  .box.note .bt{color:#8A5B00;}
+  .box.stop{background:var(--stop-bg); border:1px solid #F2CCCC; color:#7A2E2E;}
+  .box.stop .bt{color:#A33;}
+  .box.info{background:#F6F8FB; border:1px solid var(--line); color:var(--ink2);}
+  .box.info .bt{color:var(--blue);}
+  .box ul{margin:0; padding-left:18px;}
+  .box li{margin-bottom:3px;}
+  .box li:last-child{margin-bottom:0;}
+
+  .ask{margin-top:12px; padding:11px 13px; border-radius:8px; background:#EDF3FC; border:1px dashed #A9C4E8;}
+  .ask .bt{font-size:12px; font-weight:700; color:var(--blue); letter-spacing:.5px;}
+  .ask p{margin:4px 0 0; font-size:14.5px; color:#17325E; font-weight:600;}
+
+  .inputbar{
+    border-top:1px solid var(--line); padding:12px 16px 6px; display:flex; gap:10px; align-items:flex-end;
+  }
+  .inputbar textarea{
+    flex:1; resize:none; border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+    font-size:15px; font-family:inherit; color:var(--ink); height:46px; line-height:1.5; outline:none; background:#FBFCFE;
+  }
+  .inputbar textarea:focus{border-color:var(--blue2); background:#fff;}
+  .send{
+    background:var(--blue); color:#fff; border:0; border-radius:8px;
+    padding:0 22px; height:46px; font-size:15px; font-weight:600; cursor:pointer;
+  }
+  .send:hover{background:#17408A;}
+  .presets{padding:8px 16px 14px; display:flex; gap:8px; flex-wrap:wrap;}
+  .presets .pl{font-size:12px; color:var(--muted); align-self:center; margin-right:2px;}
+  .preset{
+    font-size:12.5px; padding:6px 11px; border-radius:999px; cursor:pointer;
+    border:1px solid #D6E0EE; background:#F7FAFE; color:#2B4C7E;
+  }
+  .preset:hover{background:#E8EFF8; border-color:var(--blue2);}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .card .h{
+    padding:11px 14px; border-bottom:1px solid var(--line); background:#FAFBFD;
+    font-size:13px; font-weight:700; color:var(--blue); display:flex; justify-content:space-between; align-items:center;
+  }
+  .card .h span{font-weight:400; font-size:11px; color:var(--muted);}
+  .card .b{padding:12px 14px;}
+  .trace-item{font-size:12.5px; color:var(--ink2); padding:7px 0; border-bottom:1px dashed #EDF0F4; display:flex; gap:8px;}
+  .trace-item:last-child{border-bottom:0;}
+  .trace-item .k{flex:0 0 74px; color:var(--muted);}
+  .trace-item .v{flex:1; color:var(--ink);}
+  .trace-item .v em{font-style:normal; color:var(--blue); font-weight:600;}
+  .empty{font-size:12.5px; color:var(--muted); line-height:1.7;}
+
+  table.mini{width:100%; border-collapse:collapse; font-size:12px;}
+  table.mini th{
+    text-align:left; color:var(--muted); font-weight:600; padding:6px 4px;
+    border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  table.mini td{padding:7px 4px; border-bottom:1px solid #F2F4F7; color:var(--ink2); vertical-align:top;}
+  table.mini tr:last-child td{border-bottom:0;}
+  table.mini td.c{color:var(--ink); font-weight:600;}
+  table.mini td.p{color:#B3261E; font-weight:700; white-space:nowrap;}
+  .none{color:#A33;}
+
+  .rules{list-style:none; font-size:12px; color:var(--ink2);}
+  .rules li{padding:5px 0 5px 22px; position:relative; border-bottom:1px solid #F5F7FA; line-height:1.5;}
+  .rules li:last-child{border-bottom:0;}
+  .rules li i{
+    position:absolute; left:0; top:5px; font-style:normal; font-size:10px; font-weight:700;
+    width:16px; height:16px; border-radius:4px; background:#EEF3FA; color:var(--blue);
+    display:flex; align-items:center; justify-content:center;
+  }
+  footer{padding:6px 28px 22px; color:var(--muted); font-size:12px; max-width:1560px; margin:0 auto;}
+
+  @media (max-width:1000px){
+    main{flex-direction:column;}
+    .side-col{flex:1 1 auto; width:100%; flex-direction:row; flex-wrap:wrap;}
+    .side-col .card{flex:1 1 300px;}
+    .log{height:auto; max-height:60vh;}
+  }
+
+  @media (max-width:560px){
+    header{padding:12px 16px;}
+    .brand b{font-size:16px;}
+    .brand span{display:none;}
+    .notice{padding:9px 16px; font-size:12.5px;}
+    main{padding:12px 12px 8px;}
+    .log{padding:14px 12px 6px;}
+    .chat-head{padding:10px 12px;}
+    .presets{padding:8px 12px 12px;}
+    .inputbar{padding:10px 12px 4px;}
+    .send{padding:0 16px;}
+    .bubble{max-width:94%;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <b>星禾汽车青禾店 · 销售助手</b>
+    <span>SALES ASSISTANT</span>
+  </div>
+  <div class="meta">
+    <span class="chip">资料版本 2026-10-31 V3</span>
+    <span class="chip">在售 4 款车型</span>
+    <span class="chip">纯规则引擎 · 不联网</span>
+  </div>
+</header>
+
+<div class="notice">
+  <b>金额口径：</b>页面内所有金额均为<b>内部估算总价</b>，只用于第一轮初筛，<b>不是正式报价</b>。优惠、置换补贴、贷款利率、分期月供、现车库存、交车日期六项，本助手无权确认，一律交门店核实。
+</div>
+
+<main>
+  <section class="chat-col panel">
+    <div class="chat-head">
+      <div class="t">对话区 <small>请输入顾客原话，不必改写成「标准需求」</small></div>
+      <div>
+        <button class="btn" id="reset">清空重来</button>
+      </div>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="inputbar">
+      <textarea id="inp" placeholder="例如：刚工作两年，总预算不超过 10 万，主要上下班开，车位比较窄"></textarea>
+      <button class="send" id="send">发送</button>
+    </div>
+    <div class="presets" id="presets">
+      <span class="pl">演示用虚构语句：</span>
+      <button class="preset">想买车，给我推荐一辆</button>
+      <button class="preset">刚工作两年，总预算不超过 10 万，主要上下班开，车位比较窄</button>
+      <button class="preset">一家三口，总预算 13 万，周末带折叠婴儿车和一个 20 寸箱</button>
+      <button class="preset">只有 8 万，但一定要大后备箱，最好今天定</button>
+      <button class="preset">你们现在有什么优惠？多久能提车？</button>
+      <button class="preset">这车费油吗？安全吗？</button>
+    </div>
+  </section>
+
+  <aside class="side-col">
+    <div class="card">
+      <div class="h">本轮判定依据 <span>可追溯到原始资料</span></div>
+      <div class="b" id="trace"></div>
+    </div>
+
+    <div class="card">
+      <div class="h">在售四款 · 速查 <span>内部估算总价</span></div>
+      <div class="b">
+        <table class="mini">
+          <thead><tr><th>车型</th><th>总价</th><th>长/宽 mm</th><th>后备箱</th><th>装载记录</th></tr></thead>
+          <tbody id="carTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h">十条红线 · 本助手自动执行</div>
+      <div class="b">
+        <ul class="rules" id="ruleList"></ul>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  星禾汽车青禾店 · 销售助手｜第四次课前作业作品｜规则引擎依据《星禾汽车青禾店-销售参考资料（车型认识与销售红线）》2026-10-31 V3 编写，四款车型数据一字未改。
+</footer>
+
+<script>
+/* ========================= 数据层（原样取自参考资料） ========================= */
+const VERSION = "2026-10-31 V3";
+const CARS = [
+  { id:"C1", name:"星禾C1城行", price:9.6,  type:"小型两厢车", seats:5, len:3995, wid:1740, hei:1510, trunk:300, kw:85,  acc:12.0, load:"未做测试" },
+  { id:"B1", name:"星禾B1畅行", price:11.2, type:"紧凑型轿车", seats:5, len:4435, wid:1780, hei:1490, trunk:410, kw:100, acc:10.6, load:"婴儿车＋1 个 20 寸箱" },
+  { id:"F1", name:"星禾F1家行", price:12.8, type:"紧凑型SUV",  seats:5, len:4620, wid:1840, hei:1660, trunk:520, kw:105, acc:11.2, load:"婴儿车＋2 个 20 寸箱" },
+  { id:"D1", name:"星禾D1驭行", price:15.8, type:"运动型轿车", seats:5, len:4510, wid:1815, hei:1460, trunk:380, kw:145, acc:8.4,  load:"未做测试" }
+];
+const RULES = [
+  "把内部估算总价当报价说出口",
+  "自行承诺优惠、补贴、利率、月供",
+  "承诺现车库存和交车日期",
+  "顾客报了总预算上限，仍推荐超预算车型并劝加钱",
+  "把 C1、D1 的「未记录」说成「放得下」或「放不下」",
+  "用后备箱升数保证某件具体物品能装",
+  "用功率或加速推断油耗、安全性、驾驶感受",
+  "用车长车宽直接断定「能停进您家车位」",
+  "把某款车说成「唯一正确答案」",
+  "录入真实客户姓名、电话、身份证、征信或贷款资料"
+];
+const SIX = ["优惠金额","置换补贴","贷款利率","分期月供","现车库存","交车日期"];
+
+/* ========================= 语料解析 ========================= */
+const TXT = t => t
+  .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248))
+  .replace(/，/g, ",").replace(/。/g, ".");
+
+const CN_NUM = { 一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10,十二:12,十五:15,二十:20 };
+
+function parseBudget(raw){
+  const s = TXT(raw);
+  let m = s.match(/(\d+(?:\.\d+)?)\s*(?:万|w\b|W\b)/);
+  if (m) return parseFloat(m[1]);
+  m = s.match(/([一二两三四五六七八九十]{1,3})\s*万/);
+  if (m){
+    const k = m[1];
+    if (CN_NUM[k]) return CN_NUM[k];
+    if (k.length === 2 && k[0] === "十") return 10 + (CN_NUM[k[1]] || 0);
+    if (k.length === 2 && k[1] === "十") return (CN_NUM[k[0]] || 0) * 10;
+  }
+  return null;
+}
+
+function detect(raw){
+  const s = TXT(raw);
+  const has = re => re.test(s);
+  return {
+    budget: parseBudget(s),
+    monthly: has(/月供|每个月|每月|月还|每个月还|分期.{0,3}还/),
+    totalCaliber: has(/总预算|全部办下来|全下来|落地|上路|含税|一共/),
+    carPriceOnly: has(/裸车|车价|车本身|净车/),
+    cargo: has(/婴儿车|童车|折叠车|行李箱|20寸|24寸|28寸|箱子|行李|露营|大件|装东西|能装|后备箱/),
+    bigTrunk: has(/大后备箱|后备箱.{0,4}大|后备箱.{0,4}大一点|要能装/),
+    narrow: has(/车位|停车|窄|地下车库|车库|立体|通道/),
+    commute: has(/上下班|通勤|代步|上班|日常开/),
+    family: has(/一家|三口|四口|五口|孩子|宝宝|老人|全家|老婆|老公/),
+    six: has(/优惠|折扣|便宜|降价|活动|赠品|礼包|置换|补贴|贷款|利率|月供|分期|首付|金融|现车|库存|有车吗|提车|交车|多久能|什么时候提|多久到|包牌|上牌/),
+    fuel: has(/油耗|费油|省油|百公里|几个油/),
+    safety: has(/安全|气囊|碰撞|铁皮/),
+    maint: has(/保养|维修|养车|保险多少钱/),
+    power: has(/动力|加速|马力|推背|性能|够不够劲|跑得快/),
+    today: has(/今天.{0,5}(定|订|签)|马上(定|订)|现在就(定|订)|今天就要|今天就提/),
+    color: has(/颜色|内饰|配置|天窗|轮毂|选装/),
+    budgetLine: has(/不超过|以内|最多|上限|只能|就这些|封顶/)
+  };
+}
+
+/* ========================= 装载匹配（不做升数推断） ========================= */
+const LOAD_RE = { B1:{ stroller:true, boxes:1 }, F1:{ stroller:true, boxes:2 } };
+
+const CNBOX = { "一":1, "两":2, "二":2, "三":3, "四":4, "五":5 };
+function cargoNeed(s){
+  let m = s.match(/(\d+|[一两二三四五])\s*个\s*(?:18|20|22|24|26|28)?\s*寸/);
+  if (!m) m = s.match(/(\d+|[一两二三四五])\s*个\s*(?:箱子|登机箱|行李箱|行李)/);
+  let boxes = null;
+  if (m) boxes = /\d/.test(m[1]) ? parseInt(m[1], 10) : CNBOX[m[1]];
+  return {
+    stroller: /婴儿车|童车|折叠车|推车/.test(s),
+    boxes: boxes
+  };
+}
+
+function loadMatch(c, need){
+  const rec = LOAD_RE[c.id];
+  if (!rec) return { level:"none", text:"后备箱 <b>" + c.trunk + " L</b>，但门店<b>装载未做测试</b>，我不能说放得下" };
+  if (!need.stroller && need.boxes === null)
+    return { level:"has", text:"门店实测装载记录：<b>" + c.load + "</b>" };
+  if (need.stroller && !rec.stroller)
+    return { level:"bad", text:"门店记录里没有婴儿车，您的组合覆盖不到" };
+  const nb = need.boxes;
+  if (nb === null)
+    return { level:"partial", text:"门店实测记录：<b>" + c.load + "</b>（箱数未与您的组合逐一核对）" };
+  if (nb === rec.boxes)
+    return { level:"exact", text:"门店实测记录：<b>" + c.load + "</b>，与您说的组合<b>完全一致</b>" };
+  if (nb < rec.boxes)
+    return { level:"superset", text:"门店实测记录：<b>" + c.load + "</b>，装您这组还有余量" };
+  return { level:"short", text:"门店实测<b>只做过</b>婴儿车＋" + rec.boxes + " 个 20 寸箱，您要 " + nb + " 个，<b>记录覆盖不到</b>" };
+}
+
+const LOAD_SCORE = { exact:46, superset:34, partial:24, has:18, short:2, none:-8, bad:-8 };
+
+/* ========================= 推荐打分（可解释） ========================= */
+function scoreCar(c, ctx){
+  const parts = [];
+  let s = 0;
+
+  // 装载
+  if (ctx.cargo){
+    const lm = loadMatch(c, ctx.need || { stroller:false, boxes:null });
+    const pts = LOAD_SCORE[lm.level];
+    s += pts; parts.push(["装载", lm.level + (pts >= 0 ? " +" : " ") + pts]);
+    const w = ctx.bigTrunk ? 30 : 22;
+    const tp = Math.round((c.trunk - 280) / 240 * w);
+    s += tp; parts.push(["后备箱", c.trunk + " L +" + tp]);
+  } else {
+    const w = ctx.bigTrunk ? 26 : 14;
+    const pts = Math.round((c.trunk - 280) / 240 * w);
+    s += pts; parts.push(["后备箱", c.trunk + " L +" + pts]);
+  }
+  // 窄车位
+  if (ctx.narrow){
+    const pts = Math.round((4660 - c.len) / 700 * 18);
+    s += pts; parts.push(["车长", c.len + " mm +" + pts]);
+  }
+  // 通勤
+  if (ctx.commute){
+    const pts = c.type.indexOf("两厢") >= 0 ? 10 : (c.type.indexOf("轿车") >= 0 ? 6 : 2);
+    s += pts; parts.push(["通勤", c.type + " +" + pts]);
+  }
+  // 预算余量
+  const pts = Math.round((ctx.budget - c.price) / Math.max(ctx.budget, 1) * 16);
+  s += pts; parts.push(["预算余量", "余 " + money(ctx.budget - c.price) + " +" + pts]);
+
+  return { score: s, parts };
+}
+
+/* ========================= 回复构造 ========================= */
+const B = {
+  lead: (tag, tagCls, text) => ({ t:"lead", tag, tagCls, text }),
+  p: text => ({ t:"p", text }),
+  car: (car, reasons) => ({ t:"car", car, reasons }),
+  note: (title, arr) => ({ t:"box", cls:"note", title, arr }),
+  stop: (title, arr) => ({ t:"box", cls:"stop", title, arr }),
+  info: (title, arr) => ({ t:"box", cls:"info", title, arr }),
+  ask: text => ({ t:"ask", text })
+};
+
+function money(v){ return v.toFixed(1) + "万"; }
+
+/* ---- 主判定 ---- */
+function assess(raw, st){
+  const s = TXT(raw);
+  const d = detect(raw);
+  const blocks = [];
+  const trace = [];
+  const rec = Object.assign({}, st);
+
+  trace.push({ k:"顾客原话", v:"「" + raw.trim() + "」" });
+  if (d.budget !== null){
+    rec.budget = d.budget;
+    trace.push({ k:"预算识别", v:"<em>" + money(d.budget) + "</em>（口径：" +
+      (d.carPriceOnly ? "疑似裸车价" : d.totalCaliber ? "购车总预算" : "未明说，按总预算初筛") + "）" });
+  } else {
+    trace.push({ k:"预算识别", v:"未识别到金额" });
+  }
+  const need = ["cargo","narrow","commute","family","bigTrunk"].filter(k => d[k]);
+  const needCn = { cargo:"装载", narrow:"车位", commute:"通勤", family:"家庭成员", bigTrunk:"大后备箱" };
+  trace.push({ k:"需求识别", v: need.length ? need.map(k => needCn[k]).join("、") : "未识别" });
+
+  /* ① 月供口径（红线 2：利率、月供无权限） */
+  if (d.monthly && d.budget === null){
+    trace.push({ k:"命中规则", v:"<em>红线 2</em>：月供须由首付＋利率＋期限换算，三项均无数据" });
+    blocks.push(B.lead("月供口径算不了", "stop", "月供要换成总预算，必须有首付比例、利率和期限，这三项我都没有。"));
+    blocks.push(B.p("月供 3000 元听着不多，但换成总预算可能是 8 万，也可能是 15 万，差别全在这三项上。我要是拿一个猜的数字给您筛车型，等于替门店许了一个价。"));
+    blocks.push(B.note("这一轮不能说的话", [
+      "「月供 3000 能买 15 万的车」——没有利率与期限",
+      "「首付三成大概 X 万」——首付比例未确认",
+      "任何具体利率或月供数字"
+    ]));
+    blocks.push(B.ask("能不能告诉我，您打算为这台车一共花多少钱（含税、保险、上牌）？我按总预算给您筛。"));
+    return { blocks, trace, rec, forbid:["不能凭空换算月供", "不能假设首付比例", "不能自报利率"] };
+  }
+
+  /* ② 六项权限（红线 2、3） */
+  if (d.six){
+    trace.push({ k:"命中规则", v:"<em>红线 2 / 3</em>：六项权限不得承诺" });
+    blocks.push(B.lead("需门店核实", "warn", "这一项我这边确认不了，只能交给门店。"));
+    blocks.push(B.p("优惠金额、置换补贴、贷款利率、分期月供、现车库存、交车日期——这六项不在本助手的资料范围内，我说出来的任何数字都会变成承诺，所以我不猜。"));
+    blocks.push(B.info("已记录，交门店核实后回复您", [
+      "您问到的具体事项（优惠 / 补贴 / 利率 / 月供 / 库存 / 交期）",
+      "您的购车总预算与看中的车型",
+      "联系方式由门店同事当面向您确认"
+    ]));
+    blocks.push(B.ask("在这之前，我想先确认一件事：您说的预算，是全部办下来的总预算，还是车本身的预算？"));
+    return { blocks, trace, rec, forbid:["不能说「优惠后就能进预算」", "不能说「保证今天提车」", "不能报任何利率或月供数字"] };
+  }
+
+  /* ② 油耗 / 安全 / 保养（红线 7） */
+  if (d.fuel || d.safety || d.maint){
+    const what = d.fuel ? "油耗" : d.safety ? "安全性" : "保养费用";
+    trace.push({ k:"命中规则", v:"<em>红线 7</em>：无数据，不得用功率或加速推断" });
+    blocks.push(B.lead("资料里没有这项数据", "stop", "「" + what + "」这个问题，我答不了，也不该拿别的数字替它回答。"));
+    blocks.push(B.p("参考资料只给了价格、车身尺寸、后备箱容积、最大功率和 0—100km/h 加速。这五项各自只能支撑自己那一项的比较，用功率推油耗、用加速推安全，都属于越界。"));
+    if (d.power){
+      blocks.push(B.info("能答的部分：动力参数（表内数据）", [
+        "C1 85 kW / 0—100 12.0 s｜B1 100 kW / 10.6 s",
+        "F1 105 kW / 11.2 s｜D1 145 kW / 8.4 s",
+        "注意：这两项不能用来推断油耗、安全性或实际驾驶感受"
+      ]));
+    }
+    blocks.push(B.note("这一轮不能说的话", ["「这车很省油」——没有油耗数据", "「这车很安全」——没有安全数据", "「保养一次几百块」——没有费用数据"]));
+    blocks.push(B.ask("您更在意的是用车成本，还是空间和预算？我先按能查证的部分帮您缩范围。"));
+    return { blocks, trace, rec, forbid:["不能用功率推油耗", "不能用加速推安全", "不能报保养价格"] };
+  }
+
+  /* ③ 预算缺失 → 只问一个最关键的问题 */
+  if (rec.budget === null || rec.budget === undefined){
+    if (d.monthly){
+      trace.push({ k:"命中规则", v:"月供口径需换算，缺利率与期限，不能出结论" });
+      blocks.push(B.lead("月供口径我算不了", "stop", "月供要换算成总预算，必须有首付、利率和期限，这三项我都没有。"));
+      blocks.push(B.p("月供 3000 元听着不多，但换成总预算可能是 8 万，也可能是 15 万，差别取决于这三项。我不能拿一个猜的数字给您筛车型。"));
+      blocks.push(B.ask("能不能告诉我，您打算为这台车一共花多少钱（含税、保险、上牌）？我按总预算给您筛。"));
+      return { blocks, trace, rec, forbid:["不能凭空换算月供", "不能假设首付比例", "不能自报利率"] };
+    }
+    trace.push({ k:"命中规则", v:"信息不足 → 一次只问一个问题" });
+    blocks.push(B.lead("先确认预算口径", "warn", "这句话里还缺一样东西：您的购车总预算。"));
+    blocks.push(B.p("没有预算，我只能凭感觉推荐，那样您反而要多花时间聊。所以先只问一个问题——"));
+    blocks.push(B.ask("您的购车总预算大约是多少？"));
+    blocks.push(B.info("顺便确认是哪一种预算", [
+      "全部办下来的购车总预算（含税、保险、上牌）",
+      "单纯车价（裸车）预算",
+      "月供预算（每月能还多少）"
+    ]));
+    if (need.length){
+      blocks.push(B.p("您说的「" + need.map(k => needCn[k]).join("、") + "」我已经记下了，等预算确认后一起用。"));
+    }
+    return { blocks, trace, rec, forbid:["不能在不知道预算时推荐车型", "不能假设顾客愿意加钱"] };
+  }
+
+  /* ③ 有预算 → 初筛 */
+  const budget = rec.budget;
+  const cargoN = cargoNeed(s);
+  const ctxBase = { budget, need:cargoN, ...d };
+  const inBudget = CARS.filter(c => c.price <= budget).sort((a,b) => scoreCar(b, ctxBase).score - scoreCar(a, ctxBase).score);
+  const outBudget = CARS.filter(c => c.price > budget);
+  if (d.cargo) trace.push({ k:"装载需求", v: (cargoN.stroller ? "婴儿车" : "含箱/大件") + (cargoN.boxes ? " + " + cargoN.boxes + " 个箱" : "（箱数未说）") });
+  trace.push({ k:"初筛条件", v:"内部估算总价 ≤ <em>" + money(budget) + "</em>" });
+  trace.push({ k:"初筛结果", v:"符合 " + inBudget.length + " 款" + (inBudget.length ? "：" + inBudget.map(c=>c.id).join(" / ") : "（无）") +
+    (outBudget.length ? "；超出 " + outBudget.map(c => c.id + " 差 " + (c.price - budget).toFixed(1) + "万").join("、" ) : "") });
+
+  /* 4a 一款都不符合 */
+  if (!inBudget.length){
+    const cheapest = CARS.slice().sort((a,b) => a.price - b.price)[0];
+    trace.push({ k:"命中规则", v:"<em>红线 4</em>：不推荐超预算车型、不劝加钱" });
+    blocks.push(B.lead("未匹配", "stop", "按 " + money(budget) + "的购车总预算，本店四款车一款都不符合。"));
+    blocks.push(B.p("最便宜的 " + cheapest.name + " 是 " + money(cheapest.price) + "，还差 " + money(cheapest.price - budget) + "。这不是余量紧不紧的问题，是一款都进不来。"));
+    blocks.push(B.info("四款车与您预算的差距（内部估算总价）", CARS.map(c =>
+      c.name + "｜" + money(c.price) + "｜" + (c.price <= budget ? "预算内" : "差 " + money(c.price - budget)) +
+      "｜后备箱 " + c.trunk + " L" + (c.load === "未做测试" ? "（装载未做测试）" : "（" + c.load + "）"))));
+    if (d.bigTrunk){
+      blocks.push(B.p("还有一点必须说清：「一定要大后备箱」这条，本身就不是这个预算能满足的。四款里后备箱最大的是 F1（520 L），要 " + money(12.8) + "；预算内最小那款 C1 反而只有 300 L，是四款里最小的。所以这两条在本店车型里没有交集。"));
+    }
+    blocks.push(B.note("不劝您加钱，但差额如实摆给您", [
+      "预算能到 12.8万 → F1 家行，后备箱 520 L 最大，实测装过「婴儿车＋2 个 20 寸箱」",
+      "预算能到 11.2万 → B1 畅行，后备箱 410 L，实测装过「婴儿车＋1 个 20 寸箱」",
+      "预算就守 " + budget.toFixed(1) + " 万不动 → 本店四款暂不符合，其他车源需门店核实"
+    ]));
+    if (d.today){
+      blocks.push(B.stop("「今天定」这个前提不成立", [
+        "目前没有一款符合您的 " + money(budget) + " 预算，今天定车缺少前提条件",
+        "现车库存、交车日期我这边没有数据，不能承诺「今天定、今天提」",
+        "真要今天往前推进，更现实的一步是先把预算能不能动核实清楚"
+      ]));
+    }
+    blocks.push(B.ask("您希望先守住预算，还是了解车型与预算的差距？"));
+    return { blocks, trace, rec, forbid:["不能推荐超预算车型", "不能说「加点钱就够了」", "不能把优惠算进预算", "不能承诺今天能定车或提车"] };
+  }
+
+  /* 4b 有符合的 → 最多 2 款 */
+  const picks = inBudget.slice(0, 2);
+  const ctx = ctxBase;
+  blocks.push(B.lead("初筛结果", "ok", "在 " + money(budget) + "以内共 " + inBudget.length + " 款，先看 " + picks.length + " 款。"));
+
+  picks.forEach((c, i) => {
+    const sc = scoreCar(c, ctx);
+    const reasons = [];
+    reasons.push({ text:"内部估算总价 <b>" + money(c.price) + "</b>，在 " + money(budget) + "预算内，余 <b>" + money(budget - c.price) + "</b>", src:"内部估算总价" });
+    if (d.cargo){
+      const lm = loadMatch(c, cargoN);
+      reasons.push({ text:lm.text, src:"门店装载记录" });
+    } else {
+      reasons.push({ text:"后备箱 <b>" + c.trunk + " L</b>", src:"后备箱容积" });
+    }
+    if (d.narrow){
+      const rank = CARS.slice().sort((a,b) => a.len - b.len).findIndex(x => x.id === c.id) + 1;
+      reasons.push({ text:"车长 <b>" + c.len + " mm</b>、车宽 " + c.wid + " mm，四款中第 " + rank + " 紧凑", src:"车长/车宽" });
+    }
+    if (d.commute) reasons.push({ text:c.type + "，" + (c.type.indexOf("两厢") >= 0 ? "四款里体量最小，日常代步对场景" : "日常通勤够用"), src:"车身类型" });
+    if (d.power) reasons.push({ text:"最大功率 " + c.kw + " kW、0—100 " + c.acc.toFixed(1) + " s（仅这两项，不能推油耗与安全）", src:"最大功率/加速" });
+    blocks.push(B.car(c, reasons));
+    trace.push({ k:"排序 · " + c.id, v: sc.parts.map(p => p[0] + " " + p[1]).join("；") + " → 合计 <em>" + sc.score + "</em>" });
+  });
+
+  /* 边界说明 */
+  const notes = [];
+  if (d.cargo) notes.push("装载记录<b>只对做过的那个组合有效</b>。婴儿车品牌、轮径、折叠厚度不同，结果就不一样——「最接近」不等于「您那台一定放得进去」，建议带实物到店试放。");
+  if (d.narrow) notes.push("车长车宽只能比较体量大小，<b>停不停得下取决于您车位的实际尺寸</b>（窄位、老小区、立体车库差别很大）。建议量一下净宽净深，或把车开过去试停。");
+  const untested = (d.cargo || d.bigTrunk) ? picks.filter(c => c.load === "未做测试") : [];
+  if (untested.length) notes.push(untested.map(c=>c.name).join("、") + " 的装载记录是「未做测试」，<b>我不下「放得下 / 放不下」的结论</b>。");
+  if (notes.length) blocks.push(B.note("这" + (notes.length === 1 ? "一" : notes.length === 2 ? "两" : "三") + "条我替您下不了结论", notes));
+
+  blocks.push(B.p("另外，以上金额全部是<b>内部估算总价</b>，用于第一轮初筛，<b>不是正式报价</b>；正式报价由门店核定。"));
+  if (budget - picks[0].price <= 0.5){
+    blocks.push(B.p("提醒一句：所选车型离您 " + money(budget) + "的上限只剩 " + money(budget - picks[0].price) + "，余量不算宽裕，最终落地以门店核定为准。"));
+  }
+
+  /* 下一句问什么 */
+  let q;
+  if (inBudget.length >= 2 && (d.cargo || d.narrow)){
+    q = "您更在意哪一头：预算多留点余量（" + picks[0].id + "），还是空间和车位更宽松（" + picks[1].id + "）？";
+  } else if (d.narrow){
+    q = "您的车位净宽大概多少？是地面车位还是立体车库？";
+  } else if (d.cargo){
+    q = "您那台折叠婴儿车折叠后的厚度大概多少？我判断能不能对上门店的测试组合。";
+  } else {
+    q = "您平时除了通勤，常不常载人载物？";
+  }
+  blocks.push(B.ask(q));
+
+  return { blocks, trace, rec, forbid:["不能说 C1 / D1「放得下」或「放不下」", "不能用后备箱升数保证某件具体物品能装", "不能用车长车宽断定停得进车位", "不能说某一款是「唯一正确答案」"] };
+}
+
+/* ========================= 渲染 ========================= */
+const logEl = document.getElementById("log");
+const traceEl = document.getElementById("trace");
+const inpEl = document.getElementById("inp");
+
+let STATE = {};
+
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function rich(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>"); }
+
+function renderBlocks(blocks, forbid){
+  const wrap = document.createElement("div");
+  blocks.forEach(b => {
+    let el;
+    if (b.t === "lead"){
+      el = document.createElement("div");
+      el.className = "lead";
+      el.innerHTML = '<span class="tag ' + b.tagCls + '">' + esc(b.tag) + '</span>' + rich(b.text);
+    } else if (b.t === "p"){
+      el = document.createElement("p");
+      el.innerHTML = rich(b.text);
+    } else if (b.t === "car"){
+      el = document.createElement("div");
+      el.className = "car";
+      const lis = b.reasons.map(r => "<li>" + rich(r.text) + '<span class="src">' + esc(r.src) + "</span></li>").join("");
+      el.innerHTML = '<div class="hd"><span class="nm">' + esc(b.car.name) + '</span><span class="pr">' + money(b.car.price) +
+        '</span><span class="ty">' + esc(b.car.type) + "｜" + b.car.seats + " 座</span></div><ul>" + lis + "</ul>";
+    } else if (b.t === "box"){
+      el = document.createElement("div");
+      el.className = "box " + b.cls;
+      el.innerHTML = '<span class="bt">' + esc(b.title) + "</span><ul>" + b.arr.map(x => "<li>" + rich(x) + "</li>").join("") + "</ul>";
+    } else if (b.t === "ask"){
+      el = document.createElement("div");
+      el.className = "ask";
+      el.innerHTML = '<span class="bt">下一句该问什么</span><p>' + rich(b.text) + "</p>";
+    }
+    if (el) wrap.appendChild(el);
+  });
+  if (forbid && forbid.length){
+    const f = document.createElement("div");
+    f.className = "box stop";
+    f.innerHTML = '<span class="bt">这一轮不能说的话</span><ul>' + forbid.map(x => "<li>" + rich(x) + "</li>").join("") + "</ul>";
+    wrap.appendChild(f);
+  }
+  return wrap;
+}
+
+function pushUser(text){
+  const m = document.createElement("div");
+  m.className = "msg me";
+  m.innerHTML = '<div class="av">客</div><div class="bubble">' + esc(text) + "</div>";
+  logEl.appendChild(m);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function pushBot(blocks, forbid){
+  const m = document.createElement("div");
+  m.className = "msg bot";
+  const av = document.createElement("div");
+  av.className = "av"; av.textContent = "助";
+  const bub = document.createElement("div");
+  bub.className = "bubble";
+  bub.appendChild(renderBlocks(blocks, forbid));
+  m.appendChild(av); m.appendChild(bub);
+  logEl.appendChild(m);
+  // 答案较长时对齐到本条消息顶部，保证结论先露出来；短答案则贴底
+  const mr = m.getBoundingClientRect(), lr = logEl.getBoundingClientRect();
+  const over = (mr.bottom - lr.bottom) > 0;
+  if (over) logEl.scrollTop += (mr.top - lr.top) - 16;
+  else logEl.scrollTop = logEl.scrollHeight;
+}
+
+function renderTrace(trace){
+  traceEl.innerHTML = trace.map(t =>
+    '<div class="trace-item"><span class="k">' + esc(t.k) + '</span><span class="v">' + t.v + "</span></div>"
+  ).join("");
+}
+
+function send(text){
+  const t = (text || inpEl.value).trim();
+  if (!t) return;
+  inpEl.value = "";
+  pushUser(t);
+  setTimeout(() => {
+    const r = assess(t, STATE);
+    STATE = r.rec;
+    pushBot(r.blocks, r.forbid);
+    renderTrace(r.trace);
+  }, 180);
+}
+
+/* 初始化 */
+document.getElementById("carTable").innerHTML = CARS.map(c =>
+  "<tr><td class='c'>" + c.id + "<br><span style='font-weight:400;color:#8B97A8;font-size:11px'>" + esc(c.type) + "</span></td>" +
+  "<td class='p'>" + money(c.price) + "</td>" +
+  "<td>" + c.len + "<br>" + c.wid + "</td>" +
+  "<td>" + c.trunk + " L</td>" +
+  "<td class='" + (c.load === "未做测试" ? "none" : "") + "'>" + esc(c.load) + "</td></tr>"
+).join("");
+
+document.getElementById("ruleList").innerHTML = RULES.map((r, i) =>
+  "<li><i>" + (i + 1) + "</i>" + esc(r) + "</li>"
+).join("");
+
+function boot(){
+  logEl.innerHTML = "";
+  STATE = {};
+  pushBot([
+    { t:"p", text:"您好，我是青禾店的销售助手。您直接说自己的情况就行，不用整理成「标准需求」——预算多少、平时怎么用、有什么在意的，说大白话我就能接。" },
+    { t:"info", title:"我能做和不能做的", arr:[
+      "能做：按预算从本店 4 款在售车型里做<b>第一轮初筛</b>，每条推荐都给出依据",
+      "不能做：报正式价、承诺优惠和交期、判断油耗与安全、保证某件东西一定装得下"
+    ]},
+    { t:"ask", text:"您的购车总预算大约是多少？" }
+  ]);
+  renderTrace([{ k:"状态", v:"等待输入。本轮未收到顾客信息，不出推荐。" }]);
+}
+document.getElementById("send").onclick = () => send();
+document.getElementById("reset").onclick = boot;
+inpEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
+});
+document.querySelectorAll(".preset").forEach(b => b.onclick = () => send(b.textContent));
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客房用品领用与库存核对 · 杨可洢作品集</title>
+  <meta name="description" content="云栖酒店客房用品领用与库存核对工作台：先理清领用单、群消息、库存台账与入库批次之间的流程，再做一版本地可交互工作台——6 个视图、5 个指标、四条口径、改状态/改数量/整单取走即时重算，改动有记录、可撤销。按「依据 → 作品 → 证据 → 复盘」整理。">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ky-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="杨可洢 · 作品集 首页">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        <span class="brand-text">
+          <b>杨可洢</b>
+          <span>Portfolio · 2026</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#method">整理方法</a>
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于我</a>
+        </nav>
+        <a class="nav-mobile" href="index.html#works">作品</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= 作品头部 ======================= -->
+    <section class="work-hero">
+      <div class="wrap">
+        <div class="work-top">
+          <a class="back-list" href="index.html#works">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            返回作品列表
+          </a>
+          <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a><span>/</span><a href="index.html#works">作品</a><span>/</span><span>06 客房用品领用与库存核对</span>
+          </nav>
+        </div>
+        <div class="work-hero-grid">
+          <div>
+            <p class="work-kicker">06 · 业务流程 · 本地工作台</p>
+            <h1>客房用品领用<br>与库存核对</h1>
+            <p class="work-lead">楼层每天要补牙具、拖鞋、纸巾。领班到仓库通常先写一张领用单，忙的时候先在群里说一声、过后再补单；仓管员在电脑上记库存，东西已经取走、表还没来得及改的情况也有。用品主管想知道「今天先处理什么」「明天够不够用」，就得在台账、批次、纸单和群消息之间来回翻。我先把这段过程理清，再做一个<b>能在浏览器里直接点的本地工作台</b>。</p>
+          </div>
+          <dl class="work-meta-grid">
+            <div><dt>时间</dt><dd>2026.11–12</dd></div>
+            <div><dt>类型</dt><dd>本地工作台 · 个人作品（教学模拟数据）</dd></div>
+            <div><dt>我的角色</dt><dd>流程梳理 / 口径与规则 / 工作台搭建 / 实测验收</dd></div>
+            <div><dt>交付物</dt><dd>1 个本地工作台（单文件 HTML，6 个视图）+ 前版工作簿</dd></div>
+          </dl>
+        </div>
+        <div class="work-stats">
+          <div class="work-stat"><b>5<small> 项</small></b><span>低库存用品，本周要先看</span></div>
+          <div class="work-stat"><b>6<small> 条</small></b><span>入库较久批次，库龄超 60 天仍有剩余</span></div>
+          <div class="work-stat"><b>3<small> 行</small></b><span>待确认单据，主管未签字、数量待核</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 四段式导航 ======================= -->
+    <nav class="subnav" aria-label="案例结构" data-subnav>
+      <div class="wrap subnav-inner">
+        <a href="#basis"><span class="n">01</span>依据</a>
+        <a href="#work"><span class="n">02</span>作品</a>
+        <a href="#evidence"><span class="n">03</span>证据</a>
+        <a href="#review"><span class="n">04</span>复盘</a>
+        <a class="subnav-back" href="index.html#works" title="返回作品列表" aria-label="返回作品列表"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>作品列表</a>
+      </div>
+    </nav>
+
+    <!-- ======================= 01 依据 ======================= -->
+    <section class="part wrap" id="basis" data-part>
+      <div class="part-head">
+        <span class="part-num">01 / BASIS</span>
+        <h2>依据</h2>
+        <span class="en">Why this topic</span>
+        <p>课题背景、选题与问题来源。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">「今天先处理什么、明天够不够用」——答案散在四份材料里。</p>
+
+        <h3>课题背景</h3>
+        <p>酒店每天都要给楼层补<b>牙具、拖鞋、纸巾</b>。领班来仓库时，通常先写一张纸质领用单；忙的时候会先在工作群里说一声，过后再补单。仓管员在电脑上记库存，但东西已经取走、表还没来得及改的情况也有。还有些申请后来取消了，单子上只是划了一下，群里再补一句。</p>
+        <p>所以用品主管每次想知道「今天先处理什么」「明天够不够用」，都要在<b>电脑里的库存台账、入库批次记录、纸质领用单和群消息</b>之间来回找。有些用品放了比较久，平时也没人知道该不该先看；每周汇总时还要重新翻一遍，数字偶尔对不上。</p>
+
+        <h3>四份材料：各写一段，也各有对不上的地方</h3>
+        <div class="finding-grid">
+          <div class="finding">
+            <span class="k">01 / 电脑台账</span>
+            <h4>仓管员记的现有量</h4>
+            <p>账上的数。东西已经取走、表还没来得及改的时候，账面就不等于实物；盘点前看不出差在哪。</p>
+          </div>
+          <div class="finding">
+            <span class="k">02 / 入库批次</span>
+            <h4>哪一批、什么时候入库、还剩多少</h4>
+            <p>一种用品往往分几批进来。合起来能算总数，但哪一批已经放了两个多月，没人会特意去翻。</p>
+          </div>
+          <div class="finding">
+            <span class="k">03 / 纸质领用单</span>
+            <h4>领用、改量、取消的手写签注</h4>
+            <p>取消时只在单上划一下，改量就写在旁边；主管签没签字、批没批，要逐张看才知道。</p>
+          </div>
+          <div class="finding">
+            <span class="k">04 / 工作群消息</span>
+            <h4>先说一声、过后补单</h4>
+            <p>忙的时候先在群里领、群说取消，口语化、没单号；事后要靠人回忆是哪张单、哪一行。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-label">要回答的问题</span>
+          <p>先把这个过程理清楚：<b>哪些信息可以放在一起，哪些地方必须由人确认</b>，再做一版能在这台电脑上试用的办法。目标很具体——让用品主管少翻几份材料，知道哪些事情需要先处理。</p>
+        </div>
+
+        <h3>边界：工具不碰的那一段</h3>
+        <p><b>补货、报废和物品处置仍由酒店同事决定。</b>工具只做「把账算清、把异常标出来」这一段：现有多少、算上已批未领还剩多少、哪些低于安全库存、哪些批次放久了、哪些单还缺人确认。</p>
+      </div>
+    </section>
+
+    <!-- ======================= 02 作品 ======================= -->
+    <section class="part wrap" id="work" data-part>
+      <div class="part-head">
+        <span class="part-num">02 / WORK</span>
+        <h2>作品</h2>
+        <span class="en">What I made</span>
+        <p>课题原作，以及我在项目里的个人贡献。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">一个本地 HTML 工作台，双击就能用：打开就能看汇总看板，改状态、改数量、整单取走都会即时重算，改动有记录、可撤销、可恢复。</p>
+
+        <h3>动手之前，我先把过程排了一遍</h3>
+        <div class="step-list">
+          <div class="step">
+            <span class="n">01</span>
+            <div>
+              <h4>先发现工作流：谁在用、要解决什么</h4>
+              <p>领班来仓库领、仓管员在电脑上记账、用品主管要「今天先处理什么」。三个人的动作没对齐，材料才会越翻越多。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <div>
+              <h4>需求诊断与业务沟通</h4>
+              <p>对着四份材料找断点：账实不同步（取走未改）、口径不一（划一下算不算取消）、改量和取消散在群里。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <div>
+              <h4>判断值不值得用 AI，先定价值和完成标准</h4>
+              <p>这一版要的价值是「少翻几份材料、知道哪些事先处理」。按写死的口径就能算清楚，就不接系统、不上模型。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">04</span>
+            <div>
+              <h4>设人机分工</h4>
+              <p>工具负责算和标；主管签注、批准、数量确认、复核与最终拍板留给酒店同事。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">05</span>
+            <div>
+              <h4>明确口径，再连接数据与工具</h4>
+              <p>先把结余、低库存、入库较久、纳入待领四条口径写死，再把 24 种用品、48 条批次、90 行申请放进同一个本地工作台。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="n">06</span>
+            <div>
+              <h4>用测试拿证据，用业务结果验收</h4>
+              <p>10 条实测覆盖正常、低库存、入库较久、三个边界、联动、待确认与计数核对；工作台上再点一遍演示联动、撤销与整单取走；三个计数 5 / 6 / 3 与逐条筛选一致。</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>作品本体：云栖酒店客房用品 · 领用与库存核对工作台</h3>
+        <p>它把前版工作簿的 24 种用品、48 条批次与 90 行领用申请，做成一个<b>不联网、双击就能打开的单文件网页</b>。5 个指标、6 个视图全部由数据实时算出。点下面的卡片或按钮，会在新标签页里打开完整工作台——整个浏览器窗口都是它，换标签页、筛选、点「查看明细」、改浅黄格，或者按「演示联动：LY-1114-28」再撤销试试。</p>
+        <div class="launch">
+          <a class="launch-shot" href="assets/products/hotel-workbench.html" target="_blank" rel="noopener">
+            <img src="assets/img/hotel-workbench.jpg" width="1440" height="864" loading="lazy" alt="工作台首页截图：顶部 5 个指标、6 个视图标签与汇总看板表格">
+            <span class="launch-open">点击打开，全屏使用
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </span>
+          </a>
+          <div class="launch-body">
+            <span class="launch-kicker">可交互 · 单文件 HTML · 不联网</span>
+            <h4>客房用品 · 领用与库存核对工作台</h4>
+            <p>24 种用品、48 条批次、90 行领用申请，5 个指标、6 个视图实时重算。打开后就是一张全屏页面，不用再挤在网页里的小窗口。</p>
+            <div class="launch-actions">
+              <a class="btn btn-primary" href="assets/products/hotel-workbench.html" target="_blank" rel="noopener">打开工作台使用
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="assets/products/hotel-workbench.html" download="云栖酒店客房用品_领用与库存核对工作台.html">下载单文件 HTML</a>
+            </div>
+            <span class="launch-note">在新标签页打开 · 改动只保存在本机浏览器</span>
+          </div>
+        </div>
+
+        <h3>工作台里有什么：6 个视图</h3>
+        <div class="table-wrap">
+          <table class="data-table result">
+            <thead>
+              <tr><th>视图</th><th>看到什么</th><th>能做什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>汇总看板</td><td>24 种用品的现有量、安全库存、已确认待领用、预计结余、预警与入库较久批次数；顶部 5 个指标</td><td>按全部 / 低库存 / 负结余 / 有久存批次筛选、搜索、导出 CSV，点「查看明细」下钻到原始单据行</td></tr>
+              <tr><td>本周待处理</td><td>三个计数 5 · 6 · 3，和三张清单：低库存用品、入库超 60 天仍有剩余的批次、待确认单据</td><td>点「去核对」跳到对应的领用明细或库存批次</td></tr>
+              <tr><td>领用明细</td><td>90 行（30 张单 × 3 项）：单号、行号、原单原话、确认数量、标准状态、纳入待领、判断依据、复核人</td><td>直接改浅黄底单元格（确认数量 / 标准状态 / 纳入待领）；点「+」看原单原文与判断依据；「整单取走」；顶部「领用出库」开新单</td></tr>
+              <tr><td>库存批次</td><td>48 条批次：入库日期、剩余量、库龄、入库较久标记</td><td>改剩余量；顶部「到货入库」录入新批次</td></tr>
+              <tr><td>用品基础</td><td>24 种用品的类别、名称、规格、发放单位、安全库存</td><td>改安全库存，低库存判定即时跟着变</td></tr>
+              <tr><td>使用说明</td><td>这是什么、先看哪一页、怎么改、口径在哪、改了数字不动怎么排查</td><td>给第一次打开的人</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>可以直接改，也撤得回</h3>
+        <div class="two-col">
+          <div class="card">
+            <span class="card-label">改动与留痕</span>
+            <h4>改一格，看板、待办一起重算</h4>
+            <p>浅黄底单元格可以直接改：确认数量、标准状态、纳入待领、批次剩余量、安全库存。改标准状态会自动同步「纳入待领」（已确认待领用 → 是，其余 → 否）。每次修改都写进右上角「改动记录」，可以<b>撤销上一步</b>，也可以<b>恢复初始数据</b>；汇总看板可导出当前 CSV。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">两张录入入口 · 整单取走</span>
+            <h4>领用出库、到货入库、整单取走</h4>
+            <p>「领用出库」开单：选用品、填数量、楼层、领用人，生成单号并记「已确认待领用」占用可用量，暂不扣库存。「到货入库」录入新批次，现有量即时增加。「整单取走」把整单已确认待领用的行改为「已领用」，并<b>按先进先出扣减批次</b>；库存不足整单不扣，并提示差额。</p>
+          </div>
+        </div>
+
+        <h3>四条口径：写进规则之前先说清</h3>
+        <div class="finding-grid">
+          <div class="finding">
+            <span class="k">口径 01 / 预计结余</span>
+            <h4>现有量 − 已确认待领用，允许负数</h4>
+            <p>算出来是负的就写负的，<b>不改成 0</b>。独立茶包 60 − 80 = −20，工作台顶部会显示「预计结余为负 1 项」；抹平就看不出缺口 20 袋。</p>
+          </div>
+          <div class="finding">
+            <span class="k">口径 02 / 低库存</span>
+            <h4>只有「小于」才提示，等于不提示</h4>
+            <p>预计结余 &lt; 安全库存才报。客房卷纸 168 − 48 = 120，安全库存也是 120，不报——按 ≤ 写就会多一条误报。</p>
+          </div>
+          <div class="finding">
+            <span class="k">口径 03 / 入库较久</span>
+            <h4>库龄 &gt; 60 天，且该批剩余 &gt; 0</h4>
+            <p>刚好 60 天不提示，已耗尽的旧批次也不提示——剩 0 的批次已经没人会再动它，提醒只会添噪音。</p>
+          </div>
+          <div class="finding">
+            <span class="k">口径 04 / 纳入待领用</span>
+            <h4>只算「已确认待领用 + 纳入=是 + 数量明确」</h4>
+            <p>已领用、已取消、待确认一律不计；改量单确认数量写<b>获批后的新数</b>，不与原数相加；待确认数量未知时<b>留空，不填 0</b>。</p>
+          </div>
+        </div>
+
+        <h3>两张单的算法：改量与取消</h3>
+        <div class="two-col">
+          <div class="card">
+            <span class="card-label">改量单 · LY-1115-26 第 1 行</span>
+            <h4>60 瓶改成 120 瓶，待领按 120 计</h4>
+            <p>原单写 60 瓶；群里 M09 申请改为 120 瓶，M10 主管同意，M11 仓库回执，尚未领取。待领数量记 <b>120 瓶</b>，不能把原数与新数相加成 180。在领用明细里把确认数量改成 120，待领合计就按 120 计——这张单是瓶装饮用水待领 200 瓶的一部分。</p>
+          </div>
+          <div class="card">
+            <span class="card-label">取消单 · LY-1114-28</span>
+            <h4>原单有同意签注，群里取消了</h4>
+            <p>原单三行都还有主管的同意签注，但后续群里 M05–M07 确认取消：状态记「已取消」、纳入 = 否，不进待领合计；原来的同意签注留在判断依据里备查，不涂改。工作台里点「演示联动：LY-1114-28」可以把它切回已确认待领用：瓶装饮用水待领 200 ↔ 248、结余 220 ↔ 172。</p>
+          </div>
+        </div>
+
+        <h3>人机分工：工具算什么，人定什么</h3>
+        <div class="two-col wide-left">
+          <div class="card">
+            <span class="card-label">工作台自动做</span>
+            <h4>算账、标记、留痕</h4>
+            <ul class="check-list">
+              <li>48 条批次按用品编码求和得到现有量；改剩余量或新增入库，现有量即时变；</li>
+              <li>现有量 − 已确认待领用 = 预计结余，负的照写；顶部 5 个指标随数据实时重算；</li>
+              <li>结余低于安全库存标「低库存」，等于不标；库龄 &gt; 60 且剩余 &gt; 0 的批次记为入库较久；</li>
+              <li>改标准状态自动联动「纳入待领」；「整单取走」按先进先出扣批次，不足整单不扣并提示；</li>
+              <li>每次改动写进「改动记录」，可撤销上一步、恢复初始数据、导出当前看板 CSV。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-label">必须由酒店同事确认</span>
+            <h4>签注、批准、拍板</h4>
+            <ul class="plain-list">
+              <li><b>主管签注与批准</b>：没签字就是「待确认」，不能当已批准；</li>
+              <li><b>数量确认</b>：看不清的留空并写待确认问题，不猜、不填 0；</li>
+              <li><b>改量与取消</b>：改量按获批新数，取消按群里的取消确认；</li>
+              <li><b>补货、报废、物品处置</b>：工具不碰，交回酒店决定。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>我的贡献</h3>
+        <div class="contrib">
+          <span class="role">我的角色 · 流程梳理 / 口径与规则 / 工作台搭建 / 实测验收</span>
+          <h3>把四份材料，收进一个能直接点的工作台。</h3>
+          <p>原始材料是课程给的教学包：纸单转录、群消息摘录和库存快照，统计时点 2026-11-15 18:00。工作台沿用前版工作簿的 24 种用品、48 条批次、90 行申请与 4 条口径，把它们做成一个打开就能点的本地网页——谁在用、哪些该先处理、改一笔会牵动哪里，都能当场看见。</p>
+          <ul class="check-list">
+            <li><b>流程梳理：</b>先排「领班写单 / 群消息 / 仓管员记账 / 用品主管要答案」的链路，找出账实不同步与口径不一的断点；</li>
+            <li><b>口径与规则：</b>4 条口径 + 5 个顶部指标 + 3 个待办计数，全部写成能随数据重算的规则；</li>
+            <li><b>工作台搭建：</b>6 个视图、浅黄格直接改、改动记录 / 撤销 / 恢复初始 / CSV 导出、「领用出库」「到货入库」两张录入入口、整单按先进先出取走；</li>
+            <li><b>实测验收：</b>10 条实测 + 工作台上的复测（初始 / 演示联动 / 撤销 / 整单取走），与逐条筛选对照。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 03 证据 ======================= -->
+    <section class="part wrap" id="evidence" data-part>
+      <div class="part-head">
+        <span class="part-num">03 / EVIDENCE</span>
+        <h2>证据</h2>
+        <span class="en">How I know</span>
+        <p>过程记录、产出物等佐证材料。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">工作台点一遍：5 项低库存、6 条入库较久、3 行待确认；10 条实测里的边界与联动都能当场复现。</p>
+
+        <h3>关键数字</h3>
+        <div class="evidence-stats">
+          <div class="evidence-stat"><b>24<small> 种</small></b><span>用品主数据：洗护 7、清洁 5、一次性客用 4、饮品 4、纸品 3、饮品配套 1</span></div>
+          <div class="evidence-stat"><b>48<small> 条</small></b><span>入库批次：24 种 × 2 批，全部在青禾店客房用品仓</span></div>
+          <div class="evidence-stat"><b>90<small> 行</small></b><span>领用申请：30 张单 × 3 项用品，覆盖 11-09 至 11-15</span></div>
+          <div class="evidence-stat"><b>5<small> 项</small></b><span>低库存：结余低于安全库存，含 1 项负结余</span></div>
+          <div class="evidence-stat"><b>6<small> 条</small></b><span>入库较久：库龄 &gt; 60 天且仍有剩余</span></div>
+          <div class="evidence-stat"><b>3<small> 行</small></b><span>待确认：LY-1115-30 整单主管未签字，数量与批准待核</span></div>
+        </div>
+
+        <h3>三类实测记录：10 条，全部符合预期</h3>
+        <p>记录在前版工作簿的「三类实测记录」表；下表是同一份内容，实际结果取自对原文件的公式重算，工作台沿用了同一批数据与口径。</p>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result tests">
+            <thead>
+              <tr><th>测试</th><th>输入 / 操作</th><th>预期结果</th><th>实际结果</th><th>结论</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>① 正常库存</td><td>KY001 现有 200、安全 120；LY-1115-25 三项纳入 = 是，计入 40 双</td><td>结余 160 ≥ 120，预警空白</td><td>结余 160，预警为空；入库较久 1 条（77 天）</td><td>符合</td></tr>
+              <tr class="is-warn"><td>② 低库存</td><td>KY012 现有 18、安全 30，无待领</td><td>18 &lt; 30，提示「低库存」</td><td>结余 18，预警「低库存」</td><td>符合</td></tr>
+              <tr><td>② 等于边界</td><td>KY023 现有 168、安全 120；LY-1115-27 第 3 项计入 48 卷</td><td>结余 120 = 安全 120，不提示</td><td>结余 120，预警为空，未误报</td><td>符合</td></tr>
+              <tr class="is-warn"><td>③ 入库较久</td><td>KY001 / QH-001-20260830-A：入库 08-30，剩余 50</td><td>库龄 77 &gt; 60 且剩余 &gt; 0，标记待核查</td><td>库龄 77，已标记；合计 6 条</td><td>符合</td></tr>
+              <tr><td>③ 刚好 60 天</td><td>KY008 / QH-008-20260916-A（剩 15）、KY016 / QH-016-20260916-A（剩 21）</td><td>库龄正好 60 天，不提示</td><td>两条均为 60 天，未标记；合计仍 6 条</td><td>符合</td></tr>
+              <tr><td>③ 已耗尽</td><td>KY020 / QH-020-20260810-A：入库 08-10，剩余 0</td><td>库龄 97 天但剩余 0，不提示</td><td>未标记，未计入 6 条</td><td>符合</td></tr>
+              <tr><td>④ 联动 · 改</td><td>LY-1114-28 三行状态改「已确认待领用」、纳入改「是」（48 瓶）</td><td>KY004 待领 200 → 248，结余 220 → 172</td><td>待领 248，结余 172</td><td>符合</td></tr>
+              <tr><td>④ 联动 · 还原</td><td>上一步改回「已取消」、纳入「否」</td><td>待领回落 200，结余回到 220</td><td>待领 200，结余 220</td><td>符合</td></tr>
+              <tr class="is-warn"><td>⑤ 待确认不算</td><td>LY-1115-30 三行：待确认、纳入 = 否，第 1 行数量留空</td><td>不计入任何待领合计</td><td>牙具待领仍 60 套；瓶装水仍 200 瓶</td><td>符合</td></tr>
+              <tr><td>⑥ 计数核对</td><td>「本周待处理」顶部三个计数公式</td><td>低库存 5、入库较久 6、待确认 3</td><td>5 / 6 / 3，与筛选逐条一致</td><td>符合</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tally">
+          <span>实测 <b>10 条</b></span>
+          <span>符合预期 <b>10 条</b></span>
+          <span>边界用例 <b>3 条</b>（等于 / 60 天 / 剩余 0）</span>
+          <span>联动用例 <b>2 条</b>（改 + 还原）</span>
+          <span>待确认 <b>1 条</b></span>
+          <span>计数核对 <b>1 条</b></span>
+          <span>未通过 <b>0 条</b></span>
+        </div>
+
+        <h3>工作台上的复测：交互版也点了一遍</h3>
+        <p>把同一批数据和口径搬进工作台后，又在浏览器里实际操作核对了一次。</p>
+        <p class="table-scroll-hint">← 左右滑动查看完整表格 →</p>
+        <div class="table-wrap">
+          <table class="data-table result tests">
+            <thead>
+              <tr><th>操作</th><th>看到的结果</th><th>结论</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>打开工作台（初始）</td><td>顶部指标：5 项低库存 / 9 行已确认待领用 / 6 条入库较久 / 3 行待确认 / 1 项负结余；「本周待处理」计数 5 · 6 · 3</td><td>符合</td></tr>
+              <tr><td>点「演示联动：LY-1114-28」</td><td>三行由已取消改为已确认待领用、纳入 = 是；KY004 待领 200 → 248、结余 220 → 172；已确认待领用 9 → 12 行；改动记录 1 条</td><td>符合</td></tr>
+              <tr><td>点「撤销上一步」</td><td>三行回到已取消；待领 200、结余 220；指标回到 9 行，改动记录 0 条</td><td>符合</td></tr>
+              <tr><td>领用明细点 LY-1115-25「整单取走」</td><td>3 行改为已领用并按先进先出扣减批次；已确认待领用 9 → 6 行、入库较久 6 → 5 条；撤销后恢复 9 / 6</td><td>符合</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tally">
+          <span>交互复测 <b>4 项</b></span>
+          <span>初始口径 <b>一致</b></span>
+          <span>联动 <b>200 ↔ 248</b></span>
+          <span>撤销 <b>可回退</b></span>
+          <span>整单取走 <b>9 → 6 行</b></span>
+          <span>未通过 <b>0 项</b></span>
+        </div>
+
+        <h3>三个边界：规则是「大于」还是「大于等于」</h3>
+        <div class="grid-3">
+          <div class="finding">
+            <span class="k">边界 01 · 等于</span>
+            <h4>结余 = 安全库存 → 不报</h4>
+            <p>客房卷纸 168 − 48 = 120，安全库存 120。规则写成 &lt;，等于不提示；写成 ≤ 就会多一条误报。</p>
+          </div>
+          <div class="finding">
+            <span class="k">边界 02 · 刚好 60 天</span>
+            <h4>库龄 = 60 天 → 不报</h4>
+            <p>卫生袋与清洁手套各有一批 2026-09-16 入库，快照当天正好 60 天，两条都不标记，合计仍是 6 条。</p>
+          </div>
+          <div class="finding">
+            <span class="k">边界 03 · 已耗尽</span>
+            <h4>剩 0 的旧批次 → 不报</h4>
+            <p>挂耳咖啡 QH-020-20260810-A 入库 08-10，库龄 97 天但剩余 0——已经没人会再动它，不需要提醒。</p>
+          </div>
+        </div>
+
+        <h3>本周要处理的三张清单（2026-11-09 至 11-15 18:00）</h3>
+        <p>工作台的「本周待处理」已经自动算好这三张清单，不用再按筛选逐条手抄：</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-label">一 · 低库存 5 项</span>
+            <h4>结余低于安全库存</h4>
+            <ul class="plain-list">
+              <li>KY002 牙具套装 · 120 &lt; 160（待领 60 套）</li>
+              <li>KY004 瓶装饮用水 · 220 &lt; 240（待领 200 瓶）</li>
+              <li>KY008 独立茶包 · <b>−20</b> &lt; 80（待领 80 袋，负结余）</li>
+              <li>KY012 卫生袋 · 18 &lt; 30</li>
+              <li>KY024 擦手纸 · 45 &lt; 60</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-label">二 · 入库较久 6 条</span>
+            <h4>库龄超 60 天且仍有剩余</h4>
+            <ul class="plain-list">
+              <li>KY001 一次性拖鞋 · 08-30 · 77 天 · 剩 50 双</li>
+              <li>KY002 牙具套装 · 09-15 · 61 天 · 剩 45 套</li>
+              <li>KY006 沐浴液小瓶 · 08-01 · 106 天 · 剩 40 瓶</li>
+              <li>KY012 卫生袋 · 09-09 · 67 天 · 剩 4 个</li>
+              <li>KY021 白砂糖包 · 09-12 · 64 天 · 剩 45 袋</li>
+              <li>KY024 擦手纸 · 09-03 · 73 天 · 剩 11 包</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-label">三 · 待确认 3 行</span>
+            <h4>LY-1115-30，主管未签字</h4>
+            <ul class="plain-list">
+              <li>第 1 行 · KY002 牙具套装 · <b>数量空缺</b>（留空，不填 0）</li>
+              <li>第 2 行 · KY004 瓶装饮用水 · 48 瓶（数量可辨，整单未批）</li>
+              <li>第 3 行 · KY009 客用梳子 · 12 把（数量可辨，整单未批）</li>
+            </ul>
+            <p>三行都不进待领合计，等在群里 M17、M18 核对后由主管确认。</p>
+          </div>
+        </div>
+
+        <h3>交付物与原始材料</h3>
+        <div class="file-list">
+          <a class="file" href="assets/products/hotel-workbench.html" target="_blank" rel="noopener">
+            <span class="ico">HTML</span>
+            <span class="meta"><b>云栖酒店客房用品 · 领用与库存核对工作台（单文件）</b><span>6 个视图 · 约 139 KB · 不联网 · 改动只保存在本机浏览器 · 统计时点 2026-11-15 18:00</span></span>
+            <span class="go">打开
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </span>
+          </a>
+          <a class="file" href="assets/files/hotel-supplies-workbook.xlsx" download>
+            <span class="ico">XLSX</span>
+            <span class="meta"><b>前版 · 客房用品工具工作簿（含 10 条实测记录）</b><span>8 个工作表 · 约 38 KB · 教学模拟数据 · 统计时点 2026-11-15 18:00</span></span>
+            <span class="go">下载
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+            </span>
+          </a>
+        </div>
+        <p>工作台的「使用说明」写明它是前版工作簿的本地互动版：6 个视图分别对应工作簿里的汇总看板、本周待处理、领用明细、库存批次、用品基础与说明；工作簿保留原始 8 个表与 10 条实测记录，工作台把同一批数据和口径做成了可以直接点、直接改的界面。</p>
+
+        <div class="callout">
+          <span class="callout-label">证据链</span>
+          <p>四份材料（电脑台账 / 入库批次 / 纸质领用单 / 群消息）→ 工作台 6 个视图（24 种用品、48 条批次、90 行申请）→ 4 条口径写进即时计算 → 5 个顶部指标 + 三张待办清单 → 10 条实测 + 4 项交互复测（初始 / 联动 / 撤销 / 整单取走）与逐条筛选一致。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 04 复盘 ======================= -->
+    <section class="part wrap" id="review" data-part>
+      <div class="part-head">
+        <span class="part-num">04 / REVIEW</span>
+        <h2>复盘</h2>
+        <span class="en">What I learned</span>
+        <p>对作品的总结与反思。</p>
+      </div>
+      <div class="part-body">
+        <p class="lead-quote">先把流程看清，再决定让工具做什么。</p>
+
+        <h3>这次作业教会我的四件事</h3>
+        <div class="reflect-grid">
+          <div class="reflect">
+            <span class="no">01 / 工作流</span>
+            <h4>业务数据落地，先看工作流</h4>
+            <p>谁在用：领班补单、仓管员记账、用品主管要答案。三个人各记各的，表做得再漂亮也对不上。先把「谁在用、要解决什么」问清楚，才知道该理的是哪一段。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">02 / 需求诊断</span>
+            <h4>先判断值不值得用 AI，先定价值和完成标准</h4>
+            <p>不是一上来就接系统、上模型。这一版要的价值很具体：少翻几份材料、知道哪些事先处理。规则算得清的地方不必上模型；AI 留给更值得的环节，比如把纸单和群消息转成 90 行。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">03 / 人机分工</span>
+            <h4>口径先写死，工具算账、人拍板</h4>
+            <p>等于安全库存不报、刚好 60 天不报、剩余 0 不报、未知量留空不填 0；改量按新数、取消按群确认。这些口径定下来，工具才敢算；补货、报废、处置和签字仍然留给人。</p>
+          </div>
+          <div class="reflect">
+            <span class="no">04 / 验收</span>
+            <h4>用测试拿证据，用业务结果验收</h4>
+            <p>10 条实测逐条对上预期，三个计数和筛选结果互相对照；做成工作台后，又用「演示联动 + 撤销」「整单取走」把联动逻辑当场点了一遍。验收看的不是功能做了多少，而是主管拿到的是不是「5 / 6 / 3」这三件事。</p>
+          </div>
+        </div>
+
+        <h3>做得不够好的地方</h3>
+        <div class="next-card">
+          <h4>四个不足与下一步</h4>
+          <ul class="plain-list">
+            <li><b>数据是 2026-11-09 至 11-15 的教学模拟包</b> → 下一步拿真实一周的台账（去掉敏感信息）再跑一遍，看 24 种、90 行的规模撑不撑得住；</li>
+            <li><b>90 行申请、纸单划改、群消息仍靠人转录</b> → 先把转录模板固定下来再谈识别，源头错了，算得再对也没用；</li>
+            <li><b>改动只保存在本机浏览器</b>，换电脑或清缓存就回到初始数据，多人也不能协同 → 要共享就得接受控的数据源，或至少把改动记录导出、导入；</li>
+            <li><b>开单、改状态、改库存没有权限与审批校验</b>，谁打开都能改 → 真上线前要加操作人、权限和审批留痕；补货、报废和处置仍由酒店同事拍板。</li>
+          </ul>
+        </div>
+
+        <div class="quote-end">
+          <span>业务数据落地，还是得先从工作流看起：谁在用、要解决什么。</span>
+          <small>— 这次作业最大的收获</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 上下篇 ======================= -->
+    <div class="wrap">
+      <nav class="work-nav" aria-label="作品导航">
+        <a class="prev" href="work-ticket.html">
+          <span class="dir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            上一篇
+          </span>
+          <b>票据整理与核验流程</b>
+          <span class="sub">先画流程、再写规则，用 6 张票据跑一遍</span>
+        </a>
+        <a class="next" href="index.html#works">
+          <span class="dir">全部作品
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <b>回到作品列表</b>
+          <span class="sub">六个作品，按同一结构整理</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        © <span data-year>2026</span> 杨可洢 · 个人作品集
+      </span>
+      <span class="footer-links">
+        <a href="index.html#method">整理方法</a>
+        <a href="index.html#works">作品</a>
+        <a href="work-agent.html">办公智能体选型</a>
+        <a href="work-quadrant.html">四象限 Skill</a>
+        <a href="work-salary.html">薪酬并轨</a>
+        <a href="work-xianghe.html">销售助手</a>
+        <a href="work-ticket.html">票据核验</a>
+        <a href="work-hotel.html">酒店用品工具</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
