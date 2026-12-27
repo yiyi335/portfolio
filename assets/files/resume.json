@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-27T11:36:27+08:00",
+ "generatedAt": "2026-12-27T11:41:55+08:00",
  "sourceName": "个人简历.docx",
- "sourceHash": "0a7a4ff6",
+ "sourceHash": "dfe2a7f2",
  "name": "杨可洢",
  "meta": [
   {
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "title": "证书",
+   "title": "证书与奖项",
    "entries": [
     {
      "head": [],
@@ -156,6 +156,10 @@
       {
        "lead": "证书",
        "text": "普通话二级甲等。"
+      },
+      {
+       "lead": "",
+       "text": "获得人工智能校赛AIGC创意作品赛道三等奖"
       }
      ]
     }
@@ -217,5 +221,5 @@
    ]
   }
  ],
- "photo": "assets/img/resume-photo.jpg?v=0a7a4ff6"
+ "photo": "assets/img/resume-photo.jpg?v=dfe2a7f2"
 }
