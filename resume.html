@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人简历 · 杨可洢</title>
+  <meta name="description" content="杨可洢的个人简历：教育背景、项目经历、课程实训与作品集、证书与个人优势，可在线查看并下载 PDF / Word 版本。">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('ky-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/resume.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="杨可洢 · 作品集 首页">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        <span class="brand-text">
+          <b>杨可洢</b>
+          <span>Portfolio · 2026</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#method">整理方法</a>
+          <a href="index.html#works">作品</a>
+          <a href="resume.html" aria-current="page">简历</a>
+          <a href="index.html#about">关于我</a>
+        </nav>
+        <a class="nav-mobile" href="index.html#works">作品</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="resume-page">
+    <div class="wrap resume-wrap">
+      <div class="resume-top">
+        <div>
+          <p class="eyebrow">Resume · 个人简历</p>
+          <h1>个人简历</h1>
+          <p class="resume-sub">内容与桌面的 Word 原稿保持同步：Word 一改，这里跟着更新。</p>
+        </div>
+        <div class="resume-actions">
+          <a class="btn btn-primary" href="assets/files/resume.pdf" download="杨可洢-个人简历.pdf">
+            下载 PDF
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="assets/files/resume.docx" download="杨可洢-个人简历.docx">下载 Word 原版</a>
+        </div>
+      </div>
+
+      <article class="paper" id="resumeRoot" aria-live="polite">
+        <p class="r-loading">正在读取简历…</p>
+      </article>
+
+      <p class="resume-note">
+        <span>来源：桌面「<span data-resume-source>个人简历.docx</span>」· 同步于 <time data-resume-updated>—</time></span>
+        <a href="index.html#works">← 回到作品集</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">洢</span>
+        © <span data-year>2026</span> 杨可洢 · 个人作品集
+      </span>
+      <span class="footer-links">
+        <a href="resume.html">个人简历</a>
+        <a href="assets/files/resume.pdf">简历 PDF</a>
+        <a href="assets/files/resume.docx">简历 Word</a>
+        <a href="index.html#works">全部作品</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var root = document.getElementById('resumeRoot');
+      var updatedEl = document.querySelector('[data-resume-updated]');
+      var sourceEl = document.querySelector('[data-resume-source]');
+      if (!root || !window.fetch) return;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function contactHref(k, v) {
+        if (k === '邮箱' || k === 'E-mail' || k === 'Email') return 'mailto:' + v;
+        if (k === '电话' || k === '手机' || k === '联系电话') return 'tel:' + v.replace(/[^\d+]/g, '');
+        if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(v)) return 'https://' + v;
+        return '';
+      }
+
+      function fmtTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return iso || '—';
+        function p(n) { return n < 10 ? '0' + n : '' + n; }
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      function render(d) {
+        var html = '';
+
+        // 头部：姓名 + 基本信息 + 联系方式
+        html += '<header class="r-head">';
+        html += '<div class="r-id">';
+        html += '<h2 class="r-name">' + esc(d.name) + '</h2>';
+        if (d.meta && d.meta.length) {
+          html += '<p class="r-meta">';
+          d.meta.forEach(function (m) { html += '<span><em>' + esc(m.k) + '</em>' + esc(m.v) + '</span>'; });
+          html += '</p>';
+        }
+        html += '</div>';
+        if (d.contacts && d.contacts.length) {
+          html += '<ul class="r-contacts">';
+          d.contacts.forEach(function (c) {
+            var href = contactHref(c.k, c.v);
+            html += '<li><span class="k">' + esc(c.k) + '</span>';
+            html += href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(c.v) + '</a>' : '<span>' + esc(c.v) + '</span>';
+            html += '</li>';
+          });
+          html += '</ul>';
+        }
+        html += '</header>';
+
+        // 各章节
+        (d.sections || []).forEach(function (sec) {
+          html += '<section class="r-sec">';
+          if (sec.title) html += '<h3 class="r-sec-title">' + esc(sec.title) + '</h3>';
+          (sec.entries || []).forEach(function (en) {
+            html += '<div class="r-entry">';
+            var head = en.head || [];
+            if (head.length || en.date) {
+              html += '<div class="r-entry-head">';
+              head.forEach(function (h, i) {
+                html += '<span class="' + (i === 0 ? 'r-head-role' : 'r-head-org') + '">' + esc(h) + '</span>';
+              });
+              if (en.date) html += '<span class="r-head-date">' + esc(en.date) + '</span>';
+              html += '</div>';
+            }
+            if (en.items && en.items.length) {
+              html += '<ul class="r-items">';
+              en.items.forEach(function (it) {
+                html += '<li>' + (it.lead ? '<b class="lead">' + esc(it.lead) + '：</b>' : '') + esc(it.text) + '</li>';
+              });
+              html += '</ul>';
+            }
+            html += '</div>';
+          });
+          html += '</section>';
+        });
+
+        root.innerHTML = html || '<p class="r-loading">简历内容为空。</p>';
+        if (updatedEl) updatedEl.textContent = fmtTime(d.generatedAt);
+        if (sourceEl && d.sourceName) sourceEl.textContent = d.sourceName;
+      }
+
+      fetch('assets/files/resume.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(render)
+        .catch(function () {
+          root.innerHTML = '<p class="r-error">简历数据暂时没加载出来，可以直接下载：' +
+            '<a href="assets/files/resume.pdf">PDF 版</a> 或 <a href="assets/files/resume.docx">Word 原版</a>。</p>';
+        });
+    })();
+  </script>
+</body>
+</html>

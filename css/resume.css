@@ -1,0 +1,288 @@
+/* ============================================================
+   杨可洢 · 个人简历页（resume.html）
+   沿用站点的纸感 / 墨色 / 衬衫蓝，只新增简历排版
+   ============================================================ */
+
+.nav-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+
+.resume-page { padding: 48px 0 72px; }
+
+.resume-wrap { max-width: 980px; }
+
+.resume-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.resume-top h1 {
+  margin-top: 10px;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.resume-sub {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.resume-actions .btn svg { width: 15px; height: 15px; }
+.resume-actions .btn:hover svg { transform: translateY(2px); }
+
+/* ---------- 纸张卡片 ---------- */
+
+.paper {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 44px 52px 48px;
+  box-shadow: 0 24px 60px -40px rgba(21, 23, 28, 0.28);
+}
+
+.r-loading,
+.r-error {
+  padding: 28px 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  text-align: center;
+}
+.r-error a {
+  color: var(--accent-2);
+  border-bottom: 1px dashed currentColor;
+}
+
+/* ---------- 简历抬头 ---------- */
+
+.r-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 36px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.r-name {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.r-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.r-meta em {
+  font-style: normal;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.r-contacts {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--ink-2);
+  min-width: 220px;
+}
+.r-contacts li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.55;
+}
+.r-contacts .k {
+  flex: none;
+  width: 3.2em;
+  color: var(--muted);
+  font-size: 13px;
+}
+.r-contacts a {
+  color: var(--accent-2);
+  border-bottom: 1px dashed currentColor;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  word-break: break-all;
+}
+.r-contacts a:hover {
+  color: var(--accent);
+  border-bottom-style: solid;
+}
+
+/* ---------- 章节 ---------- */
+
+.r-sec { margin-top: 30px; }
+
+.r-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0 2px 12px;
+  position: relative;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-2);
+  line-height: 1.4;
+}
+.r-sec-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.r-sec-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, var(--line-strong), transparent 85%);
+}
+
+/* ---------- 条目 ---------- */
+
+.r-entry { margin-top: 14px; }
+.r-entry + .r-entry {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+}
+
+.r-entry-head {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.r-head-role { font-weight: 700; color: var(--ink); }
+.r-head-org { font-weight: 600; color: var(--ink-2); }
+.r-head-date {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-items {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.r-items li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.r-items li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+}
+.r-items .lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- 脚注 ---------- */
+
+.resume-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.resume-note a {
+  color: var(--ink-2);
+  border-bottom: 1px dashed var(--line-strong);
+  transition: color 0.2s ease;
+}
+.resume-note a:hover { color: var(--accent-2); }
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 760px) {
+  .resume-page { padding: 30px 0 52px; }
+  .paper { padding: 28px 22px 32px; border-radius: 18px; }
+  .r-name { font-size: 30px; }
+  .r-contacts { min-width: 0; width: 100%; }
+  .r-head { gap: 14px; }
+  .r-entry-head { gap: 2px 12px; }
+  .r-head-date { margin-left: 0; width: 100%; }
+  .r-items li { font-size: 14px; line-height: 1.78; }
+  .r-sec-title { font-size: 16.5px; }
+}
+
+@media (max-width: 380px) {
+  .paper { padding: 24px 16px 26px; }
+  .resume-actions { width: 100%; }
+  .resume-actions .btn { flex: 1 1 auto; }
+}
+
+/* ---------- 深色 ---------- */
+
+[data-theme="dark"] .paper {
+  box-shadow: none;
+  background: var(--surface);
+}
+[data-theme="dark"] .r-contacts a { color: var(--accent-2); }
+
+/* ---------- 打印：只留简历正文 ---------- */
+
+@media print {
+  @page { margin: 14mm 13mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .site-header, .site-footer, .resume-top, .resume-note, .skip-link { display: none !important; }
+  .resume-page { padding: 0 !important; }
+  .paper {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+  .r-name { color: #111 !important; }
+  .r-sec-title { color: #275d8c !important; page-break-after: avoid; }
+  .r-sec-title::before { background: #275d8c !important; }
+  .r-entry { page-break-inside: avoid; }
+  .r-items li { color: #222 !important; font-size: 10.5pt; line-height: 1.65; }
+  .r-head-role, .r-items .lead { color: #111 !important; }
+  .r-head-org, .r-meta, .r-contacts { color: #222 !important; }
+  .r-head-date, .r-meta em, .r-contacts .k { color: #555 !important; }
+  .r-contacts a { color: #222 !important; border: 0 !important; }
+}
