@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-27T11:23:53+08:00",
+ "generatedAt": "2026-12-27T11:36:27+08:00",
  "sourceName": "个人简历.docx",
- "sourceHash": "e3f3a7e5",
+ "sourceHash": "0a7a4ff6",
  "name": "杨可洢",
  "meta": [
   {
@@ -216,5 +216,6 @@
     }
    ]
   }
- ]
+ ],
+ "photo": "assets/img/resume-photo.jpg?v=0a7a4ff6"
 }
