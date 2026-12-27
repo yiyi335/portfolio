@@ -79,6 +79,7 @@
   color: var(--ink-2);
 }
 .hero-lead b { color: var(--ink); font-weight: 600; }
+.hero-lead .nw { white-space: nowrap; }
 
 .hero-actions {
   margin-top: 32px;
@@ -92,11 +93,11 @@
   margin-top: 46px;
   padding-top: 26px;
   border-top: 1px solid var(--line);
-  display: flex;
-  gap: clamp(24px, 4vw, 46px);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 22px;
 }
-.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+.hero-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hero-stat b {
   font-family: var(--font-mono);
   font-size: 24px;
@@ -105,6 +106,16 @@
   line-height: 1.2;
 }
 .hero-stat span { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+.hero-stat.is-total {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-stat.is-total b { font-size: 30px; }
+.hero-stat.is-total span { font-size: 13px; color: var(--ink-2); letter-spacing: 0.06em; }
 
 /* ---------- 卡通形象舞台 ---------- */
 
@@ -817,8 +828,10 @@
   .hero-title { font-size: clamp(38px, 11vw, 54px); margin-top: 18px; }
   .hero-lead { font-size: 15.5px; margin-top: 20px; }
   .hero-actions { margin-top: 26px; }
-  .hero-stats { margin-top: 34px; padding-top: 22px; gap: 22px; }
+  .hero-stats { margin-top: 34px; padding-top: 22px; gap: 16px 16px; }
   .hero-stat b { font-size: 21px; }
+  .hero-stat.is-total { padding-bottom: 12px; }
+  .hero-stat.is-total b { font-size: 26px; }
   .stage-wrap { max-width: 340px; padding-top: 52px; }
   .speech { left: 4px; top: 0; max-width: 200px; padding: 10px 13px; font-size: 12px; }
   .float-chip { font-size: 11px; padding: 7px 11px; }
@@ -1509,6 +1522,7 @@
 }
 
 @media (max-width: 380px) {
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-viz.viz-jq { aspect-ratio: 4 / 3.15; }
   .work-viz.viz-ticket,
   .work-viz.viz-vq { aspect-ratio: 4 / 3.6; }
