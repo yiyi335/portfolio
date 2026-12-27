@@ -122,8 +122,11 @@
       function render(d) {
         var html = '';
 
-        // 头部：姓名 + 基本信息 + 联系方式
+        // 头部：证件照 + 姓名 / 基本信息 + 联系方式
         html += '<header class="r-head">';
+        if (d.photo) {
+          html += '<figure class="r-photo"><img src="' + esc(d.photo) + '" width="560" height="784" alt="' + esc(d.name || '') + ' 的证件照" decoding="async"></figure>';
+        }
         html += '<div class="r-id">';
         html += '<h2 class="r-name">' + esc(d.name) + '</h2>';
         if (d.meta && d.meta.length) {
