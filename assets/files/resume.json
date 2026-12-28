@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-28T20:03:14+08:00",
+ "generatedAt": "2026-12-28T20:39:43+08:00",
  "sourceName": "个人简历.docx",
- "sourceHash": "21247b43",
+ "sourceHash": "be8ae3a2",
  "name": "杨可洢",
  "meta": [
   {
@@ -151,7 +151,7 @@
      "items": [
       {
        "lead": "英语",
-       "text": "已通过大学英语四级考试。"
+       "text": "英语四级证书。"
       },
       {
        "lead": "证书",
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "title": "个人优势",
+   "title": "自我评价",
    "entries": [
     {
      "head": [],
@@ -221,5 +221,5 @@
    ]
   }
  ],
- "photo": "assets/img/resume-photo.jpg?v=21247b43"
+ "photo": "assets/img/resume-photo.jpg?v=be8ae3a2"
 }
