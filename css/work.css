@@ -1200,6 +1200,7 @@
 }
 .data-table tr:last-child td { border-bottom: 0; }
 .data-table td:first-child { color: var(--ink); font-weight: 650; white-space: nowrap; }
+.data-table td b { color: var(--ink); font-weight: 750; }
 .data-table td.num {
   font-family: var(--font-mono);
   white-space: nowrap;
