@@ -401,6 +401,7 @@
   line-height: 1.8;
   color: var(--ink-2);
 }
+.method-card p b { color: var(--ink); font-weight: 750; white-space: nowrap; }
 .method-card:not(:last-child)::after {
   content: "";
   position: absolute;

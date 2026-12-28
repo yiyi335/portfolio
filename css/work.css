@@ -253,6 +253,7 @@
   line-height: 1.75;
   color: var(--muted);
 }
+.part-head p b { color: var(--ink); font-weight: 750; white-space: nowrap; }
 
 .part-body { min-width: 0; max-width: 880px; }
 .part-body > * + * { margin-top: 22px; }
