@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-29T17:23:18+08:00",
+ "generatedAt": "2026-12-29T19:07:43+08:00",
  "sourceName": "个人简历.docx",
- "sourceHash": "2c85ded7",
+ "sourceHash": "c315be1f",
  "name": "杨可洢",
  "meta": [
   {
@@ -59,7 +59,7 @@
      "items": [
       {
        "lead": "主修课程",
-       "text": "Python 程序设计、邮政快递信息技术应用、邮政快递服务概论、物联网技术。"
+       "text": "Python 程序设计、邮政快递信息技术应用、邮政快递服务概论、物联网技术、无人机技术、工业机器人技术。"
       }
      ]
     }
@@ -161,5 +161,5 @@
    ]
   }
  ],
- "photo": "assets/img/resume-photo.jpg?v=2c85ded7"
+ "photo": "assets/img/resume-photo.jpg?v=c315be1f"
 }
