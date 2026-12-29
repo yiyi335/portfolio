@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-29T17:20:18+08:00",
+ "generatedAt": "2026-12-29T17:23:18+08:00",
  "sourceName": "个人简历.docx",
- "sourceHash": "6165210b",
+ "sourceHash": "2c85ded7",
  "name": "杨可洢",
  "meta": [
   {
@@ -37,7 +37,7 @@
      "items": [
       {
        "lead": "求职意向",
-       "text": "跨境电商运营实习生（选品调研 / 用户研究/AI工具方向）｜意向城市：杭州"
+       "text": "跨境电商AI运营实习生（赛道A|跨境AI操作台）｜意向城市：杭州"
       },
       {
        "lead": "作品集",
@@ -161,5 +161,5 @@
    ]
   }
  ],
- "photo": "assets/img/resume-photo.jpg?v=6165210b"
+ "photo": "assets/img/resume-photo.jpg?v=2c85ded7"
 }
